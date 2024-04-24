@@ -12,6 +12,13 @@ gcc -no-pie -g -o executer/myprogram.out data/output.s -nostartfiles -lc
 ./executer/myprogram.out
 
 
+# GCC is chosen over NASM because it offers broader functionality including automatic linking,
+# support for integrating standard libraries, and handling more complex build processes.
+# GCC simplifies workflows by combining compilation, assembly, and linking into a single tool, which is particularly beneficial
+# for projects that involve both assembly and higher-level programming elements. NASM, while ideal for
+# straightforward assembly tasks, requires separate linking using tools like LD, which adds complexity
+# when dealing with multifaceted projects.
+
 # https://askubuntu.com/questions/1064619/how-can-i-compile-run-assembly-in-ubuntu-18-04
 # Assemble the assembly code into an object file
 #nasm -f elf64 -o executer/myprogram.o data/output.asm # assemble the program
