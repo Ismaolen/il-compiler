@@ -59,6 +59,9 @@ def main(printError: bool):
     typecheck_test_dir = 'tests/typecheck'
     typecheck_output_dir = 'data/typecheck'
 
+    selfmade_test_dir = 'tests/selfmade'
+    selfmade_output_dir = 'data/selfmade'
+
     print("\n ---------->>PARSER TESTS<<---------- \n")
     run_test_dir(parser_test_dir, parser_output_dir, "good", printError)
     run_test_dir(parser_test_dir, parser_output_dir, "bad", printError)
@@ -74,6 +77,10 @@ def main(printError: bool):
     print("\n ---------->>TYPECHECK TESTS<<---------- \n")
     run_test_dir(typecheck_test_dir, typecheck_output_dir, "good", printError)
     run_test_dir(typecheck_test_dir, typecheck_output_dir, "bad", printError)
+
+    print("\n ---------->>SELFMADE TESTS<<---------- \n")
+    run_test_dir(selfmade_test_dir, selfmade_output_dir, "good", printError)
+    run_test_dir(selfmade_test_dir, selfmade_output_dir, "bad", printError)
 
 
 if __name__ == '__main__':
