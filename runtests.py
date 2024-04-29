@@ -40,11 +40,16 @@ def run_test_dir(test_path, assembly_path, type, printError):
             result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename)], capture_output=True, text=True)
 
         if result.returncode == 0:
-            print(f"{test_file} successful! (as expected)")
+            if type == "good":
+                print(f"{test_file} successful! (CORRECT)")
+            else:
+                print(f"{test_file} successful! (INCORRECT)")
         else:
-            print(f"{test_file} failed! (INCORRECT)")
-
-
+            if type == "good":
+                print(f"{test_file} failed! (CORRECT)")
+            else:
+                print(f"{test_file} failed! (as expected)")
+            
 def main(printError: bool):
 
     parser_test_dir = 'tests/parser'
