@@ -46,9 +46,9 @@ def run_test_dir(test_path, assembly_path, type, printError):
                 print(f"{test_file} successful! (INCORRECT)")
         else:
             if type == "good":
-                print(f"{test_file} failed! (CORRECT)")
+                print(f"{test_file} failed! (INCORRECT)")
             else:
-                print(f"{test_file} failed! (as expected)")
+                print(f"{test_file} failed! (CORRECT)")
             
 def main(printError: bool):
 
