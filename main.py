@@ -81,10 +81,9 @@ def main(in_file: str, out_file: str):
 
     # Build and run the assembly code
     # print("Current directory:", os.getcwd())
-    result = subprocess.run(["executer/build_and_run.sh"])
+    subprocess.run(["executer/build_and_run.sh"])
 
-    return result.returncode
-
+    return 0
 
 if __name__ == '__main__':
     args = vars(parser_init().parse_args())
