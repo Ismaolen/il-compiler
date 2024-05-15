@@ -33,9 +33,7 @@ identifiers:
 boolean 
 true 
 false 
-integer 
-if 
-return 
+integer  
 ```
 
 ## Types
