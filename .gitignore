@@ -4,3 +4,4 @@
 *.s
 *.json
 __pycache__
+tests/
