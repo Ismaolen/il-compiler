@@ -1,6 +1,7 @@
 import os
 import subprocess
 
+from logger.logger import print_status
 from src.grammar import Parser
 from src.semantics import SemanticAnalyzer
 from src.codegen import CodeGenerator
@@ -23,7 +24,8 @@ def main():
     parser.save_ast(ast_output_path)
 
     data = load_data_from_json(ast_output_path)
-    print("\n", data, "\n")
+    print_status(data, True)
+
 
     # Carrying out the semantic analysis
     semantic_analyzer = SemanticAnalyzer()
@@ -33,7 +35,7 @@ def main():
     semantic_analyzer.save_sem_checked_ast(sem_checked_ast_output_path)
 
     data = load_data_from_json(sem_checked_ast_output_path)
-    print("\n", data, "\n")
+    print_status(data, True)
 
     # Generate the assembly code
     code_generator = CodeGenerator()
@@ -42,9 +44,9 @@ def main():
     code_generator.save_assembly_code(assembly_code, assembly_output_path)
 
     # Log the generated assembly code to console for review
-    print("Generated Assembly Code:\n")
-    print(assembly_code)
-    print("\nCompilation completed. The assembly code has been saved.")
+    print_status("Generated Assembly Code:\n", True)
+    print_status(f"\n{assembly_code}", True)
+    print_status("Compilation completed. The assembly code has been saved.", True)
 
     # Build and run the assembly code
     # print("Current directory:", os.getcwd())

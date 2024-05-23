@@ -1,6 +1,7 @@
-y: integer = 123;
+y: integer = 80;
 x: integer = 25;
-f: integer;
-t: integer = x + y + y;
+f: integer = 10;
+t: integer = x + y - f;
+
 // h: integer = x + y + y;
 // s: string  = "hello bminor";

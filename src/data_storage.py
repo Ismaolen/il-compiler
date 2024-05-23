@@ -8,7 +8,6 @@ def save_data_in_json_format(data, filename):
     """
     with open(filename, 'w') as file:
         json.dump(data, file, indent=4)
-    print(f"Data saved to {filename}")
 
 def load_data_from_json(filename):
     """
@@ -18,7 +17,6 @@ def load_data_from_json(filename):
     """
     with open(filename, 'r') as file:
         data = json.load(file)
-    print(f"Data loaded from {filename}")
     return data
 
 

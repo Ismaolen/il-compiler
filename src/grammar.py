@@ -45,17 +45,19 @@ class Parser:
         print_status("Parsing completed.", True)
         return self.ast  # Return the generated AST.
 
-
     def save_ast(self, output_file):
         """
         Saves the AST in a JSON-serializable format.
         """
         if self.ast is None:
-            raise Exception("No AST to save")  # Check if the AST exists; if not, raise an error.
+            # Check if the AST exists; if not, raise an error.
+            print_status("Parsing.", Exception("No AST to save"))
+
         # Convert the AST to a dictionary format suitable for serialization.
         ast_dict = self.ast_to_dict(self.ast)
         # Write the dictionary to a file in JSON format with pretty printing.
         save_data_in_json_format(ast_dict, output_file)
+        print_status(f"Data saved to {output_file}", True)
 
     def ast_to_dict(self, node, processed_nodes=None):
         """
@@ -65,7 +67,7 @@ class Parser:
         if processed_nodes is None:
             processed_nodes = set()  # Initialize a set to track processed nodes, preventing infinite loops
 
-        node_id = id(node)   # Get the memory address of the node, used as a unique identifier
+        node_id = id(node)  # Get the memory address of the node, used as a unique identifier
         if node_id in processed_nodes:
             # If this node has already been processed, return a placeholder to prevent infinite recursion
             return f"Cyclic reference to {node.__class__.__name__}"
