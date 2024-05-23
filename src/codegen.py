@@ -1,11 +1,11 @@
-from src.data_storage import load_data, save_data
+from src.data_storage import load_data_from_json, save_data_in_json_format
 
 class CodeGenerator:
     def __init__(self):
         self.ast = None
 
     def load_ast(self, input_file):
-        self.ast = load_data(input_file)
+        self.ast = load_data_from_json(input_file)
         print("Semantically checked AST loaded for code generation.")
 
     def generate_code(self):

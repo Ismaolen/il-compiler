@@ -1,4 +1,4 @@
-from src.data_storage import load_data, save_data
+from src.data_storage import load_data_from_json, save_data_in_json_format
 
 
 class SemanticAnalyzer:
@@ -13,7 +13,7 @@ class SemanticAnalyzer:
         Loads the AST from a file.
         :param input_file: Path to the file containing the AST.
         """
-        self.ast = load_data(input_file)
+        self.ast = load_data_from_json(input_file)
         print("AST loaded for semantic analysis.")
 
     def analyze(self):
@@ -97,7 +97,7 @@ class SemanticAnalyzer:
             raise Exception("No AST available to save.")
         # Convert the AST to a savable format and save it
         sem_checked_ast_data = self.ast_to_dict(self.ast)
-        save_data(sem_checked_ast_data, output_file)
+        save_data_in_json_format(sem_checked_ast_data, output_file)
         print(f"Semantically checked AST saved in {output_file}")
 
     def ast_to_dict(self, ast):

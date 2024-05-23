@@ -1,6 +1,7 @@
 // This is an extended textX grammar file for handling variable declarations,
 // and basic arithmetic operations in B-Minor
-
+// https://tomassetti.me/domain-specific-languages-in-python-with-textx/
+// https://github.com/textX/textX/tree/master/examples
 Model:
   declarations*=Declaration
 ;
