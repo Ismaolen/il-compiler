@@ -26,10 +26,10 @@ before_script:
 
 run:
   script:
-    - pip install .
-    # run the command here
+    - pip install textX
+    - python runtests.py
   artifacts:
     paths:
-      - build/*
+      - ./*
 
 
