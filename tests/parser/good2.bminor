@@ -1,8 +1,8 @@
 // variables in and out of fxns
 x:integer = 5;
 y:integer;
-z:char = 'A';
-fxn: function void () =
+
+main: function void () =
 {
 	x:integer;
 	y:integer = 16;

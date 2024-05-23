@@ -3,6 +3,6 @@ x:integer = 5;
 
 main:function void()=
 {
-	x++;
-	x++
+	x+1;
+	x+1
 }
