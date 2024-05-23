@@ -4,7 +4,7 @@ import subprocess
 from src.grammar import Parser
 from src.semantics import SemanticAnalyzer
 from src.codegen import CodeGenerator
-from src.data_storage import load_data
+from src.data_storage import load_data_from_json
 
 
 def main():
@@ -18,12 +18,11 @@ def main():
     # Creating and using the parser
     parser = Parser(grammar_path)
     parser.load_grammar()
-    ast = parser.parse(source_code_path)
+    parser.parse(source_code_path)
 
     parser.save_ast(ast_output_path)
 
-    # print
-    data = load_data(ast_output_path)
+    data = load_data_from_json(ast_output_path)
     print("\n", data, "\n")
 
     # Carrying out the semantic analysis
@@ -33,7 +32,7 @@ def main():
 
     semantic_analyzer.save_sem_checked_ast(sem_checked_ast_output_path)
 
-    data = load_data(sem_checked_ast_output_path)
+    data = load_data_from_json(sem_checked_ast_output_path)
     print("\n", data, "\n")
 
     # Generate the assembly code
