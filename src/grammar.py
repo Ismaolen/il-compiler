@@ -2,7 +2,9 @@ import json
 import os
 import textx
 from textx import get_children_of_type, get_metamodel
-from src.data_storage import save_data
+
+from logger.logger import print_status
+from src.data_storage import save_data_in_json_format, load_file
 
 
 class Parser:
@@ -20,27 +22,29 @@ class Parser:
         Loads the metamodel from the textX grammar file.
         """
         if not os.path.exists(self.grammar_file):  # Check if the grammar file exists, raise an error if not.
-            raise FileNotFoundError(f"Grammar file {self.grammar_file} not found.")
+            # raise FileNotFoundError(f"Grammar file {self.grammar_file} not found.")
+            print_status("Loading Grammar file", FileNotFoundError(f"Grammar file {self.grammar_file} not found."))
         # Load the grammar file into a metamodel using textX.
         self.metamodel = textx.metamodel_from_file(self.grammar_file)
-        print("Grammar successfully loaded.")
+        print_status(f"Grammar successfully loaded from file: {self.grammar_file}.", True)
 
-    def parse(self, source_code):
+    def parse(self, source_code_file):
         """
         Parses the source code and creates the AST.
-        :param source_code: Path to the source code file.
+        :param source_code_file: Path to the source code file.
         """
         if self.metamodel is None:
-            raise Exception("Metamodel is not loaded. Please load the grammar first.")
+            print_status("Loading Metamodel", Exception("Metamodel is not loaded. Please load the grammar first."))
 
         # Open the source code file and read its content
-        with open(source_code, 'r') as file:
-            source_text = file.read()
+        source_text = load_file(source_code_file)
+        print_status(f'Successfully loaded source code from filename: {source_code_file}', True)
 
         # Parse the source text into an AST using the loaded metamodel.
         self.ast = self.metamodel.model_from_str(source_text)
-        print("Parsing completed.")
+        print_status("Parsing completed.", True)
         return self.ast  # Return the generated AST.
+
 
     def save_ast(self, output_file):
         """
@@ -51,7 +55,7 @@ class Parser:
         # Convert the AST to a dictionary format suitable for serialization.
         ast_dict = self.ast_to_dict(self.ast)
         # Write the dictionary to a file in JSON format with pretty printing.
-        save_data(ast_dict, output_file)
+        save_data_in_json_format(ast_dict, output_file)
 
     def ast_to_dict(self, node, processed_nodes=None):
         """
