@@ -28,6 +28,12 @@ run:
   script:
     - pip install textX
     - python runtests.py
+  rules:
+    - changes:
+      - /*.py
+      - src/* 
+      - grammar/* 
+      - executer/* 
   artifacts:
     paths:
       - ./*
