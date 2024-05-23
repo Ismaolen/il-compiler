@@ -23,6 +23,8 @@ The tests can be run all together by calling:
 python runtests.py
 ```
 
+The tests in Parser, PRinter, Scanner and typecheck have been gathered from the [Github](https://github.com/dthain/compilerbook-examples/tree/master/tests) page of Douglas Thain and some have been modified.
+
 
 ## Authors 
 Ismail Al Shuaybi, Leonhard Lehr
