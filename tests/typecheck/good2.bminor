@@ -7,12 +7,7 @@ test: function integer();
 
 main: function void ()=
 {
-	x:integer = y * 10 + 15 - test();
+	x:integer = y * 10 + 15;
 }
 
-test: function integer () =
-{
-	return 5;
-}
-	
 

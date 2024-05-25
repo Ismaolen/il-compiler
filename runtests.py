@@ -70,6 +70,9 @@ def main(printError: bool):
     selfmade_test_dir = 'tests/selfmade'
     selfmade_output_dir = 'data/selfmade'
 
+    implementation_status_test_dir = 'tests/implementation_status'
+    implementation_status_output_dir = 'data/implementation_status'
+
     print("\n ---------->>PARSER TESTS<<---------- \n")
     run_test_dir(parser_test_dir, parser_output_dir, "good", printError)
     run_test_dir(parser_test_dir, parser_output_dir, "bad", printError)
@@ -89,6 +92,10 @@ def main(printError: bool):
     print("\n ---------->>SELFMADE TESTS<<---------- \n")
     run_test_dir(selfmade_test_dir, selfmade_output_dir, "good", printError)
     run_test_dir(selfmade_test_dir, selfmade_output_dir, "bad", printError)
+
+    print("\n ---------->>IMPLEMENTATION STATUS TESTS<<---------- \n")
+    run_test_dir(implementation_status_test_dir, implementation_status_output_dir, "good", printError)
+    run_test_dir(implementation_status_test_dir, implementation_status_output_dir, "bad", printError)
 
 
 if __name__ == '__main__':

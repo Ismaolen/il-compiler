@@ -1,6 +1,6 @@
 /* Check for minimum use of parentheses. */
 
-testfunc: function void ( x: integer, y:integer, z:integer ) = {
+main: function void ( x: integer, y:integer, z:integer ) = {
 
           r: integer;
 	  b: boolean;
