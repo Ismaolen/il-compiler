@@ -33,8 +33,11 @@ def parser_init():
         help="Path to assembly output file",
         action="store",
         dest="out_file",
-        required=True,
+        nargs='?',
+        const='data/output.s',
+        required=False,
         type=str,
+        default='data/output.s'
     )
 
     return parser

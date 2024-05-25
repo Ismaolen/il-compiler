@@ -8,7 +8,7 @@
 # -lc: Link against the standard C library (needed for certain functionalities like system calls) https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html
 gcc -no-pie -g  data/output.s -o executor/myprogram.out -nostartfiles -lc
 # Execute the generated program
-./execut0r/myprogram.out
+./executor/myprogram.out
 # Show Exit-Code
 echo $?
 
@@ -29,7 +29,7 @@ echo $?
 
 # Run the executable
 
-# ./execut0r/myprogram
+# ./executor/myprogram
 
 
 
