@@ -25,6 +25,9 @@ def parser_init():
 
 
 def run_test_dir(test_path, assembly_path, type, printError):
+    RESET = '\033[0m'
+    RED = '\033[91m'
+    GREEN = '\033[92m'
 
     filetype_names = type + "*.bminor"
     pathlist = Path(test_path).rglob(filetype_names)
@@ -41,14 +44,14 @@ def run_test_dir(test_path, assembly_path, type, printError):
 
         if result.returncode == 0:
             if type == "good":
-                print(f"{test_file} successful! (CORRECT)")
+                print(f"{GREEN}{test_file} successful! (CORRECT){RESET}")
             else:
-                print(f"{test_file} successful! (INCORRECT)")
+                print(f"{RED}{test_file} successful! (INCORRECT){RESET}")
         else:
             if type == "good":
-                print(f"{test_file} failed! (INCORRECT)")
+                print(f"{RED}{test_file} failed! (INCORRECT){RESET}")
             else:
-                print(f"{test_file} failed! (CORRECT)")
+                print(f"{GREEN}{test_file} failed! (CORRECT){RESET}")
             
 def main(printError: bool):
 
