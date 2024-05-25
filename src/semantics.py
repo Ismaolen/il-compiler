@@ -1,4 +1,5 @@
-from src.data_storage import load_data, save_data
+from logger.logger import print_status
+from src.data_storage import load_data_from_json, save_data_in_json_format
 
 
 class SemanticAnalyzer:
@@ -13,8 +14,9 @@ class SemanticAnalyzer:
         Loads the AST from a file.
         :param input_file: Path to the file containing the AST.
         """
-        self.ast = load_data(input_file)
-        print("AST loaded for semantic analysis.")
+        self.ast = load_data_from_json(input_file)
+        print_status(f"AST loaded from {input_file} for semantic analysis.", True)
+
 
     def analyze(self):
         """
@@ -23,16 +25,16 @@ class SemanticAnalyzer:
 
         if self.ast is None:
             # Ensure there is an AST to analyze; raise an error if not
-            raise Exception("No AST loaded. Please load an AST before performing analysis.")
-        print("Performing semantic analysis...")
+            print_status("Loading AST", Exception("No AST loaded. Please load an AST before performing analysis."))
+        print_status("Performing semantic analysis...", True)
 
         defined_variables = {}  # Initialize a dictionary to track defined variables.
         for declaration in self.ast['declarations']:
             var_name = declaration['name']  # Get the variable name from the declaration.
-            var_type = declaration['type']  # Get the variable name from the declaration.
+            var_type = declaration['type']  # Get the variable type from the declaration.
             if var_name in defined_variables:
                 # Check if the variable has already been defined, which is not allowed.
-                raise Exception(f"Variable '{var_name}' is redefined.")
+                print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
             # Add the variable to the dictionary of defined variables.
             defined_variables[var_name] = var_type
 
@@ -40,7 +42,7 @@ class SemanticAnalyzer:
                 # If there is an initialization expression, validate it.
                 self.validate_expression(declaration['init'], defined_variables)
 
-        print("Semantic analysis completed.")
+        print_status("Semantic analysis completed.", True)
 
     def validate_expression(self, expression, defined_variables):
         """
@@ -70,7 +72,7 @@ class SemanticAnalyzer:
             value = factor['simple']['value']
             if isinstance(value, str) and value not in defined_variables:
                 # If the value is a string and not defined in the list of variables, raise an error.
-                raise Exception(f"Variable '{value}' used before declaration.")
+                print_status("Usage of variables before definition", Exception(f"Variable '{value}' used before declaration."))
 
     def check_types(self, node):
         """
@@ -94,19 +96,7 @@ class SemanticAnalyzer:
         :param output_file: Path to the output file.
         """
         if self.ast is None:
-            raise Exception("No AST available to save.")
+            print_status("AST Availibility", Exception("No AST available to save."))
         # Convert the AST to a savable format and save it
-        sem_checked_ast_data = self.ast_to_dict(self.ast)
-        save_data(sem_checked_ast_data, output_file)
-        print(f"Semantically checked AST saved in {output_file}")
-
-    def ast_to_dict(self, ast):
-        """
-        Converts the AST into a dictionary for JSON storage.
-        This needs to be adapted to your specific AST node types.
-        """
-        # customization needed!
-        return {
-            "type": type(ast).__name__,
-            "content": str(ast)  # or other specific fields
-        }
+        save_data_in_json_format(self.ast, output_file)
+        print_status(f"Semantically checked AST saved in {output_file}", True)
