@@ -1,2 +1,7 @@
 .venv
 .idea
+*.out
+*.s
+*.json
+__pycache__
+
