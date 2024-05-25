@@ -3,6 +3,7 @@ import subprocess
 
 import argparse
 from logger.logger import print_status
+from logger.logger import set_log_level
 
 from src.grammar import Parser
 from src.semantics import SemanticAnalyzer
@@ -40,10 +41,25 @@ def parser_init():
         default='data/output.s'
     )
 
+    parser.add_argument(
+        "--ll",
+        help="Log level",
+        action="store",
+        dest="log_level",
+        nargs='?',
+        const=1,
+        required=False,
+        type=int,
+        default=1
+    )
+
     return parser
 
 
-def main(in_file: str, out_file: str):
+def main(in_file: str, out_file: str, log_level: int):
+
+    set_log_level(log_level)
+
     # Path details
     grammar_path = 'grammar/bminor.tx'
     source_code_path = in_file
@@ -95,4 +111,5 @@ if __name__ == '__main__':
     main(
         args["in_file"],
         args["out_file"],
+        args["log_level"]
     )
