@@ -82,7 +82,7 @@ def main(in_file: str, out_file: str):
 
     # Build and run the assembly code
     # print("Current directory:", os.getcwd())
-    subprocess.run(["executer/build_and_run.sh"])
+    subprocess.run(["executor/build_and_run.sh"])
 
     return 0
 
