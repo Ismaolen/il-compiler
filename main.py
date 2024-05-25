@@ -6,7 +6,7 @@ import argparse
 from src.grammar import Parser
 from src.semantics import SemanticAnalyzer
 from src.codegen import CodeGenerator
-from src.data_storage import load_data
+from src.data_storage import load_data_from_json
 
 
 def parser_init():
@@ -50,13 +50,13 @@ def main(in_file: str, out_file: str):
     # Creating and using the parser
     parser = Parser(grammar_path)
     parser.load_grammar()
-    ast = parser.parse(source_code_path)
+    parser.parse(source_code_path)
 
     parser.save_ast(ast_output_path)
 
-    # print
-    data = load_data(ast_output_path)
-    print("\n", data, "\n")
+    data = load_data_from_json(ast_output_path)
+    print_status(data, True)
+
 
     # Carrying out the semantic analysis
     semantic_analyzer = SemanticAnalyzer()
@@ -65,8 +65,8 @@ def main(in_file: str, out_file: str):
 
     semantic_analyzer.save_sem_checked_ast(sem_checked_ast_output_path)
 
-    data = load_data(sem_checked_ast_output_path)
-    print("\n", data, "\n")
+    data = load_data_from_json(sem_checked_ast_output_path)
+    print_status(data, True)
 
     # Generate the assembly code
     code_generator = CodeGenerator()
@@ -75,9 +75,9 @@ def main(in_file: str, out_file: str):
     code_generator.save_assembly_code(assembly_code, assembly_output_path)
 
     # Log the generated assembly code to console for review
-    print("Generated Assembly Code:\n")
-    print(assembly_code)
-    print("\nCompilation completed. The assembly code has been saved.")
+    print_status("Generated Assembly Code:\n", True)
+    print_status(f"\n{assembly_code}", True)
+    print_status("Compilation completed. The assembly code has been saved.", True)
 
     # Build and run the assembly code
     # print("Current directory:", os.getcwd())
