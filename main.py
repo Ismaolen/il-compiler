@@ -2,6 +2,7 @@ import os
 import subprocess
 
 import argparse
+from logger.logger import print_status
 
 from src.grammar import Parser
 from src.semantics import SemanticAnalyzer
