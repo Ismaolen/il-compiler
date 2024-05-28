@@ -1,0 +1,29 @@
+// https://textx.github.io/textX/grammar.html#textx-grammar
+// https://github.com/textX/textX/tree/master/examples
+// https://www3.nd.edu/~dthain/courses/cse40243/fall2020/bminor.html
+import types // https://textx.github.io/textX/grammar.html#grammar-modularization
+import declarations
+import statements
+
+Model:
+     // declarations*=Declarations |
+    Model*=Statement
+
+
+
+;
+
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////// Statements ////////////////////////////////////////////////
+Statement:
+    statements+=if_statement | declaration+=Declarations
+    // plus + für eine liste mit 1 oder meherere elemente, wenn keine elemente
+    // gibt, dass werden declaration nicht mit None initialisiert, wie der
+    // fall mit * "declarations+=Declarations" also zero or more
+;
+////////////////////////////////////////////////////////////////////////////////////////////
