@@ -107,24 +107,30 @@ class Parser:
 
 
     def ignore_not_initialize_entries(self, key, value):
-        # ignore von Einträge die nicht gesetzt sind für besser sichtbarkeit in den AST
-        if ((key == 'expression' and value is None) or
-                (key == 'int_value' and value == 0) or
-                (key == 'boolean_value' and value is None) or
-                (key == 'char_value' and value is None) or
-                (key == 'str_value' and value == "") or
-                (key == 'value' and value is None) or
-                (key == 'variable' and value == "")
-        ):
+        # Ignorieren von nicht gesetzten Einträgen für bessere Sichtbarkeit in AST
+        if (key in {'int_value', 'expression', 'boolean_value', 'char_value',
+                    'str_value', 'value', 'variable'}
+                and value in {None, 0, ""}):
             return True
-        # ignore von Liste die nicht gesetzt sind für besser sichtbarkeit in den AST
-        # not value, um zu überprüfen, dass die übergebene Liste leer ist.
-        if (((key in {'statements', 'declaration', 'rights', 'ops'}) and not value)):
+        # Ignorieren von Listen, die nicht gesetzt sind, für eine bessere Sichtbarkeit
+        # in den AST not value, um zu prüfen, ob die übergebene Liste leer ist.
+        if key in {'statements', 'declaration', 'rights', 'ops'} and not value:
             # print(value)
             # print(key)
             return True
         else:
             return False
+
+
+
+
+
+
+
+
+
+
+
 
     def collect_ast_data(self, node, processed_nodes=None):
         if processed_nodes is None:
