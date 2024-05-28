@@ -2,6 +2,6 @@
 .idea
 *.out
 output.s
-*.json
+#*.json
 __pycache__
 tests/
