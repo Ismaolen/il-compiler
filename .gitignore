@@ -1,7 +1,7 @@
 .venv
 .idea
 *.out
-*.s
-*.json
+output.s
+#*.json
 __pycache__
 

@@ -1,0 +1,16 @@
+// expressions.tx
+import types
+
+AddExpr:
+    left=MulExpr (ops=AddOp rights=MulExpr)*
+;
+
+MulExpr:
+    left=Primary (ops=MulOp rights=Primary)*
+;
+
+Primary:
+    int_value=INT | boolean_value=BOOLEAN | char_value=CHAR | str_value=STRING | variable=ID | '(' expression=AddExpr ')'
+;
+AddOp: '+' | '-';
+MulOp: '*' | '/';

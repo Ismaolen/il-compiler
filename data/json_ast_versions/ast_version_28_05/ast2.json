@@ -1,0 +1,223 @@
+{
+    "Model": [
+        {
+            "declaration": [
+                {
+                    "name": "f",
+                    "type": "integer"
+                },
+                {
+                    "name": "y",
+                    "type": "integer",
+                    "value": 100
+                }
+            ]
+        },
+        {
+            "statements": [
+                {
+                    "type": "if",
+                    "value1": 10,
+                    "value2": 20,
+                    "body": [
+                        {
+                            "name": "j",
+                            "type": "integer",
+                            "value": 100
+                        }
+                    ]
+                },
+                {
+                    "type": "if",
+                    "value1": 10,
+                    "value2": 20,
+                    "body": [
+                        {
+                            "name": "j",
+                            "type": "integer",
+                            "value": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "declaration": [
+                {
+                    "name": "x",
+                    "type": "integer",
+                    "value": 5
+                },
+                {
+                    "name": "u",
+                    "type": "integer",
+                    "expression": {
+                        "left": {
+                            "left": {
+                                "variable": "x"
+                            }
+                        },
+                        "ops": [
+                            "+"
+                        ],
+                        "rights": [
+                            {
+                                "left": {
+                                    "variable": "y"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "t",
+                    "type": "integer",
+                    "expression": {
+                        "left": {
+                            "left": {
+                                "variable": "x"
+                            },
+                            "ops": [
+                                "*"
+                            ],
+                            "rights": [
+                                {
+                                    "variable": "y"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "f",
+                    "type": "integer",
+                    "expression": {
+                        "left": {
+                            "left": {
+                                "variable": "x"
+                            }
+                        },
+                        "ops": [
+                            "+",
+                            "+"
+                        ],
+                        "rights": [
+                            {
+                                "left": {
+                                    "variable": "y"
+                                },
+                                "ops": [
+                                    "*"
+                                ],
+                                "rights": [
+                                    {
+                                        "expression": {
+                                            "left": {
+                                                "left": {
+                                                    "variable": "f"
+                                                },
+                                                "ops": [
+                                                    "/"
+                                                ],
+                                                "rights": [
+                                                    {
+                                                        "variable": "d"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "left": {
+                                    "int_value": 1
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "variable": "x",
+                    "expression": {
+                        "left": {
+                            "left": {
+                                "variable": "y"
+                            }
+                        },
+                        "ops": [
+                            "-"
+                        ],
+                        "rights": [
+                            {
+                                "left": {
+                                    "variable": "u"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "a",
+                    "art": "array",
+                    "size": 5,
+                    "type": "integer"
+                },
+                {
+                    "name": "a",
+                    "art": "array",
+                    "size": 5,
+                    "type": "integer",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5
+                    ]
+                },
+                {
+                    "name": "months",
+                    "art": "array",
+                    "size": 12,
+                    "type": "string",
+                    "values": [
+                        "January",
+                        "February",
+                        "March"
+                    ]
+                },
+                {
+                    "name": "b",
+                    "art": "array",
+                    "size": 2,
+                    "type": "boolean",
+                    "values": [
+                        "true",
+                        "false"
+                    ]
+                },
+                {
+                    "name": "b",
+                    "type": "boolean",
+                    "value": "false"
+                },
+                {
+                    "name": "c",
+                    "type": "char",
+                    "value": "'q'"
+                },
+                {
+                    "name": "s",
+                    "type": "string",
+                    "value": "hello bminor\\n"
+                },
+                {
+                    "name": "x",
+                    "type": "integer",
+                    "value": 0
+                }
+            ]
+        }
+    ]
+}

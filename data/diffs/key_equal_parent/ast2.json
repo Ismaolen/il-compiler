@@ -1,0 +1,179 @@
+{
+    "declarations": [
+        {
+            "name": "y",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": 100,
+                                    "parent": "Cyclic reference to Factor"
+                                },
+                                "expression": "None",
+                                "parent": "Cyclic reference to Term"
+                            },
+                            "operator": [],
+                            "right": [],
+                            "parent": "Cyclic reference to ExpressionPart"
+                        },
+                        "operator": [],
+                        "right": [],
+                        "parent": "Cyclic reference to ArithmeticExpression"
+                    },
+                    "parent": "Cyclic reference to Expression"
+                },
+                "literal": "None",
+                "parent": "Cyclic reference to Declaration"
+            },
+            "parent": "Cyclic reference to Model"
+        },
+        {
+            "name": "x",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": 5,
+                                    "parent": "Cyclic reference to Factor"
+                                },
+                                "expression": "None",
+                                "parent": "Cyclic reference to Term"
+                            },
+                            "operator": [],
+                            "right": [],
+                            "parent": "Cyclic reference to ExpressionPart"
+                        },
+                        "operator": [],
+                        "right": [],
+                        "parent": "Cyclic reference to ArithmeticExpression"
+                    },
+                    "parent": "Cyclic reference to Expression"
+                },
+                "literal": "None",
+                "parent": "Cyclic reference to Declaration"
+            },
+            "parent": "Cyclic reference to Model"
+        },
+        {
+            "name": "f",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": 10,
+                                    "parent": "Cyclic reference to Factor"
+                                },
+                                "expression": "None",
+                                "parent": "Cyclic reference to Term"
+                            },
+                            "operator": [],
+                            "right": [],
+                            "parent": "Cyclic reference to ExpressionPart"
+                        },
+                        "operator": [],
+                        "right": [],
+                        "parent": "Cyclic reference to ArithmeticExpression"
+                    },
+                    "parent": "Cyclic reference to Expression"
+                },
+                "literal": "None",
+                "parent": "Cyclic reference to Declaration"
+            },
+            "parent": "Cyclic reference to Model"
+        },
+        {
+            "name": "t",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": "x",
+                                    "parent": "Cyclic reference to Factor"
+                                },
+                                "expression": "None",
+                                "parent": "Cyclic reference to Term"
+                            },
+                            "operator": [],
+                            "right": [],
+                            "parent": "Cyclic reference to ExpressionPart"
+                        },
+                        "operator": [
+                            "+"
+                        ],
+                        "right": [
+                            {
+                                "factor": {
+                                    "simple": {
+                                        "value": "y",
+                                        "parent": "Cyclic reference to Factor"
+                                    },
+                                    "expression": "None",
+                                    "parent": "Cyclic reference to Term"
+                                },
+                                "operator": [
+                                    "*"
+                                ],
+                                "right": [
+                                    {
+                                        "simple": "None",
+                                        "expression": {
+                                            "expression": {
+                                                "left": {
+                                                    "factor": {
+                                                        "simple": {
+                                                            "value": "f",
+                                                            "parent": "Cyclic reference to Factor"
+                                                        },
+                                                        "expression": "None",
+                                                        "parent": "Cyclic reference to Term"
+                                                    },
+                                                    "operator": [
+                                                        "/"
+                                                    ],
+                                                    "right": [
+                                                        {
+                                                            "simple": {
+                                                                "value": "d",
+                                                                "parent": "Cyclic reference to Factor"
+                                                            },
+                                                            "expression": "None",
+                                                            "parent": "Cyclic reference to Term"
+                                                        }
+                                                    ],
+                                                    "parent": "Cyclic reference to ExpressionPart"
+                                                },
+                                                "operator": [],
+                                                "right": [],
+                                                "parent": "Cyclic reference to ArithmeticExpression"
+                                            },
+                                            "parent": "Cyclic reference to Factor"
+                                        },
+                                        "parent": "Cyclic reference to Term"
+                                    }
+                                ],
+                                "parent": "Cyclic reference to ExpressionPart"
+                            }
+                        ],
+                        "parent": "Cyclic reference to ArithmeticExpression"
+                    },
+                    "parent": "Cyclic reference to Expression"
+                },
+                "literal": "None",
+                "parent": "Cyclic reference to Declaration"
+            },
+            "parent": "Cyclic reference to Model"
+        }
+    ]
+}

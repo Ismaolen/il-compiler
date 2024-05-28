@@ -57,7 +57,6 @@ def main(in_file: str, out_file: str):
     data = load_data_from_json(ast_output_path)
     print_status(data, True)
 
-
     # Carrying out the semantic analysis
     semantic_analyzer = SemanticAnalyzer()
     semantic_analyzer.load_ast(ast_output_path)

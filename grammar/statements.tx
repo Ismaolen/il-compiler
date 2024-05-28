@@ -1,0 +1,31 @@
+import types
+import expressions
+import declarations
+
+///////////////////////////// if Statement ///////////////////////////////////////////////
+//if( 10 < 20 )
+//	{
+//		print "hi";
+//	}
+if_statement:
+    type='if' '('  value1=INT '>' value2=INT ')' '{'
+    // name=ID  ':' type=Type '=' value=Literal ';'
+    body*=Declarations
+    '}'
+;
+
+
+
+//// Fehler: textx.exceptions.TextXSyntaxError: None:22:3: Expected ':' or '=' => '"};     if*( 10 > 20 '
+/// TextX erkennt den if statement als Variable Deklaration
+/// und nicht als if statement und geht davon aus dass if eine
+/// Variable-ID wäre und verlangt, dass nach if eine : kommen soll, was voll falsch ist. Ursache ist, dass TextX
+// immer den ersten  Wahl in Model declarations*=Declarations | statements*=Statement
+/// nimmt und ignoriert den zweiten.
+/// der fehler liegt daran, dass man eine variable mit if definieren kann, was nicht
+/// erlaubt ist, deshalb muss man ID-Datenwert so umstrukturieren, dass if nicht enthalten sein darf.
+////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+

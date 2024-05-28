@@ -1,0 +1,39 @@
+// types.tx
+
+Type:
+    'integer' | 'boolean' | 'char' | 'string' | 'array'
+;
+
+Literal:
+  INT | BOOLEAN | CHAR | STRING | ID  // Unterstützung für boolesche Werte, Zeichen, IDs als direkte Werte
+;
+
+ID:
+     // /^(?!if$)[a-zA-Z_][a-zA-Z0-9_]*$/ // ids without if
+
+  /[a-zA-Z_][a-zA-Z0-9_]*/  // Identifiers can start with a letter or underscore followed by any alphanumeric characters
+;
+KEYWORD:
+'if' | 'while'
+;
+
+INT:
+  /-?\d+/  // Matches an integer, including negative numbers
+;
+
+BOOLEAN:
+  'true' | 'false'  // Matches boolean literals
+;
+
+CHAR:
+  /'.'/  // Matches a single character enclosed in single quotes
+;
+
+STRING:
+  /"[^"]*"/  // Matches a double-quoted string
+;
+
+Comment:
+  /\/\/[^\n]*/  // Matches a single-line comment starting with //
+  | /\/\*[\s\S]*?\*\//  // Matches multi-line comments enclosed in /* and */
+;
