@@ -1,0 +1,140 @@
+{
+    "declarations": [
+        {
+            "name": null,
+            "type": null,
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": null
+                                },
+                                "expression": null
+                            },
+                            "operator": [],
+                            "right": []
+                        },
+                        "operator": [],
+                        "right": []
+                    }
+                },
+                "literal": null
+            }
+        },
+        {
+            "name": null,
+            "type": null,
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": null
+                                },
+                                "expression": null
+                            },
+                            "operator": [],
+                            "right": []
+                        },
+                        "operator": [],
+                        "right": []
+                    }
+                },
+                "literal": null
+            }
+        },
+        {
+            "name": null,
+            "type": null,
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": null
+                                },
+                                "expression": null
+                            },
+                            "operator": [],
+                            "right": []
+                        },
+                        "operator": [],
+                        "right": []
+                    }
+                },
+                "literal": null
+            }
+        },
+        {
+            "name": null,
+            "type": null,
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": null
+                                },
+                                "expression": null
+                            },
+                            "operator": [],
+                            "right": []
+                        },
+                        "operator": [
+                            null
+                        ],
+                        "right": [
+                            {
+                                "factor": {
+                                    "simple": {
+                                        "value": null
+                                    },
+                                    "expression": null
+                                },
+                                "operator": [
+                                    null
+                                ],
+                                "right": [
+                                    {
+                                        "simple": null,
+                                        "expression": {
+                                            "expression": {
+                                                "left": {
+                                                    "factor": {
+                                                        "simple": {
+                                                            "value": null
+                                                        },
+                                                        "expression": null
+                                                    },
+                                                    "operator": [
+                                                        null
+                                                    ],
+                                                    "right": [
+                                                        {
+                                                            "simple": {
+                                                                "value": null
+                                                            },
+                                                            "expression": null
+                                                        }
+                                                    ]
+                                                },
+                                                "operator": [],
+                                                "right": []
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                "literal": null
+            }
+        }
+    ]
+}

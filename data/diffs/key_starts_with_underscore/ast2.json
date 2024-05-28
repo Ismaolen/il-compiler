@@ -1,0 +1,240 @@
+{
+    "declarations": [
+        {
+            "name": "y",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": 100,
+                                    "_tx_position": 13,
+                                    "_tx_position_end": 16
+                                },
+                                "expression": "None",
+                                "_tx_position": 13,
+                                "_tx_position_end": 16
+                            },
+                            "operator": [],
+                            "right": [],
+                            "_tx_position": 13,
+                            "_tx_position_end": 16
+                        },
+                        "operator": [],
+                        "right": [],
+                        "_tx_position": 13,
+                        "_tx_position_end": 16
+                    },
+                    "_tx_position": 13,
+                    "_tx_position_end": 16
+                },
+                "literal": "None",
+                "_tx_position": 13,
+                "_tx_position_end": 16
+            },
+            "_tx_position": 0,
+            "_tx_position_end": 17
+        },
+        {
+            "name": "x",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": 5,
+                                    "_tx_position": 31,
+                                    "_tx_position_end": 32
+                                },
+                                "expression": "None",
+                                "_tx_position": 31,
+                                "_tx_position_end": 32
+                            },
+                            "operator": [],
+                            "right": [],
+                            "_tx_position": 31,
+                            "_tx_position_end": 32
+                        },
+                        "operator": [],
+                        "right": [],
+                        "_tx_position": 31,
+                        "_tx_position_end": 32
+                    },
+                    "_tx_position": 31,
+                    "_tx_position_end": 32
+                },
+                "literal": "None",
+                "_tx_position": 31,
+                "_tx_position_end": 32
+            },
+            "_tx_position": 18,
+            "_tx_position_end": 33
+        },
+        {
+            "name": "f",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": 10,
+                                    "_tx_position": 47,
+                                    "_tx_position_end": 49
+                                },
+                                "expression": "None",
+                                "_tx_position": 47,
+                                "_tx_position_end": 49
+                            },
+                            "operator": [],
+                            "right": [],
+                            "_tx_position": 47,
+                            "_tx_position_end": 49
+                        },
+                        "operator": [],
+                        "right": [],
+                        "_tx_position": 47,
+                        "_tx_position_end": 49
+                    },
+                    "_tx_position": 47,
+                    "_tx_position_end": 49
+                },
+                "literal": "None",
+                "_tx_position": 47,
+                "_tx_position_end": 49
+            },
+            "_tx_position": 34,
+            "_tx_position_end": 50
+        },
+        {
+            "name": "t",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": "x",
+                                    "_tx_position": 164,
+                                    "_tx_position_end": 165
+                                },
+                                "expression": "None",
+                                "_tx_position": 164,
+                                "_tx_position_end": 165
+                            },
+                            "operator": [],
+                            "right": [],
+                            "_tx_position": 164,
+                            "_tx_position_end": 165
+                        },
+                        "operator": [
+                            "+"
+                        ],
+                        "right": [
+                            {
+                                "factor": {
+                                    "simple": {
+                                        "value": "y",
+                                        "_tx_position": 168,
+                                        "_tx_position_end": 169
+                                    },
+                                    "expression": "None",
+                                    "_tx_position": 168,
+                                    "_tx_position_end": 169
+                                },
+                                "operator": [
+                                    "*"
+                                ],
+                                "right": [
+                                    {
+                                        "simple": "None",
+                                        "expression": {
+                                            "expression": {
+                                                "left": {
+                                                    "factor": {
+                                                        "simple": {
+                                                            "value": "f",
+                                                            "_tx_position": 173,
+                                                            "_tx_position_end": 174
+                                                        },
+                                                        "expression": "None",
+                                                        "_tx_position": 173,
+                                                        "_tx_position_end": 174
+                                                    },
+                                                    "operator": [
+                                                        "/"
+                                                    ],
+                                                    "right": [
+                                                        {
+                                                            "simple": {
+                                                                "value": "d",
+                                                                "_tx_position": 177,
+                                                                "_tx_position_end": 178
+                                                            },
+                                                            "expression": "None",
+                                                            "_tx_position": 177,
+                                                            "_tx_position_end": 178
+                                                        }
+                                                    ],
+                                                    "_tx_position": 173,
+                                                    "_tx_position_end": 178
+                                                },
+                                                "operator": [],
+                                                "right": [],
+                                                "_tx_position": 173,
+                                                "_tx_position_end": 178
+                                            },
+                                            "_tx_position": 173,
+                                            "_tx_position_end": 178
+                                        },
+                                        "_tx_position": 172,
+                                        "_tx_position_end": 179
+                                    }
+                                ],
+                                "_tx_position": 168,
+                                "_tx_position_end": 179
+                            }
+                        ],
+                        "_tx_position": 164,
+                        "_tx_position_end": 179
+                    },
+                    "_tx_position": 164,
+                    "_tx_position_end": 179
+                },
+                "literal": "None",
+                "_tx_position": 164,
+                "_tx_position_end": 179
+            },
+            "_tx_position": 151,
+            "_tx_position_end": 180
+        }
+    ],
+    "_tx_position": 0,
+    "_tx_position_end": 180,
+    "_tx_filename": "None",
+    "_tx_metamodel": {
+        "debug": false,
+        "file": {
+            "mode": "w"
+        },
+        "_current_indent": 0,
+        "model_param_defs": {
+            "store": {
+                "project_root": [
+                    "project_root",
+                    "the project root path"
+                ]
+            }
+        },
+        "file_name": "grammar/bminor.tx",
+        "rootcls": {
+            "__module__": "textx.metamodel",
+            "__doc__": "\n            Dynamically created class. Each textX rule will result in\n            creating one Python class with the type name of the rule.\n            textX model is a graph of instances of these Python classes.\n\n            Attributes:\n                _tx_attrs(dict): A dict of meta-attributes keyed by name.\n                    Used by common rules.\n                _tx_inh_by(list): Classes that inherits this one. Used by\n                    abstract rules.\n                _tx_position(int): A position in the input string where\n                    this class is defined.\n                _tx_position_end(int): A position in the input string where\n                    this class ends.\n                _tx_type(int): The type of the textX rule this class is\n                    created for. See textx.const\n                _tx_metamodel(TextXMetaModel): A metamodel this class\n                    belongs to.\n                _tx_peg_rule(ParsingExpression): An Arpeggio PEG rule that\n                    matches this class.\n\n            ",
+            "__repr__": {},
+            "__dict__": 
