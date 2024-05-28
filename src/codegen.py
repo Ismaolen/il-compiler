@@ -118,7 +118,7 @@ class CodeGenerator:
 
     def save_assembly_code(self, code, output_file):
         # Open the output file in write mode.
-        with open(output_file, 'w') as file:
+        with open(output_file, 'w+') as file:
             # Write the generated assembly code to the file.
             file.write(code)
         # Print a message indicating where the assembly code has been saved.
