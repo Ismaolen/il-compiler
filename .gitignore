@@ -8,3 +8,4 @@ data/json_asts/ast2.json
 __pycache__
 grammar/examples/test.py
 grammar/examples/tmp.py
+Model_parse_tree.dot
