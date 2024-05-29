@@ -92,7 +92,7 @@ class Parser:
                 # print(key)
                 # Bestimmte Einträge ignorieren, die nicht initialisiert wurden für bessere AST-Sichtbarkeit.
                 if self.ignore_not_initialize_entries(key, value):
-                      continue
+                    continue
                 result[key] = self.ast_to_dict(value)
             return result
         else:
@@ -103,34 +103,37 @@ class Parser:
                 return node
             # return "None" if node is None else node
 
-
-
-
     def ignore_not_initialize_entries(self, key, value):
         # Ignorieren von nicht gesetzten Einträgen für bessere Sichtbarkeit in AST
         if (key in {'int_value', 'expression', 'boolean_value', 'char_value',
                     'str_value', 'value', 'variable'}
                 and value in {None, 0, ""}):
+            # Es besteht das Problem, dass Werte,
+            # die mit 0 initialisiert wurden, auch wieder gelöscht
+            # werden, was sich später als nachteilig erweisen kann.
             return True
+
+        if (key in {'variable_declaration_with_single_value_initialization',
+                    'variable_declaration_with_arithmetic_operations',
+                    'array_declaration_without_initialization',
+                    'array_declaration_with_initialization',
+                    'single_value_assignment',
+                    'assignment_with_arithmetic_operations',
+                    'variable_declaration_without_initialization'}
+                and value is None):
+            # Es besteht das Problem, dass Werte,
+            # die mit 0 initialisiert wurden, auch wieder gelöscht
+            # werden, was sich später als nachteilig erweisen kann.
+            return True
+
         # Ignorieren von Listen, die nicht gesetzt sind, für eine bessere Sichtbarkeit
         # in den AST not value, um zu prüfen, ob die übergebene Liste leer ist.
-        if key in {'statements', 'declaration', 'rights', 'ops'} and not value:
+        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments'} and not value:
             # print(value)
             # print(key)
             return True
         else:
             return False
-
-
-
-
-
-
-
-
-
-
-
 
     def collect_ast_data(self, node, processed_nodes=None):
         if processed_nodes is None:
