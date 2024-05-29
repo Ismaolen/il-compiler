@@ -3,5 +3,8 @@
 *.out
 output.s
 #*.json
+data/json_asts/ast1.json
+data/json_asts/ast2.json
 __pycache__
-
+grammar/examples/test.py
+grammar/examples/tmp.py
