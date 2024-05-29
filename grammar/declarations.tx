@@ -8,13 +8,11 @@ import expressions
 ////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////// Declarations ////////////////////////////////////////////////
 Declarations:
-    Variable_declaration_without_value |
-     Variable_declaration_with_single_value
-    | Variable_declaration_with_arithmetic_operations |
-     Assignment |
-     VariableDeclarationWith_array
-    | VariableDeclarationWith_array_with_values
-    // | if_statement
+    variable_declaration_without_initialization=variable_declaration_without_initialization |
+    variable_declaration_with_single_value_initialization=variable_declaration_with_single_value_initialization |
+    variable_declaration_with_arithmetic_operations=variable_declaration_with_arithmetic_operations |
+    array_declaration_without_initialization=array_declaration_without_initialization |
+    array_declaration_with_initialization=array_declaration_with_initialization
 ;
 ////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -44,7 +42,7 @@ Declarations:
 // kann später erweitert werden mit spezifische default werte wie 0 für integer und leeres string für
 // string type und None für boolen usw.
 // mit ('=' value=Value)? initialisieren wir eine variable mit eine default value, wenn diese nicht gesetzt wurde.
-Variable_declaration_without_value:
+variable_declaration_without_initialization:
     !KEYWORD name=ID ':' type=Type  ('=' value=Default_value)? ';'
 ;
 Default_value:
@@ -55,7 +53,7 @@ Default_value:
 
 ////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////   y: integer = 100; /////////////////////////////////////
-Variable_declaration_with_single_value:
+variable_declaration_with_single_value_initialization:
     !KEYWORD name=ID ':' type=Type '=' value=Literal ';'
 ;
 ////////////////////////////////////////////////////////////////////////////////////
@@ -63,7 +61,7 @@ Variable_declaration_with_single_value:
 
 /////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////// a: array [5] integer; /////////////////////////////////
-VariableDeclarationWith_array:
+array_declaration_without_initialization:
     !KEYWORD name=ID ':' art='array' '[' size=INT ']'  type=Type  ('=' value=Default_values)? ';'
 ;
 
@@ -76,7 +74,7 @@ Default_values:
 ////////////////////// a: array [5] integer = {1,2,3,4,5}; ///////////////////////
 // months: array [12] string = {"January","February","March",...};
 //  values+=Literal[',']  repräsentiert eine Liste von Literale die sich innerhalb {...} befinden.
-VariableDeclarationWith_array_with_values:
+array_declaration_with_initialization:
     !KEYWORD name=ID ':' art='array' '[' size=INT ']'  type=Type '=' '{' values+=Literal[',']  '}' ';'
 ;
 ///////////////////////////////////////////////////////////////////////////////////
@@ -86,21 +84,37 @@ VariableDeclarationWith_array_with_values:
 
 
 
-///////////////////////////////////////////////////////////////////////////////////
-////////////////////////// x = y - u; ///////////////////////////////////
-Assignment:
-    !KEYWORD variable=ID '=' expression=AddExpr ';'
-;
-///////////////////////////////////////////////////////////////////////////////////
+
 
 ///////////////////////////////////////////////////////////////////////////////////
 ////////////////////////// u: integer = x + y; ///////////////////////////////////
 ////////////////////////// f: integer = x + y * (f / d) + 1; ////////////////////
 // Beste variante für bessere sichtbarkeit und keine Verschachtlungen
-Variable_declaration_with_arithmetic_operations:
+variable_declaration_with_arithmetic_operations:
     !KEYWORD name=ID ':' type=Type '=' expression=AddExpr ';'
 ;
 
 
 ///////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
