@@ -12,9 +12,9 @@ def main():
     # Path details
     grammar_path = 'grammar/bminor.tx'
     source_code_path = 'examples/example.bminor'
-    ast_output_path = 'data/ast.json'
-    sem_checked_ast_output_path = 'data/sem_checked_ast.json'
-    assembly_output_path = 'data/output.s'
+    ast_output_path = 'data/json_asts/ast.json'
+    sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
+    assembly_output_path = 'data/assembly/output.s'
 
     # Creating and using the parser
     parser = Parser(grammar_path)
