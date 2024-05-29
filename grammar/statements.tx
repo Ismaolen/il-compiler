@@ -1,30 +1,77 @@
 import types
 import expressions
 import declarations
+import assignment
+// https://www.ibm.com/docs/en/zos/2.4.0?topic=reference-statements
+// https://www.simplilearn.com/tutorials/c-tutorial/conditional-control-statements-in-c
+Statements:
+    Decision_Making_Control_Statements=Decision_Making_Control_Statements
+    // Conditional_Control_Statements
+    // Loop_Control_Statements/Repetition Statements/Iteration statements für ,
+    // while, for-loop später https://www.ibm.com/docs/en/zos/2.4.0?topic=statements-iteration
+    // Jump_statements
+;
 
-///////////////////////////// if Statement ///////////////////////////////////////////////
+
+Decision_Making_Control_Statements:
+    Simple_if_statement=Simple_if_statement
+    // If-else_statements
+    // Nested_if-else_statements
+    // else_if_ladder_statements
+;
+
+
+/*
+Conditional_Control_Statements:
+    Swtich_Statments
+;
+
+Loop_Control_Statements:
+    While Loop
+    do-while Loop
+    For Loop
+;
+
+// https://www.ibm.com/docs/en/zos/2.4.0?topic=statements-jump
+Jump_statements:
+    break_statement
+    continue_statement
+    return_statement
+;
+*/
+
+///////////////////////////// Simple_if_statement ///////////////////////////////////////////////
 //if( 10 < 20 )
 //	{
 //		print "hi";
 //	}
-if_statement:
-    type='if' '('  value1=INT '>' value2=INT ')' '{'
-    // name=ID  ':' type=Type '=' value=Literal ';'
-    body*=Declarations
+Simple_if_statement:
+    'if' '('  value1=INT Operators='>' value2=INT ')' '{'
+    body*=Declarations_or_Assignment
     '}'
 ;
 
 
 
-//// Fehler: textx.exceptions.TextXSyntaxError: None:22:3: Expected ':' or '=' => '"};     if*( 10 > 20 '
-/// TextX erkennt den if statement als Variable Deklaration
-/// und nicht als if statement und geht davon aus dass if eine
-/// Variable-ID wäre und verlangt, dass nach if eine : kommen soll, was voll falsch ist. Ursache ist, dass TextX
-// immer den ersten  Wahl in Model declarations*=Declarations | statements*=Statement
-/// nimmt und ignoriert den zweiten.
-/// der fehler liegt daran, dass man eine variable mit if definieren kann, was nicht
-/// erlaubt ist, deshalb muss man ID-Datenwert so umstrukturieren, dass if nicht enthalten sein darf.
-////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+Declarations_or_Assignment:
+    Declarations+=Declarations |
+    Assignments+=Assignment
+;
+
+
+
+
+
+
+
+
+
+
 
 
 
