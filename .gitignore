@@ -9,3 +9,4 @@ __pycache__
 grammar/examples/test.py
 grammar/examples/tmp.py
 Model_parse_tree.dot
+data/ast_dot_files/
