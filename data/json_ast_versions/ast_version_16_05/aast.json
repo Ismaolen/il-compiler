@@ -1,0 +1,91 @@
+{
+    "declarations": [
+        {
+            "name": "y",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "left": {
+                        "factor": {
+                            "simple": {
+                                "value": 123
+                            },
+                            "expression": "None"
+                        },
+                        "right": []
+                    },
+                    "operator": [],
+                    "right": []
+                },
+                "literal": "None"
+            }
+        },
+        {
+            "name": "x",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "left": {
+                        "factor": {
+                            "simple": {
+                                "value": 25
+                            },
+                            "expression": "None"
+                        },
+                        "right": []
+                    },
+                    "operator": [],
+                    "right": []
+                },
+                "literal": "None"
+            }
+        },
+        {
+            "name": "f",
+            "type": "integer",
+            "init": "None"
+        },
+        {
+            "name": "t",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "left": {
+                        "factor": {
+                            "simple": {
+                                "value": "x"
+                            },
+                            "expression": "None"
+                        },
+                        "right": []
+                    },
+                    "operator": [
+                        "+",
+                        "+"
+                    ],
+                    "right": [
+                        {
+                            "factor": {
+                                "simple": {
+                                    "value": "y"
+                                },
+                                "expression": "None"
+                            },
+                            "right": []
+                        },
+                        {
+                            "factor": {
+                                "simple": {
+                                    "value": "y"
+                                },
+                                "expression": "None"
+                            },
+                            "right": []
+                        }
+                    ]
+                },
+                "literal": "None"
+            }
+        }
+    ]
+}
