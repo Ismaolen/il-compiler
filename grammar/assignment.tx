@@ -13,7 +13,8 @@ Assignment:
 ////////////////////////// x = 100; ///////////////////////////////////
 single_value_assignment:
     !KEYWORD variable=ID '='
-    (int_value=INT | boolean_value=BOOLEAN | char_value=CHAR | str_value=STRING | variable=ID)
+    // (int_value=INT | boolean_value=BOOLEAN | char_value=CHAR | str_value=STRING | variable=ID)
+    value=Literal
     ';'
 ;
 ///////////////////////////////////////////////////////////////////////////////////
