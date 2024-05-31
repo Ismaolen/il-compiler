@@ -10,8 +10,7 @@ MulExpr:
 ;
 
 Primary:
-    int_value=INT | boolean_value=BOOLEAN | char_value=CHAR
-    | str_value=STRING | variable=ID | '(' expression=AddExpr ')'
+    value=Literal | '(' expression=AddExpr ')'
 ;
 AddOp: '+' | '-';
 MulOp: '*' | '/';
