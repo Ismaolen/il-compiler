@@ -38,7 +38,7 @@ Declarations:
 
 ////////////////////////////////////////////////////////////////////////////////////
 //                                  s: integer;
-// Um eine variable zu parsen die ohne value deklariert wurde und diese mit einem default wert setzen uzw. None
+// Um eine variable zu parsen die ohne value deklariert wurde diese mit einem default wert mit null zu setzen
 // kann später erweitert werden mit spezifische default werte wie 0 für integer und leeres string für
 // string type und None für boolen usw.
 // mit ('=' value=Value)? initialisieren wir eine variable mit eine default value, wenn diese nicht gesetzt wurde.
@@ -54,8 +54,13 @@ Default_value:
 ////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////   y: integer = 100; /////////////////////////////////////
 variable_declaration_with_single_value_initialization:
-    !KEYWORD name=ID ':' type=Type '=' value=Literal ';'
+    !KEYWORD name=ID ':' type=Type '='
+     value=Literal
+    ';'
 ;
+
+
+
 ////////////////////////////////////////////////////////////////////////////////////
 
 
