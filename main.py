@@ -51,6 +51,7 @@ def main():
     # print("Current directory:", os.getcwd())
     subprocess.run(["executer/build_and_run.sh"])
 
+    return 0
 
 if __name__ == '__main__':
     main()

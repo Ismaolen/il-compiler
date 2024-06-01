@@ -1,0 +1,5 @@
+y: integer = 50;
+x: integer = 5;
+f: integer = 10;
+g: integer = x + y - f;
+t: integer = 11;
