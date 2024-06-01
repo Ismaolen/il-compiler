@@ -1,0 +1,140 @@
+{
+    "declarations": [
+        {
+            "name": "y",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": 100
+                                },
+                                "expression": "None"
+                            },
+                            "operator": [],
+                            "right": []
+                        },
+                        "operator": [],
+                        "right": []
+                    }
+                },
+                "literal": "None"
+            }
+        },
+        {
+            "name": "x",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": 5
+                                },
+                                "expression": "None"
+                            },
+                            "operator": [],
+                            "right": []
+                        },
+                        "operator": [],
+                        "right": []
+                    }
+                },
+                "literal": "None"
+            }
+        },
+        {
+            "name": "f",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": 10
+                                },
+                                "expression": "None"
+                            },
+                            "operator": [],
+                            "right": []
+                        },
+                        "operator": [],
+                        "right": []
+                    }
+                },
+                "literal": "None"
+            }
+        },
+        {
+            "name": "t",
+            "type": "integer",
+            "init": {
+                "arith_expression": {
+                    "expression": {
+                        "left": {
+                            "factor": {
+                                "simple": {
+                                    "value": "x"
+                                },
+                                "expression": "None"
+                            },
+                            "operator": [],
+                            "right": []
+                        },
+                        "operator": [
+                            "+"
+                        ],
+                        "right": [
+                            {
+                                "factor": {
+                                    "simple": {
+                                        "value": "y"
+                                    },
+                                    "expression": "None"
+                                },
+                                "operator": [
+                                    "*"
+                                ],
+                                "right": [
+                                    {
+                                        "simple": "None",
+                                        "expression": {
+                                            "expression": {
+                                                "left": {
+                                                    "factor": {
+                                                        "simple": {
+                                                            "value": "f"
+                                                        },
+                                                        "expression": "None"
+                                                    },
+                                                    "operator": [
+                                                        "/"
+                                                    ],
+                                                    "right": [
+                                                        {
+                                                            "simple": {
+                                                                "value": "d"
+                                                            },
+                                                            "expression": "None"
+                                                        }
+                                                    ]
+                                                },
+                                                "operator": [],
+                                                "right": []
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                "literal": "None"
+            }
+        }
+    ]
+}

@@ -1,0 +1,315 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "variable_declaration_without_initialization": {
+                        "name": "f",
+                        "type": "integer"
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "y",
+                        "type": "integer",
+                        "value": 100
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "x",
+                        "type": "integer",
+                        "value": 5
+                    }
+                },
+                {
+                    "variable_declaration_with_arithmetic_operations": {
+                        "name": "u",
+                        "type": "integer",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "variable": "x"
+                                }
+                            },
+                            "ops": [
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "variable": "y"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_arithmetic_operations": {
+                        "name": "t",
+                        "type": "integer",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "variable": "x"
+                                },
+                                "ops": [
+                                    "*"
+                                ],
+                                "rights": [
+                                    {
+                                        "variable": "y"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_arithmetic_operations": {
+                        "name": "f",
+                        "type": "integer",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "variable": "x"
+                                }
+                            },
+                            "ops": [
+                                "+",
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "variable": "y"
+                                    },
+                                    "ops": [
+                                        "*"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "expression": {
+                                                "left": {
+                                                    "left": {
+                                                        "variable": "f"
+                                                    },
+                                                    "ops": [
+                                                        "/"
+                                                    ],
+                                                    "rights": [
+                                                        {
+                                                            "variable": "d"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "left": {
+                                        "int_value": 1
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "b",
+                        "type": "boolean",
+                        "value": "false"
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "c",
+                        "type": "char",
+                        "value": "'q'"
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "s",
+                        "type": "string",
+                        "value": "hello bminor\\n"
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "x",
+                        "type": "integer"
+                    }
+                },
+                {
+                    "array_declaration_without_initialization": {
+                        "name": "a",
+                        "art": "array",
+                        "size": 5,
+                        "type": "integer"
+                    }
+                },
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "a",
+                        "art": "array",
+                        "size": 5,
+                        "type": "integer",
+                        "values": [
+                            1,
+                            2,
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                },
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "months",
+                        "art": "array",
+                        "size": 12,
+                        "type": "string",
+                        "values": [
+                            "January",
+                            "February",
+                            "March"
+                        ]
+                    }
+                },
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "b",
+                        "art": "array",
+                        "size": 2,
+                        "type": "boolean",
+                        "values": [
+                            "true",
+                            "false"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "Assignments": [
+                {
+                    "single_value_assignment": {
+                        "variable": "x",
+                        "int_value": 5
+                    }
+                },
+                {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "x",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "variable": "y"
+                                }
+                            },
+                            "ops": [
+                                "-"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "variable": "u"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "single_value_assignment": {
+                        "variable": "b",
+                        "boolean_value": "true"
+                    }
+                }
+            ]
+        },
+        {
+            "Statements": [
+                {
+                    "Decision_Making_Control_Statements": {
+                        "Simple_if_statement": {
+                            "value1": 10,
+                            "Operators": ">",
+                            "value2": 20,
+                            "body": [
+                                {
+                                    "Declarations": [
+                                        {
+                                            "variable_declaration_with_single_value_initialization": {
+                                                "name": "j",
+                                                "type": "integer",
+                                                "value": 100
+                                            }
+                                        },
+                                        {
+                                            "variable_declaration_with_single_value_initialization": {
+                                                "name": "j",
+                                                "type": "integer",
+                                                "value": 100
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "Assignments": [
+                                        {
+                                            "single_value_assignment": {
+                                                "variable": "b",
+                                                "boolean_value": "true"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Assignments": [
+                {
+                    "single_value_assignment": {
+                        "variable": "b",
+                        "boolean_value": "true"
+                    }
+                }
+            ]
+        },
+        {
+            "Statements": [
+                {
+                    "Decision_Making_Control_Statements": {
+                        "Simple_if_statement": {
+                            "value1": 10,
+                            "Operators": ">",
+                            "value2": 20,
+                            "body": [
+                                {
+                                    "Declarations": [
+                                        {
+                                            "variable_declaration_with_single_value_initialization": {
+                                                "name": "j",
+                                                "type": "integer",
+                                                "value": 100
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,63 +1,36 @@
-// This is an extended textX grammar file for handling variable declarations,
-// and basic arithmetic operations in B-Minor
-// https://tomassetti.me/domain-specific-languages-in-python-with-textx/
+// https://textx.github.io/textX/grammar.html#textx-grammar
 // https://github.com/textX/textX/tree/master/examples
+// https://www3.nd.edu/~dthain/courses/cse40243/fall2020/bminor.html
+// https://textx.github.io/textX/grammar.html#grammar-modularizations
+import types
+import declarations
+import statements
+import assignment
+
 Model:
-  declarations*=Declaration
+     // declarations*=Declarations |
+    Model*=Models
 ;
 
-Declaration:
-  name=ID ':' type=Type ('=' init=Expression)? ';'
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////// Statements ////////////////////////////////////////////////
+Models:
+
+    Statements+=Statements |
+    Declarations+=Declarations |
+    Assignments+=Assignment
+
+
+
+
+    // Plus + für eine Liste mit 1 oder mehr Elementen,
+    // wenn es keine Elemente gibt, werden die Deklarationen
+    // nicht mit None initialisiert, wie im Fall von *
+    // "declarations+=Declarations", also null oder mehr.
 ;
-
-Type:
-  'integer' | 'float' | 'string'  // Supports integer, float, and string types
-;
-
-Expression:
-  arith_expression=ArithmeticExpression
-  | literal=Literal;
-
-Literal:
-  value=INT | value=FLOAT | value=STRING
-  | value=ID;  // Behält die Fähigkeit bei, IDs als direkte Werte zu nutzen
-
-ArithmeticExpression:
-  left=Term (operator=AddOp right=Term)*
-;
-
-Term:
-  factor=Factor (('*' | '/') right=Factor)*
-;
-
-Factor:
-  simple=PrimaryExpression
-  | '(' expression=ArithmeticExpression ')'
-;
-
-PrimaryExpression:
-  value=INT | value=FLOAT | value=ID
-  | value=STRING;  // Direkte Unterstützung für String-Literale
-
-AddOp: '+' | '-';
-
-ID:
-  /[a-zA-Z_][a-zA-Z0-9_]*/  // Identifiers can start with a letter or underscore followed by any alphanumeric characters
-;
-
-INT:
-  /-?\d+/  // Matches an integer, including negative numbers
-;
-
-FLOAT:
-  /-?\d+\.\d*/  // Matches a floating-point number, including negatives
-;
-
-STRING:
- /"[^"]*"/  // Matches a double-quoted string
-;
-
-Comment:
-  /\/\/[^\n]*/  // Matches a single-line comment starting with //
-  | /\/\*[\s\S]*?\*\//  // Matches multi-line comments enclosed in /* and */
-;
+////////////////////////////////////////////////////////////////////////////////////////////
