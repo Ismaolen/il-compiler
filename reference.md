@@ -37,16 +37,33 @@ integer
 ```
 
 ## Types
-B-Minor-Minor has two atomic types: integers and booleans.
+
+### Atomic
+B-Minor-Minor has four atomic types: integers, booleans and characters.
 A variable is declared as a name followed by a colon, then a type and an
 optional initializer. For example:
 
 - x: integer;
 - y: integer = 123;
 - b: boolean = false;
+- c: char = 'q';
 
 An integer is always a signed 64 bit value. boolean can take the literal
-values true or false.
+values true or false and a character can be a standardised ASCII-Character.
+
+### Compound 
+B-Minor-Minor also has two compound types containing one or more values of a single atomic type: strings and arrays.
+A variable of these types is declared as a name followed by a colon, then a type and an
+optional initializer. For example:
+
+- s: string = "";
+- hello: string = "hello bminor";
+- a: array [5] integer;
+- b: array [5] integer = {1,2,3,4,5};
+- months: array [12] string = {"January","February","March"};
+- values: array [2] boolean = {true,false};
+
+Strings contain a series of single characters combined into one single string. Arrays always contain one or multiple single values combined into a group.
 
 ## Expressions
 B-Minor-Minor has some of the arithmetic operators found in C, with the same
@@ -54,6 +71,7 @@ meaning and level of precedence:
 - `+` and `-` : addition and subtraction
 - `*` and `\` : multiplication and division
 - `==` `!=` : comparison for equality and non-equality
+- `>` `<` : comparison for greater and smaller than
 - `=` assignment
 
 B-Minor-Minor is strictly typed. This means that you may only assign a value to a variable if the types match exactly. You cannot
