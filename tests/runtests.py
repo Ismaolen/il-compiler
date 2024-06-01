@@ -90,7 +90,7 @@ def run_test_parser(printError):
             
 def main(printError: bool):
 
-    print("\n ---------->>Thain TESTS<<---------- \n")
+    print("\n ---------->>THAIN TESTS<<---------- \n")
     test_path = 'tests/thain'
     assembly_path = 'data/assembly/thain'
     run_test_dir(test_path, assembly_path, "good", printError)
