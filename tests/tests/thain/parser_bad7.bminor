@@ -1,7 +1,6 @@
 // if must be matched
 x:integer = 5;
-main:function void()=
-{
-	x+1;
-	if(x > 5)
-}
+
+x+1;
+if(x > 5)
+

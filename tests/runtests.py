@@ -92,7 +92,7 @@ def main(printError: bool):
 
     print("\n ---------->>Thain TESTS<<---------- \n")
     test_path = 'tests/thain'
-    assembly_path = 'data/thain'
+    assembly_path = 'data/assembly/thain'
     run_test_dir(test_path, assembly_path, "good", printError)
     run_test_dir(test_path, assembly_path, "bad", printError)
 
@@ -101,7 +101,7 @@ def main(printError: bool):
 
     print("\n ---------->>IMPLEMENTATION STATUS TESTS<<---------- \n")
     test_path = 'tests/implementation_status'
-    assembly_path = 'data/implementation_status'
+    assembly_path = 'data/assembly/implementation_status'
     run_test_dir(test_path, assembly_path, "good", printError)
     run_test_dir(test_path, assembly_path, "bad", printError)
     

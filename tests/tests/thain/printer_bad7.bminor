@@ -1,6 +1,4 @@
 /* No invalid seqeuences of operators */
 
-main:function integer ( x:integer ) = {
+return x + * 5 * - 7;
 
-        return x + * 5 * - 7;
-}

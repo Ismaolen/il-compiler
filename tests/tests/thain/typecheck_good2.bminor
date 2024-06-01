@@ -3,11 +3,7 @@
 x: integer = 5;
 y: integer = 10;
 
-test: function integer();
+x:integer = y * 10 + 15;
 
-main: function void ()=
-{
-	x:integer = y * 10 + 15;
-}
 
 

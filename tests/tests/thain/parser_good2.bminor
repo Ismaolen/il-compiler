@@ -2,10 +2,9 @@
 x:integer = 5;
 y:integer;
 
-main: function void () =
-{
-	x:integer;
-	y:integer = 16;
-	w:boolean = true;
-	q:boolean;
-}
+
+x:integer;
+y:integer = 16;
+w:boolean = true;
+q:boolean;
+

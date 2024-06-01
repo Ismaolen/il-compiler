@@ -54,8 +54,5 @@ def main():
     return 0
 
 if __name__ == '__main__':
-<<<<<<< HEAD
+    
     main()
-=======
-    main()
->>>>>>> f5c2209b3590ebe3e6fc948fa9f47f97548561ce

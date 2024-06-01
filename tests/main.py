@@ -65,8 +65,8 @@ def main(in_file: str, out_file: str, log_level: int):
     # Path details
     grammar_path = 'grammar/bminor.tx'
     source_code_path = in_file
-    ast_output_path = 'data/ast.json'
-    sem_checked_ast_output_path = 'data/sem_checked_ast.json'
+    ast_output_path = 'data/json_asts/ast.json'
+    sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
     assembly_output_path = out_file
 
     # Creating and using the parser

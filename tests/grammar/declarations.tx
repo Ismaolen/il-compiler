@@ -1,0 +1,125 @@
+
+import types
+import expressions
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////// Declarations ////////////////////////////////////////////////
+Declarations:
+    variable_declaration_without_initialization=variable_declaration_without_initialization |
+    variable_declaration_with_single_value_initialization=variable_declaration_with_single_value_initialization |
+    variable_declaration_with_arithmetic_operations=variable_declaration_with_arithmetic_operations |
+    array_declaration_without_initialization=array_declaration_without_initialization |
+    array_declaration_with_initialization=array_declaration_with_initialization
+;
+////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////
+//                                  s: integer;
+// Um eine variable zu parsen die ohne value deklariert wurde diese mit einem default wert mit null zu setzen
+// kann später erweitert werden mit spezifische default werte wie 0 für integer und leeres string für
+// string type und None für boolen usw.
+// mit ('=' value=Value)? initialisieren wir eine variable mit eine default value, wenn diese nicht gesetzt wurde.
+variable_declaration_without_initialization:
+    !KEYWORD name=ID ':' type=Type  ('=' value=Default_value)? ';'
+;
+Default_value:
+"null"
+;
+////////////////////////////////////////////////////////////////////////////////////
+
+
+////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////   y: integer = 100; /////////////////////////////////////
+variable_declaration_with_single_value_initialization:
+    !KEYWORD name=ID ':' type=Type '='
+     value=Literal
+    ';'
+;
+
+
+
+////////////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////// a: array [5] integer; /////////////////////////////////
+array_declaration_without_initialization:
+    !KEYWORD name=ID ':' art='array' '[' size=INT ']'  type=Type  ('=' value=Default_values)? ';'
+;
+
+Default_values:
+"null"
+;
+////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////
+////////////////////// a: array [5] integer = {1,2,3,4,5}; ///////////////////////
+// months: array [12] string = {"January","February","March",...};
+//  values+=Literal[',']  repräsentiert eine Liste von Literale die sich innerhalb {...} befinden.
+array_declaration_with_initialization:
+    !KEYWORD name=ID ':' art='array' '[' size=INT ']'  type=Type '=' '{' values+=Literal[',']  '}' ';'
+;
+///////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+///////////////////////////////////////////////////////////////////////////////////
+////////////////////////// u: integer = x + y; ///////////////////////////////////
+////////////////////////// f: integer = x + y * (f / d) + 1; ////////////////////
+// Beste variante für bessere sichtbarkeit und keine Verschachtlungen
+variable_declaration_with_arithmetic_operations:
+    !KEYWORD name=ID ':' type=Type '=' expression=AddExpr ';'
+;
+
+
+///////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

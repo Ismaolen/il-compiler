@@ -2,6 +2,7 @@ import json
 import os
 import textx
 from textx import get_children_of_type, get_metamodel
+from textx.export import metamodel_export
 
 from logger.logger import print_status
 from src.data_storage import save_data_in_json_format, load_file
@@ -25,7 +26,9 @@ class Parser:
             # raise FileNotFoundError(f"Grammar file {self.grammar_file} not found.")
             print_status("Loading Grammar file", FileNotFoundError(f"Grammar file {self.grammar_file} not found."))
         # Load the grammar file into a metamodel using textX.
-        self.metamodel = textx.metamodel_from_file(self.grammar_file)
+        self.metamodel = textx.metamodel_from_file(self.grammar_file, debug=False)
+        metamodel_export(self.metamodel, 'data/ast_dot_files/hello_meta.dot')
+
         print_status(f"Grammar successfully loaded from file: {self.grammar_file}.", True)
 
     def parse(self, source_code_file):
@@ -41,8 +44,19 @@ class Parser:
         print_status(f'Successfully loaded source code from filename: {source_code_file}', True)
 
         # Parse the source text into an AST using the loaded metamodel.
-        self.ast = self.metamodel.model_from_str(source_text)
-        print_status("Parsing completed.", True)
+        print(source_text)
+        # self.ast = self.metamodel.model_from_str(source_text)  # , debug=False)
+        self.ast = self.metamodel.model_from_str(source_text, debug=False)
+
+        # self.print_ast(self.ast)
+
+        # model_ast_data = self.collect_ast_data(self.ast)
+        model_ast_data = self.ast_to_dict(self.ast)
+        save_data_in_json_format(model_ast_data, "data/json_asts/ast2.json")
+
+        exit(0)
+
+        # print_status("Parsing completed.", True)
         return self.ast  # Return the generated AST.
 
     def save_ast(self, output_file):
@@ -59,39 +73,65 @@ class Parser:
         save_data_in_json_format(ast_dict, output_file)
         print_status(f"Data saved to {output_file}", True)
 
-    def ast_to_dict(self, node, processed_nodes=None):
+    def ast_to_dict(self, node):
         """
         Recursively convert the AST nodes to a dictionary, ensuring all values are JSON serializable.
         Avoid infinite recursion by tracking processed nodes and exclude non-serializable properties.
         """
-        if processed_nodes is None:
-            processed_nodes = set()  # Initialize a set to track processed nodes, preventing infinite loops
-
-        node_id = id(node)  # Get the memory address of the node, used as a unique identifier
-        if node_id in processed_nodes:
-            # If this node has already been processed, return a placeholder to prevent infinite recursion
-            return f"Cyclic reference to {node.__class__.__name__}"
-
-        # Mark this node as processed by adding its ID to the set
-        if isinstance(node, (list, dict)) or hasattr(node, '__dict__'):
-            processed_nodes.add(node_id)
-
         if isinstance(node, list):
             # If the node is a list, apply this function recursively to each element
-            return [self.ast_to_dict(item, processed_nodes) for item in node]
-        elif hasattr(node, '__dict__'):
+            return [self.ast_to_dict(item) for item in node]
+        if hasattr(node, '__dict__'):
             # If the node is an object, iterate through its dictionary to process each attribute
             result = {}
             for key, value in node.__dict__.items():
                 # Ignore private attributes, callable attributes, and the parent attribute
-                if key.startswith('_') or callable(getattr(node, key)) or key == 'parent':
+                if key.startswith('_') or key == 'parent':
                     continue
                 # Recursively process each attribute and add to result dictionary
-                result[key] = self.ast_to_dict(value, processed_nodes)
+                # print(key)
+                # Bestimmte Einträge ignorieren, die nicht initialisiert wurden für bessere AST-Sichtbarkeit.
+                if self.ignore_not_initialize_entries(key, value):
+                    continue
+                result[key] = self.ast_to_dict(value)
             return result
-        elif hasattr(node, '__iter__') and not isinstance(node, str):
-            # If the node is an iterable (like a tuple), process each item except if it's a string
-            return [self.ast_to_dict(item, processed_nodes) for item in node]
         else:
             # Return the node as is if it's a basic type (int, str, float, bool) or convert to string if not
-            return node if isinstance(node, (int, str, float, bool)) else str(node)
+            print(node)
+            # return node
+            if node is None:
+                return "None"
+            else:
+                return node
+            # return "None" if node is null else node
+
+    def ignore_not_initialize_entries(self, key, value):
+        # Ignorieren von nicht gesetzten Einträgen für bessere Sichtbarkeit in AST
+        if (key in {'expression', 'int_value', 'boolean_value', 'char_value', 'str_value', 'variable', 'value'}
+                and value in {None}):
+            # Es besteht das Problem, dass Werte,
+            # die mit 0 initialisiert wurden, auch wieder gelöscht
+            # werden, was sich später als nachteilig erweisen kann.
+            return True
+
+        if (key in {'variable_declaration_with_single_value_initialization',
+                    'variable_declaration_with_arithmetic_operations',
+                    'array_declaration_without_initialization',
+                    'array_declaration_with_initialization',
+                    'single_value_assignment',
+                    'assignment_with_arithmetic_operations',
+                    'variable_declaration_without_initialization'}
+                and value is None):
+            # Es besteht das Problem, dass Werte,
+            # die mit 0 initialisiert wurden, auch wieder gelöscht
+            # werden, was sich später als nachteilig erweisen kann.
+            return True
+
+        # Ignorieren von Listen, die nicht gesetzt sind, für eine bessere Sichtbarkeit
+        # in den AST not value, um zu prüfen, ob die übergebene Liste leer ist.
+        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments'} and not value:
+            # print(value)
+            # print(key)
+            return True
+        else:
+            return False
