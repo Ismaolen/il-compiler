@@ -58,7 +58,7 @@ If output of errors is wanted, use option `-p` for printing errors:
 python runtests.py -p
 ```
 
-The tests in Parser, PRinter, Scanner and typecheck have been gathered from the [Github](https://github.com/dthain/compilerbook-examples/tree/master/tests) page of Douglas Thain and some have been modified.
+The tests in 'thain' have been gathered from the [Github](https://github.com/dthain/compilerbook-examples/tree/master/tests) page of Douglas Thain and some have been modified.
 
 
 ## Authors 
