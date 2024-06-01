@@ -5,59 +5,27 @@
 
 // Variable declarations
 x: integer = 0;
-x: integer = "0";
-x: integer = " ";
-x: integer = "";
-x: integer = '';
-x: boolean = none;
-x: integer = d;
-f: integer;
-b: boolean = false;
-y: integer = 100;
-x: integer = 5;
-u: integer = x + y;
-t: integer = x * y;
-f: integer = x + y * (f / d) + 1;
-b: boolean = false;
-c: char    = 'q';
-s: string  = "hello bminor\n";
 
 
 // Array declaration
-a: array [5] integer;
-a: array [0] integer;
-a: array [5] integer = {1,2,3,4,5};
+a_array_not_initialized: array [5] integer;
+a_array_wrong_size: array [0] integer;
+a_array_with_initial_values: array [5] integer = {1,2,3,4,5};
 months: array [12] string = {"January","February","March"};
 b: array [2] boolean = {true,false};
 
 
 
-
-
-// value_assignment
-x = 5;
-x = y - u;
-b = true;
-
-
-
-
-
-// If statements
 if( 10 > 20 )
 {
 j: integer = 100;
-j: integer = 100;
+r: integer = 100;
 b = true;
 }
-b = true;
-
-
-
 
 if( 10 > 20 )
 {
-j: integer = 100;
+b: integer = 100;
 }
 
 
