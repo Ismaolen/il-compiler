@@ -1,7 +1,9 @@
 import os
-import subprocess
+import sys
 
+import subprocess
 import argparse
+
 from logger.logger import print_status
 from logger.logger import set_log_level
 
