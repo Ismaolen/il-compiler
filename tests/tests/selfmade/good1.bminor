@@ -1,8 +1,63 @@
-y: integer = 50;
+
+
+
+
+
+
+f: integer;
+
+
+y: integer = 100;
+
+
+if( 10 > 20 )
+{
+j: integer = 100;
+}
+if( 10 > 20 )
+{
+j: integer = 100;
+}
+
+
 x: integer = 5;
-f: integer = 10;
-t: integer = x + y - f;
-// t: integer = x * y - f;
+u: integer = x + y;
+
+
+
+
+
+t: integer = x * y;
+
+f: integer = x + y * (f / d) + 1;
+x = y - u;
+a: array [5] integer;
+a: array [5] integer = {1,2,3,4,5};
+months: array [12] string = {"January","February","March"};
+b: array [2] boolean = {true,false};
+
+b: boolean = false;
+
+
+
+
+// f: integer = 10;
+// c: char    = 'q';
+// s: string  = "hello bminor\n";
+// b: boolean = false;
+
+
+
+
+
+// t: integer = y;
+
+//t: integer = x + y * (f / d);
+// t: integer = x * y;
 
 // h: integer = x + y + y;
 // s: string  = "hello bminor";
+
+c: char    = 'q';
+s: string  = "hello bminor\n";
+x: integer = 0;

@@ -1,6 +1,6 @@
 .intel_syntax noprefix
 .section .data
-y: .long 80         # Deklaration und Initialisierung der Variable y
+y: .long 8000000000000000         # Deklaration und Initialisierung der Variable y
 x: .long 25          # Deklaration und Initialisierung der Variable x
 f: .long 0           # Deklaration der Variable f
 u: .long 10          # Deklaration der Variable u
@@ -17,7 +17,6 @@ _start:
     mov eax, [x]    # eax = x (25)
     add eax, [y]    # eax = x + y (105)
     add eax, [y]    # eax = x + y + y (185)
-    sub eax, [u]    # eax = x + y + y - u (175)
 
     # Speichern des Ergebnisses in t
     mov [t], eax    # t = 185
@@ -29,8 +28,6 @@ _start:
     call printf     # printf("Ergebnis: %d\n", 185)
 
     # Setze das Ergebnis in edi, welches als Exit-Code verwendet wird
-    # Achtung, der exit code darf nur in einem gültigem Bereich legen zwischen 0 und 255,
-    # wenn der exit code höher als 255 ist, wird dann nur der rest der Division ausgegeben z.B. 271 mod 256= 15
     # Version 1 um exit aufzurufen und das Programm mit einem bestimmten Rückgabewert aufzurufen.
     mov eax, [t]    # Lade den Rückgabewert in eax
     mov edi, eax    # Kopiere eax nach edi für den Exit-Code
