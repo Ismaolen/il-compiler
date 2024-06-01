@@ -1,6 +1,6 @@
 .intel_syntax noprefix
 .section .data
-y: .long 8000000000000000         # Deklaration und Initialisierung der Variable y
+y: .long 80         # Deklaration und Initialisierung der Variable y
 x: .long 25          # Deklaration und Initialisierung der Variable x
 f: .long 0           # Deklaration der Variable f
 u: .long 10          # Deklaration der Variable u
