@@ -21,7 +21,7 @@ class CodeGenerator:
     def initialize_data_section(self):
         self.code += ".intel_syntax noprefix\n"
         self.code += ".section .data\n"
-        for declaration in self.data["declarations"]:
+        for declaration in self.data["Declarations"]:
             if declaration["init"] == "None":
                 # Initialisierung mit 0 für Variablen ohne spezifischen Initialwert
                 self.code += f"{declaration['name']}: .long 0          # Deklaration der Variable {declaration['name']}\n"

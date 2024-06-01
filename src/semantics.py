@@ -6,14 +6,19 @@ from src.data_storage import load_data_from_json, save_data_in_json_format
 
 Für das gegebene Abstract Syntax Tree (AST) werden folgende semantische Prüfungen durchgeführt werden:
 
-1. **Deklarations- und Zuweisungskonflikte**:
+1. **Deklarations- und Zuweisungskonflikte**: ✓
     - Prüfen, ob Variablen mehrfach deklariert werden (siehe check_duplicate_declarations).
     - Sicherstellen, dass Variablen nur einmal deklariert werden (siehe check_duplicate_declarations).
 
-2. **Typüberprüfung**:
-    - Prüfen, ob die angegebenen Typen bei der Deklaration von Variablen bzw. Arrays in b-minor unterstützt werden.
+2. **Typüberprüfung**: 
+    - Prüfen, ob die angegebenen Typen bei der Deklaration  ✓
+    von Variablen bzw. Arrays in b-minor unterstützt werden (Wird bereits von textX unterstützt sehe types.tx "type=Type").
+    Wenn nicht der richtige Type angegeben wird kommt folgendes raus:  
+    textx.exceptions.TextXSyntaxError: None:7:4: Expected 'integer' or 'boolean' or 'char' or 'string' or 'array' => 'ations x: *intege = 0'
     - Sicherstellen, dass die bei der Deklaration zugewiesenen Werte den 
     angegebenen Typen der Variablen entsprechen. 
+    (Das kann man auch mit TextX machen, indem man für jeden Typ eine eigene Declaration-Eintrag macht,     
+    aber das ist umständlich in TextX aber in Python viel einfacher.)
 
 3. **Initialisierungsüberprüfung**:
     - Prüfen, ob Variablen vor ihrer Verwendung initialisiert wurden (Siehe check_initialization_before_use).

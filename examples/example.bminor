@@ -4,8 +4,19 @@
 
 
 // Variable declarations
-x: integer = 0;
+x: integer = 30;
+y: integer = 50;
 
+
+
+
+
+
+
+
+
+
+/*
 
 // Array declaration
 a_array_not_initialized: array [5] integer;
@@ -28,7 +39,7 @@ if( 10 > 20 )
 b: integer = 100;
 }
 
-
+*/
 
 
 
