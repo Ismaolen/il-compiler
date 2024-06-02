@@ -1,7 +1,7 @@
 codegen_tests.py
 grammar_tests.py
 semantics_tests.py
-data/ast_dot_files/
+data/ast_dot_files/hello_meta.dot
 data/parser/*.json
 data/json_asts/ast2.json
 data/assembly/thain/*.s
