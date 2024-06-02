@@ -4,8 +4,21 @@
 
 
 // Variable declarations
-x: integer = 30;
-y: integer = 50;
+x: integer = 40;
+y: integer = 40;
+
+f: integer = 60;
+
+// 80
+result1: integer = y + x;
+// 61
+result2: integer = (f * x) / y + 1;
+// 40
+result3: integer = y + 1 / ((y * x) / f);
+
+print "\nResult 1 value:\t", result1;
+print "\nResult 2 value:\t", result2;
+print "\nResult 3 value:\t", result3;
 
 
 
@@ -13,33 +26,6 @@ y: integer = 50;
 
 
 
-
-
-
-/*
-
-// Array declaration
-a_array_not_initialized: array [5] integer;
-a_array_wrong_size: array [0] integer;
-a_array_with_initial_values: array [5] integer = {1,2,3,4,5};
-months: array [12] string = {"January","February","March"};
-b: array [2] boolean = {true,false};
-
-
-
-if( 10 > 20 )
-{
-j: integer = 100;
-r: integer = 100;
-b = true;
-}
-
-if( 10 > 20 )
-{
-b: integer = 100;
-}
-
-*/
 
 
 

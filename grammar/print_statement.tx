@@ -1,0 +1,28 @@
+import types
+import expressions
+
+
+
+
+// Definition des PrintStatements
+PrintStatement:
+    'print'  PrintExpressionList  ';'
+;
+
+// Eine Liste von Ausdrücken und/oder Literalen, die gedruckt werden sollen
+PrintExpressionList:
+    values+=PrintExpression[',']
+;
+
+// Ein Ausdruck oder Literal, das gedruckt werden soll
+PrintExpression:
+    IndexedAccess | Print_Literal
+;
+
+Print_Literal:
+ int_value=zero_or_int | char_value=char_or_none | str_value=string_or_empty_string | variable=variable_or_none
+;
+
+IndexedAccess:
+ array=variable_or_none '[' index=INT ']'
+;

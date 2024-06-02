@@ -6,7 +6,7 @@ import types
 import declarations
 import statements
 import assignment
-
+import print_statement
 Model:
      // declarations*=Declarations |
     Model*=Models
@@ -23,7 +23,9 @@ Models:
 
     Statements+=Statements |
     Declarations+=Declarations |
-    Assignments+=Assignment
+    Assignments+=Assignment |
+    PrintStatements+=PrintStatement
+
 
 
 

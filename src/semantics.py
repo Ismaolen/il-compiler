@@ -73,12 +73,12 @@ class SemanticAnalyzer:
             )
             if variable_name: # check if name is not None
                 # Check if a variable with a specific name has already been declared.
-                if variable_name in self.declared_variables:
+                if variable_name in self.declared_variables or variable_name in self.declared_arrays:
                     print_status("Error:\t", Exception(f"Duplicate declaration of variable '{variable_name}'."))
                 # Add the variable name to the list to mark it as having already been declared.
                 self.declared_variables.append(variable_name)
             if array_name:
-                if array_name in self.declared_arrays:
+                if array_name in self.declared_variables or array_name in self.declared_arrays:
                     print_status("Error:\t", Exception(f"Duplicate declaration of array '{array_name}'."))
                 self.declared_arrays.append(array_name)
             # print(variable_name)
@@ -92,9 +92,9 @@ class SemanticAnalyzer:
                 test_dict.get('Gfg', {}).get('is') https://www.geeksforgeeks.org/python-dictionary-get-method/
         """
         for model in models:
-            # print(list(model.keys()))
             # To check, if the main entry include a specific name and extract it into a separate list.
             if list(model.keys()) == ['Declarations']:
+                # print("was")
                 declarations = model['Declarations']
                 self.process_declarations(declarations)
             if list(model.keys()) == ['Statements']:
@@ -195,7 +195,9 @@ class SemanticAnalyzer:
         Performs semantic analysis on the AST to ensure variable declarations and uses are valid.
         """
         nodes = self.ast['Model']
+
         self.check_duplicate_declarations(nodes)
+
         print_status("Semantic analysis completed.", True)
 
     def save_sem_checked_ast(self, output_file):

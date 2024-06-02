@@ -105,6 +105,10 @@ class Parser:
             # werden, was sich später als nachteilig erweisen kann.
             return True
 
+        if (key in {'Less_than', 'Greater_than', 'Less_than_or_equal_to',
+                    'Greater_than_or_equal_to', 'Equal_to', 'Not_equal_to'} and value is ""):
+            return True
+
         if (key in {'variable_declaration_with_single_value_initialization',
                     'variable_declaration_with_arithmetic_operations',
                     'array_declaration_without_initialization',
@@ -120,7 +124,7 @@ class Parser:
 
         # Ignorieren von Listen, die nicht gesetzt sind, für eine bessere Sichtbarkeit
         # in den AST not value, um zu prüfen, ob die übergebene Liste leer ist.
-        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments'} and not value:
+        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments', 'PrintStatements'} and not value:
             # print(value)
             # print(key)
             return True
