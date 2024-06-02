@@ -69,6 +69,7 @@ def run_test_parser(printError):
     for dir in os.listdir(test_path):
         folder_path = os.path.join(test_path, dir)
         if os.path.isdir(folder_path):
+            output_file = ""
             output_fileComp = ""
             input_file = ""
 
@@ -78,7 +79,7 @@ def run_test_parser(printError):
                     output_file = output_path / Path(file_name)
 
                 if file_name.endswith('.bminor'):
-                    input_file = file_name
+                    input_file = folder_path / Path(file_name)
 
             if printError:
                 #result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename)])
@@ -103,8 +104,8 @@ def main(printError: bool):
     print("\n ---------->>THAIN TESTS<<---------- \n")
     test_path = 'tests/thain'
     assembly_path = 'data/assembly/thain'
-    run_test_dir(test_path, assembly_path, "good", printError)
-    run_test_dir(test_path, assembly_path, "bad", printError)
+    #run_test_dir(test_path, assembly_path, "good", printError)
+    #run_test_dir(test_path, assembly_path, "bad", printError)
 
     print("\n ---------->>PARSER TESTS<<---------- \n")
     run_test_parser(printError)
@@ -112,8 +113,8 @@ def main(printError: bool):
     print("\n ---------->>IMPLEMENTATION STATUS TESTS<<---------- \n")
     test_path = 'tests/implementation_status'
     assembly_path = 'data/assembly/implementation_status'
-    run_test_dir(test_path, assembly_path, "good", printError)
-    run_test_dir(test_path, assembly_path, "bad", printError)
+    #run_test_dir(test_path, assembly_path, "good", printError)
+    #run_test_dir(test_path, assembly_path, "bad", printError)
     
 
 

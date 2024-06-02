@@ -1,3 +1,6 @@
 codegen_tests.py
 grammar_tests.py
 semantics_tests.py
+data/ast_dot_files/
+data/json_asts/ast1.json
+data/json_asts/ast2.json

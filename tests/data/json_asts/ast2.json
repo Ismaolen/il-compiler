@@ -7,7 +7,7 @@
                         "name": "b",
                         "type": "boolean",
                         "value": {
-                            "int_value": 55
+                            "boolean_value": "false"
                         }
                     }
                 }
