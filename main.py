@@ -50,7 +50,7 @@ def main():
 
     # Build and run the assembly code
     # print("Current directory:", os.getcwd())
-    subprocess.run(["executer/build_and_run.sh"])
+    subprocess.run(["executor/build_and_run.sh"])
 
 
 if __name__ == '__main__':
