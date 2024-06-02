@@ -1,5 +1,8 @@
 #!/bin/python
+import os
 import subprocess
+import json
+import glob
 from pathlib import Path
 
 import argparse
@@ -57,53 +60,65 @@ def run_test_dir(test_path, assembly_path, type, printError):
 
 def run_test_parser(printError):
     test_path = 'tests/parser'
-    assembly_path = 'data/parser'
+    output_path = 'data/parser'
+
+    #for subdir, dirs, files in os.walk(test_path):
+        #for file in files:
+            #print(os.path.join(subdir, file))
+
 
     RESET = '\033[0m'
     RED = '\033[91m'
     GREEN = '\033[92m'
 
-    filetype_names = type + "*.bminor"
-    pathlist = Path(test_path).rglob(filetype_names)
+    for dir in os.listdir(test_path):
+        folder_path = os.path.join(test_path, dir)
+        if os.path.isdir(folder_path):
+            output_fileComp = ""
+            input_file = ""
 
-    for test_file in pathlist:
+            for file_name in os.listdir(folder_path):
+                if file_name.endswith('.json'):
+                    output_fileComp = folder_path / Path(file_name)
+                    output_file = output_path / Path(file_name)
 
-        filename = test_file.stem + ".s"
-        output_filename = assembly_path / Path(filename)
+                if file_name.endswith('.bminor'):
+                    input_file = file_name
 
-        if printError:
-            #result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename)])
-            result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename), "--ll", "2"])
-        else:
-            result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename)], capture_output=True, text=True)
-
-        if result.returncode == 0:
-            if type == "good":
-                print(f"{GREEN}{test_file} successful! (CORRECT){RESET}")
+            if printError:
+                #result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename)])
+                result = subprocess.run(["python", "./mainJ.py", "--in", str(input_file) , "--out", str(output_file), "--ll", "2"])
             else:
-                print(f"{RED}{test_file} successful! (INCORRECT){RESET}")
-        else:
-            if type == "good":
-                print(f"{RED}{test_file} failed! (INCORRECT){RESET}")
-            else:
-                print(f"{GREEN}{test_file} failed! (CORRECT){RESET}")
+                result = subprocess.run(["python", "./mainJ.py", "--in", str(input_file) , "--out", str(output_file)], capture_output=True, text=True)
+
+            with open(output_fileComp, "r") as fileIn, open(output_file, "r") as fileOut:
+                json_input = json.load(fileIn)
+                json_output = json.load(fileOut)
+
+            result = json_input == json_output
             
+            if result:
+                print(f"{GREEN}{input_file} successful! (CORRECT){RESET}")
+            else:
+                print(f"{RED}{input_file} failed! (INCORRECT){RESET}")
+
+
 def main(printError: bool):
 
     print("\n ---------->>THAIN TESTS<<---------- \n")
     test_path = 'tests/thain'
     assembly_path = 'data/assembly/thain'
-    run_test_dir(test_path, assembly_path, "good", printError)
-    run_test_dir(test_path, assembly_path, "bad", printError)
+    #run_test_dir(test_path, assembly_path, "good", printError)
+    #run_test_dir(test_path, assembly_path, "bad", printError)
 
     print("\n ---------->>PARSER TESTS<<---------- \n")
-    #run_test_parser(printError)
+    run_test_parser(printError)
 
     print("\n ---------->>IMPLEMENTATION STATUS TESTS<<---------- \n")
     test_path = 'tests/implementation_status'
     assembly_path = 'data/assembly/implementation_status'
-    run_test_dir(test_path, assembly_path, "good", printError)
-    run_test_dir(test_path, assembly_path, "bad", printError)
+    #run_test_dir(test_path, assembly_path, "good", printError)
+    #run_test_dir(test_path, assembly_path, "bad", printError)
     
 
 

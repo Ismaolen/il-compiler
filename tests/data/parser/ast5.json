@@ -1,0 +1,27 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "months",
+                        "art": "array",
+                        "size": 3,
+                        "type": "string",
+                        "values": [
+                            {
+                                "str_value": "January"
+                            },
+                            {
+                                "str_value": "February"
+                            },
+                            {
+                                "str_value": "March"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
