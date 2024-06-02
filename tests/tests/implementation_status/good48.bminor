@@ -1,0 +1,7 @@
+y: integer = 100;
+x: integer = 5;
+z: integer = 5;
+o: integer = 5;
+p: integer = 5;
+w: integer = 5;
+u: integer = (y * x) / ((w + p - o) * z);

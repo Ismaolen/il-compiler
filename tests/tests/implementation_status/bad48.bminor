@@ -1,0 +1,3 @@
+y: integer = 100;
+c: char    = 'q';
+u: integer = y + c;

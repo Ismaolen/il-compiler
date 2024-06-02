@@ -62,11 +62,6 @@ def run_test_parser(printError):
     test_path = 'tests/parser'
     output_path = 'data/parser'
 
-    #for subdir, dirs, files in os.walk(test_path):
-        #for file in files:
-            #print(os.path.join(subdir, file))
-
-
     RESET = '\033[0m'
     RED = '\033[91m'
     GREEN = '\033[92m'
@@ -108,8 +103,8 @@ def main(printError: bool):
     print("\n ---------->>THAIN TESTS<<---------- \n")
     test_path = 'tests/thain'
     assembly_path = 'data/assembly/thain'
-    #run_test_dir(test_path, assembly_path, "good", printError)
-    #run_test_dir(test_path, assembly_path, "bad", printError)
+    run_test_dir(test_path, assembly_path, "good", printError)
+    run_test_dir(test_path, assembly_path, "bad", printError)
 
     print("\n ---------->>PARSER TESTS<<---------- \n")
     run_test_parser(printError)
@@ -117,8 +112,8 @@ def main(printError: bool):
     print("\n ---------->>IMPLEMENTATION STATUS TESTS<<---------- \n")
     test_path = 'tests/implementation_status'
     assembly_path = 'data/assembly/implementation_status'
-    #run_test_dir(test_path, assembly_path, "good", printError)
-    #run_test_dir(test_path, assembly_path, "bad", printError)
+    run_test_dir(test_path, assembly_path, "good", printError)
+    run_test_dir(test_path, assembly_path, "bad", printError)
     
 
 

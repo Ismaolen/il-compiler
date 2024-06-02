@@ -1,0 +1,3 @@
+y: integer = 100;
+x: integer = 5;
+u: integer = y // x;

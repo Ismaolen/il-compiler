@@ -32,6 +32,18 @@ def parser_init():
     )
 
     parser.add_argument(
+        "--out",
+        help="Path to assembly output file",
+        action="store",
+        dest="out_file",
+        nargs='?',
+        const='data/output.s',
+        required=False,
+        type=str,
+        default='data/output.s'
+    )
+
+    parser.add_argument(
         "--ll",
         help="Log level",
         action="store",
@@ -46,14 +58,14 @@ def parser_init():
     return parser
 
 
-def main(in_file: str, log_level: int):
+def main(in_file: str, out_file: str, log_level: int):
 
     set_log_level(log_level)
 
     # Path details
     grammar_path = 'grammar/bminor.tx'
     source_code_path = in_file
-    ast_output_path = 'data/json_asts/ast.json'
+    ast_output_path = out_file
 
     # Creating and using the parser
     parser = Parser(grammar_path)
@@ -69,5 +81,6 @@ if __name__ == '__main__':
 
     main(
         args["in_file"],
+        args["out_file"],
         args["log_level"]
     )
