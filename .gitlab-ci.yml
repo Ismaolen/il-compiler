@@ -35,6 +35,7 @@ run:
       - src/* 
       - grammar/* 
       - executor/* 
+      - tests/*.py
   artifacts:
     paths:
       - ./*
