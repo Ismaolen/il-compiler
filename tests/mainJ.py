@@ -7,7 +7,7 @@ import argparse
 from logger.logger import print_status
 from logger.logger import set_log_level
 
-from src.grammar import Parser
+from src.grammarJ import Parser
 from src.semantics import SemanticAnalyzer
 from src.codegen import CodeGenerator
 from src.data_storage import load_data_from_json
@@ -40,7 +40,7 @@ def parser_init():
         const='data/output.s',
         required=False,
         type=str,
-        default='data/output.s'
+        default='data/json_asts/ast.json'
     )
 
     parser.add_argument(
