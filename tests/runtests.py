@@ -117,7 +117,6 @@ def main(printError: bool):
     run_test_dir(test_path, assembly_path, "bad", printError)
     
 
-
 if __name__ == '__main__':
     args = vars(parser_init().parse_args())
 
