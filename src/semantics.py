@@ -8,6 +8,8 @@ class SemanticAnalyzer:
         Initializes the semantic analyzer.
         """
         self.ast = None
+        self.itialized_variables = {}
+        self.unitialized_variables = {}
 
     def load_ast(self, input_file):
         """
@@ -26,23 +28,96 @@ class SemanticAnalyzer:
         if self.ast is None:
             # Ensure there is an AST to analyze; raise an error if not
             print_status("Loading AST", Exception("No AST loaded. Please load an AST before performing analysis."))
+
         print_status("Performing semantic analysis...", True)
 
-        defined_variables = {}  # Initialize a dictionary to track defined variables.
-        for declaration in self.ast['declarations']:
-            var_name = declaration['name']  # Get the variable name from the declaration.
-            var_type = declaration['type']  # Get the variable type from the declaration.
-            if var_name in defined_variables:
-                # Check if the variable has already been defined, which is not allowed.
-                print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
-            # Add the variable to the dictionary of defined variables.
-            defined_variables[var_name] = var_type
-
-            if 'init' in declaration and declaration['init'] is not None:
-                # If there is an initialization expression, validate it.
-                self.validate_expression(declaration['init'], defined_variables)
+        for block in self.ast['Model']:
+            self.get_defined_variables(block['Declarations']) # Initialize a dictionary to track defined variables.
 
         print_status("Semantic analysis completed.", True)
+
+
+    def get_defined_variables(self, node):
+        """
+        Initialize a dictionary to track defined variables.
+        :param node: Declaration node.
+        """
+
+        for declaration in node:
+            var_name = {}  # Get the variable name from the declaration.
+            var_type = {}
+
+            if ('variable_declaration_without_initialization' in declaration and
+                    declaration['variable_declaration_without_initialization'] is not None):
+
+                variable = declaration['variable_declaration_without_initialization']
+                var_name = variable['name']  # Get the variable name from the declaration.
+                var_type = variable['type']  # Get the variable type from the declaration.
+                self.push_back_uninitialized_variable(var_name, var_type)
+
+            if ('variable_declaration_with_single_value_initialization' in declaration and
+                    declaration['variable_declaration_with_single_value_initialization'] is not None):
+
+                variable = declaration['variable_declaration_with_single_value_initialization']
+                self.check_decl_types(variable)  # Check if variable declaration has correct type.
+                var_name = variable['name']  # Get the variable name from the declaration.
+                var_type = variable['type']  # Get the variable type from the declaration.
+                self.push_back_initialized_variable(var_name, var_type)
+
+
+    def check_decl_types(self, variable):
+        """
+        Checks declaration types in the AST node.
+        :param variable: The variable to check.
+        """
+        var_name = variable['name']  # Get the variable name from the declaration.
+        var_type = variable['type']  # Get the variable type from the declaration.
+        var_value_key = variable['value']  # Get the variable type from the declaration.
+        var_value_type = {} # The value type to be checked.
+        var_value = {} # The value of the variable, used for errors.
+
+
+        if ('int_value' in var_value_key and var_value_key['int_value'] is not None):
+            var_value_type = 'integer'  # Get the variable type from the declaration.
+            var_value = var_value_key['int_value']
+
+        if ('boolean_value' in var_value_key and var_value_key['boolean_value'] is not None):
+            var_value_type = 'boolean'  # Get the variable type from the declaration.
+            var_value = var_value_key['boolean_value']
+
+        if ('char_value' in var_value_key and var_value_key['char_value'] is not None):
+            var_value_type = 'char'  # Get the variable type from the declaration.
+            var_value = var_value_key['char_value']
+
+        if ('str_value' in var_value_key and var_value_key['str_value'] is not None):
+            var_value_type = 'string'  # Get the variable type from the declaration.
+            var_value = var_value_key['str_value']
+
+        if var_value_type != var_type:
+            # Ensure there is an AST to analyze; raise an error if not
+            print_status("Decl type", Exception(f"'{var_name}' has wrong type of declaration value: '{var_value}' is not '{var_type}' "))
+
+    def push_back_initialized_variable(self, var_name, var_type):
+        """
+        Push back initialised variable into variable list.
+        :param var_name: Variable name.
+        :param var_type: Variable type.
+        """
+        if var_name in self.itialized_variables:
+            # Check if the variable has already been defined, which is not allowed.
+            print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
+        # Add the variable to the dictionary of defined variables.
+        self.itialized_variables[var_name] = var_type
+
+    def push_back_uninitialized_variable(self, var_name, var_type):
+        """
+        Push back initialised variable into variable list.
+        """
+        if var_name in self.unitialized_variables:
+            # Check if the variable has already been defined, which is not allowed.
+            print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
+        # Add the variable to the dictionary of defined variables.
+        self.unitialized_variables[var_name] = var_type
 
     def validate_expression(self, expression, defined_variables):
         """
@@ -74,15 +149,24 @@ class SemanticAnalyzer:
                 # If the value is a string and not defined in the list of variables, raise an error.
                 print_status("Usage of variables before definition", Exception(f"Variable '{value}' used before declaration."))
 
-    def check_types(self, node):
+
+    def check_assign_types(self, node):
         """
-        Checks types in the AST node.
+        Checks assignment types in the AST node.
         :param node: The AST node to check.
         """
         # Implementation needed based on AST node structure
         pass
 
     def check_variable_definitions(self, node):
+        """
+        Ensures all variables are defined before use.
+        :param node: The AST node to check.
+        """
+        # Implementation needed based on AST node structure
+        pass
+
+    def check_zero_division(self, node):
         """
         Ensures all variables are defined before use.
         :param node: The AST node to check.

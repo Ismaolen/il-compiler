@@ -51,10 +51,10 @@ class Parser:
         # self.print_ast(self.ast)
 
         # model_ast_data = self.collect_ast_data(self.ast)
-        model_ast_data = self.ast_to_dict(self.ast)
-        save_data_in_json_format(model_ast_data, "data/json_asts/ast2.json")
+        #model_ast_data = self.ast_to_dict(self.ast)
+        #save_data_in_json_format(model_ast_data, "data/json_asts/ast2.json")
 
-        exit(0)
+        #exit(0)
 
         # print_status("Parsing completed.", True)
         return self.ast  # Return the generated AST.
