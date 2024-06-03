@@ -1,27 +1,13 @@
 // Variable declarations
-x: integer;
-x2: integer;
-y: integer = "0";
-f: integer = " ";
-g: integer = "";
-h: integer = '';
+x: integer = 5;
+y: integer;
+z: integer;
 
-b: boolean = false;
-c: char    = 'q';
-s: string  = "hello bminor\n";
+y = 5;
 
-hjk: integer = 5;
+y = x;
 
-hjkh: integer = hjk;
+y = z;
 
-j = x;
-j = x + 9;
-x2 = 5;
-
-gg = x2 / 0;
-
-
-
-
-
+y = g;
 
