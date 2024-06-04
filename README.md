@@ -3,6 +3,26 @@ The IL-Compiler can compile a subset of the programming language B-Minor. This r
 
 # Overview
 
+```mermaid
+flowchart TB
+    subgraph  
+        direction LR
+        subgraph Lexing/Parsing
+            direction LR
+            .bminor ==> TextX ==> AST ==> AST1.json
+        end
+        subgraph Semantic-Analysis
+            direction LR
+            AST1.json ==> Semantic-Analyzer ==> AST2.json
+        end
+        subgraph Code-Generation
+            direction LR
+            AST2.json ==> Code-Generator ==> .s
+        end
+
+    end
+```
+
 # Getting started 
 Before runnning the compiler, we want to create and activate a virtual environment for it:
 
@@ -51,9 +71,30 @@ python main.py --in filename.bminor --out filename.s -ll 0
 ```
 
 # Lexing and Parsing
+The lexing and parsing part of this compiler is defined in `textX` grammar and thus `textX` takes over this part.
+
+
+The used `textX` grammar can be found in the directory [grammar](./grammar). The main grammar file ist called [bminor.tx](./grammar/bminor.tx), which includes the grammar files for [types](./grammar/types.tx), [declarations](./grammar/declarations.tx), [statements](./grammar/statements.tx) and [assignments](./grammar/assignment.tx).
+
+# Semantic Analysis
+Semantic analysis is performed after the `json` AST has been created.
+
+Current analysis include:
+- Datatype checks at variable declaration
+- Datatype checks at variable assignment to a value
+- Datatype checks at variable assignment to another variable
+- Check for the usage of non existent variables
+- Check for the usage of uninitialized variables
+
 # Testing
+There are three types of tests:
+1. [Implementation status](./tests/tests/implementation_status): The Tests in this directory gear towards a continuous and more refined testing of the implementation roadmap.
+2. [Parser](./tests/tests/parser): Tests for the parsing part of the compiler, which compares the `ast.json` output of the compiler to a reference `ast.json` .
+3. [Thain](./tests/tests/thain): These more general tests have been gathered from the reference page on [Github](https://github.com/dthain/compilerbook-examples/tree/master/tests) of Douglas Thain and modified for our use case.
+
 The tests can be run all together by calling:
 ```Bash
+cd testing
 python runtests.py
 ```
 
@@ -61,8 +102,6 @@ If output of errors is wanted, use option `-p` for printing errors:
 ```Bash
 python runtests.py -p
 ```
-
-The tests in 'thain' have been gathered from the [Github](https://github.com/dthain/compilerbook-examples/tree/master/tests) page of Douglas Thain and have been modified for our use case.
 
 
 # Authors 
