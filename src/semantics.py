@@ -81,25 +81,7 @@ class SemanticAnalyzer:
         var_name = variable['name']  # Get the variable name from the declaration.
         var_type = variable['type']  # Get the variable type from the declaration.
         var_value_key = variable['value']  # Get the variable type from the declaration.
-        var_value_type = {} # The value type to be checked.
-        var_value = {} # The value of the variable, used for errors.
-
-
-        if ('int_value' in var_value_key and var_value_key['int_value'] is not None):
-            var_value_type = 'integer'  # Get the variable type from the declaration.
-            var_value = var_value_key['int_value']
-
-        if ('boolean_value' in var_value_key and var_value_key['boolean_value'] is not None):
-            var_value_type = 'boolean'  # Get the variable type from the declaration.
-            var_value = var_value_key['boolean_value']
-
-        if ('char_value' in var_value_key and var_value_key['char_value'] is not None):
-            var_value_type = 'char'  # Get the variable type from the declaration.
-            var_value = var_value_key['char_value']
-
-        if ('str_value' in var_value_key and var_value_key['str_value'] is not None):
-            var_value_type = 'string'  # Get the variable type from the declaration.
-            var_value = var_value_key['str_value']
+        [var_value, var_value_type] = self.get_value_and_type(var_value_key)  # Get the value and its type to be checked.
 
         if var_value_type != var_type:
             print_status("Decl type", Exception(f"'{var_name}' has wrong type of declaration value: '{var_value}' is not '{var_type}' "))
@@ -121,6 +103,8 @@ class SemanticAnalyzer:
     def push_back_uninitialized_variable(self, var_name, var_type):
         """
         Push back initialised variable into variable list.
+        :param var_name: Variable name.
+        :param var_type: Variable type.
         """
         if var_name in self.uninitialized_variables:
             # Check if the variable has already been defined, which is not allowed.
@@ -128,6 +112,51 @@ class SemanticAnalyzer:
         # Add the variable to the dictionary of defined variables.
         self.uninitialized_variables[var_name] = var_type
 
+    def get_variable_type(self, var_name, check_defined):
+        """
+        Get a variable type of the variable lists.
+        :param var_name: Variable name.
+        :param check_defined: Check if variable has been defined yet.
+        :return var_type: Variable type.
+        """
+        var_type = 'none'  # Variable type to be returned.
+
+        if var_name in self.uninitialized_variables:
+            var_type = self.uninitialized_variables[var_name]
+            if check_defined:
+                print_status("Undefined", Exception(f"Cannot assign '{var_name}' to a variable, '{var_name}' has not been initialised yet"))  # throw error if variable has not been defined yet
+            return var_type
+        elif var_name in self.initialized_variables:
+            var_type = self.initialized_variables[var_name]
+            return var_type
+        else:
+            print_status("Undefined", Exception(f"Variable '{var_name}' does not exist"))  # throw error if variable does not exist
+
+
+    def get_value_and_type(self, value_key):
+        """
+        Get a value and its type from a key.
+        :param value_key: Value key to get the value and type of.
+        :return value: The actual value.
+        :return value_type: Value type.
+        """
+        value = 'none'  # Value to be returned.
+        value_type = 'none'  # Type to be returned.
+
+        if 'int_value' in value_key and value_key['int_value'] is not None:
+            value_type = 'integer'  # Get the type
+            value = value_key['int_value']  # Get the value
+        elif 'boolean_value' in value_key and value_key['boolean_value'] is not None:
+            value_type = 'boolean'  # Get the type
+            value = value_key['boolean_value']  # Get the value
+        elif 'char_value' in value_key and value_key['char_value'] is not None:
+            value_type = 'char'  # Get the type
+            value = value_key['char_value']  # Get the value
+        elif 'str_value' in value_key and value_key['str_value'] is not None:
+            value_type = 'string'  # Get the type
+            value = value_key['str_value']  # Get the value
+
+        return [value, value_type]
 
     def check_single_assign_types(self, node):
         """
@@ -151,35 +180,10 @@ class SemanticAnalyzer:
         :param variable: The variable to check.
         """
         var_name = variable['variable']  # Get the variable name from the declaration.
-        var_type = {} # Variable type to be checked.
-
-        # Get the variable type from our variable lists
-        if var_name in self.uninitialized_variables:
-            var_type = self.uninitialized_variables[var_name]
-        elif var_name in self.initialized_variables:
-            var_type = self.initialized_variables[var_name]
-        else:
-            print_status("Undefined", Exception(f"'{var_name}' does not exist"))  # throw error if variable does not exist
+        var_type = self.get_variable_type(var_name, 0)
 
         new_value_key = variable['value']  # Get the variable type from the declaration.
-        new_value_type = {}  # The value type to be checked.
-        new_value = {}  # The value of the variable, used for errors.
-
-        if 'int_value' in new_value_key and new_value_key['int_value'] is not None:
-            new_value_type = 'integer'  # Get the variable type from the declaration.
-            new_value = new_value_key['int_value']
-
-        if 'boolean_value' in new_value_key and new_value_key['boolean_value'] is not None:
-            new_value_type = 'boolean'  # Get the variable type from the declaration.
-            new_value = new_value_key['boolean_value']
-
-        if 'char_value' in new_value_key and new_value_key['char_value'] is not None:
-            new_value_type = 'char'  # Get the variable type from the declaration.
-            new_value = new_value_key['char_value']
-
-        if 'str_value' in new_value_key and new_value_key['str_value'] is not None:
-            new_value_type = 'string'  # Get the variable type from the declaration.
-            new_value = new_value_key['str_value']
+        [new_value, new_value_type] = self.get_value_and_type(new_value_key)  # Get the new value and its type to be checked.
 
         if new_value_type != var_type:
             print_status("Assign type", Exception(f"'{var_name}' has wrong type of assignment: '{new_value}' is not '{var_type}' "))  # throw error if types do not match
@@ -195,29 +199,11 @@ class SemanticAnalyzer:
         :param variable: The variable to check.
         """
         var_name = variable['variable']  # Get the variable name from the declaration.
-        var_type = {}  # Variable type to be checked.
-
-        # Get the variable type from our variable lists
-        if var_name in self.uninitialized_variables:
-            var_type = self.uninitialized_variables[var_name]
-        elif var_name in self.initialized_variables:
-            var_type = self.initialized_variables[var_name]
-        else:
-            print_status("Undefined", Exception(f"'{var_name}' has not been defined yet"))  # throw error if variable does not exist
+        var_type = self.get_variable_type(var_name, 0)
 
         new_var_key = variable['value']  # Get the variable type from the declaration.
         new_var_name = new_var_key['variable']  # Get the variable name of the assigned variable.
-        new_var_type = {}  # Type of the assigned variable.
-
-        # Get the variable type from our variable lists
-        if new_var_name in self.uninitialized_variables:
-            new_var_type = self.uninitialized_variables[new_var_name]
-            print_status("Undefined", Exception(
-                f"Cannot assign '{new_var_name}' to '{var_name}', '{new_var_name}' has not been defined yet"))  # throw error if variable has not been defined yet
-        elif new_var_name in self.initialized_variables:
-            new_var_type = self.initialized_variables[new_var_name]
-        else:
-            print_status("Undefined", Exception(f"Cannot assign '{new_var_name}' to '{var_name}', '{new_var_name}' does not exist"))  # throw error if variable does not exist
+        new_var_type = var_type = self.get_variable_type(new_var_name, 1)
 
         if new_var_type != var_type:
             print_status("Assign var type", Exception(
