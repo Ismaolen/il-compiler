@@ -1,11 +1,11 @@
-## IL-Compiler Reference
+# IL-Compiler Reference
 
 (Modified after the compilerbook(Introduction to Compilers and Language Design Second Edition) by Prof. Douglas Thain, Chapter APPENDIX B. THE B-MINOR LANGUAGE: pages 222-226)
 
 This compiler is set to achive compilation of a subset of the B-Minor language.
 For easier reference in this file our subset of B-Minor will be called B-Minor-Minor.
 
-## Tokens
+# Tokens
 
 In B-Minor-Minor, whitespace is any combination of the following characters:
 tabs, spaces, linefeed, and carriage return. The placement of whitespace is
@@ -36,9 +36,8 @@ false
 integer  
 ```
 
-## Types
-
-### Atomic
+# Types
+## Atomic
 B-Minor-Minor has four atomic types: integers, booleans and characters.
 A variable is declared as a name followed by a colon, then a type and an
 optional initializer. For example:
@@ -51,7 +50,7 @@ optional initializer. For example:
 An integer is always a signed 64 bit value. boolean can take the literal
 values true or false and a character can be a standardised ASCII-Character.
 
-### Compound 
+## Compound 
 B-Minor-Minor also has two compound types containing one or more values of a single atomic type: strings and arrays.
 A variable of these types is declared as a name followed by a colon, then a type and an
 optional initializer. For example:
@@ -65,7 +64,7 @@ optional initializer. For example:
 
 Strings contain a series of single characters combined into one single string. Arrays always contain one or multiple single values combined into a group.
 
-## Expressions
+# Expressions
 B-Minor-Minor has some of the arithmetic operators found in C, with the same
 meaning and level of precedence:
 - `+` and `-` : addition and subtraction
@@ -79,3 +78,27 @@ perform many of the fast-and-loose conversions found in C. For example,
 arithmetic operators can only apply to integers. Comparisons can
 be performed on arguments of any type, but only if they match. Logical
 operations can only be performed on booleans.
+
+# Functions and Main
+
+## Functions
+Lastly, the language shall not rely on functions. Thus function declarations and usage are not valid.
+The only builtin function to be used is `print`, for printing to the console. 
+
+### Print
+Usage of `print`:
+
+```C
+hello_str: string = "Hello World";
+print "Variable string has following value: ", hello_str, "\n";
+```
+Output: 
+```Bash
+Variable string has following value: Hello World
+```
+
+`Print` does not need parenthesis to work. To combine multiple strings for an output, use `,` in between either string variables or hard coded strings living in two `" "`. To finalize a print statement we use the `;` as always.
+
+## Main 
+Due to the fact, that this language does not support function calls, a `main` function is not supported either. The `.bminor` file itself serves as the main function. Because of that no call parameters can be passed to a bminor program.
+
