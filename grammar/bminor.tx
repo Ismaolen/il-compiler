@@ -12,11 +12,6 @@ Model:
     Model*=Models
 ;
 
-
-
-
-
-
 ////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////// Statements ////////////////////////////////////////////////
 Models:
@@ -24,8 +19,6 @@ Models:
     Statements+=Statements |
     Declarations+=Declarations |
     Assignments+=Assignment
-
-
 
 
     // Plus + für eine Liste mit 1 oder mehr Elementen,
