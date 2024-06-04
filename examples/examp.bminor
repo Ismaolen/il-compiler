@@ -7,7 +7,13 @@ y = 5;
 
 y = x;
 
-y = z;
+l: integer = x + 9;
 
-y = g;
+z = x + 9;
+
+z = x + 9 * 99 - y;
+
+//y = z;
+
+//y = g;
 

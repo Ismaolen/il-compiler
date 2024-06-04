@@ -42,20 +42,109 @@
                             "variable": "x"
                         }
                     }
-                },
+                }
+            ]
+        },
+        {
+            "Declarations": [
                 {
-                    "single_value_assignment": {
-                        "variable": "y",
-                        "value": {
-                            "variable": "z"
+                    "variable_declaration_with_arithmetic_operations": {
+                        "name": "l",
+                        "type": "integer",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "x"
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 9
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Assignments": [
+                {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "z",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "x"
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 9
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 },
                 {
-                    "single_value_assignment": {
-                        "variable": "y",
-                        "value": {
-                            "variable": "g"
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "z",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "x"
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "+",
+                                "-"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 9
+                                        }
+                                    },
+                                    "ops": [
+                                        "*"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "value": {
+                                                "int_value": 99
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "y"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
