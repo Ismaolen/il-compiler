@@ -27,7 +27,7 @@ before_script:
 run:
   script:
     - pip install textX
-    - cd tests
+    - cd testing
     - python runtests.py
   rules:
     - changes:

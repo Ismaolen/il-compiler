@@ -88,9 +88,9 @@ Current analysis include:
 
 # Testing
 There are three types of tests:
-1. [Implementation status](./tests/tests/implementation_status): The Tests in this directory gear towards a continuous and more refined testing of the implementation roadmap.
-2. [Parser](./tests/tests/parser): Tests for the parsing part of the compiler, which compares the `ast.json` output of the compiler to a reference `ast.json` .
-3. [Thain](./tests/tests/thain): These more general tests have been gathered from the reference page on [Github](https://github.com/dthain/compilerbook-examples/tree/master/tests) of Douglas Thain and modified for our use case.
+1. [Implementation status](./testing/tests/implementation_status): The Tests in this directory gear towards a continuous and more refined testing of the implementation roadmap.
+2. [Parser](./testing/tests/parser): Tests for the parsing part of the compiler, which compares the `ast.json` output of the compiler to a reference `ast.json` .
+3. [Thain](./testing/tests/thain): These more general tests have been gathered from the reference page on [Github](https://github.com/dthain/compilerbook-examples/tree/master/tests) of Douglas Thain and modified for our use case.
 
 The tests can be run all together by calling:
 ```Bash
