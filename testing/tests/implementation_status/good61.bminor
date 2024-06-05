@@ -1,0 +1,9 @@
+b: boolean;
+
+if( "hallo" == "hallo" )
+{
+    j: integer = 100;
+    b = false;
+}
+
+b = true;

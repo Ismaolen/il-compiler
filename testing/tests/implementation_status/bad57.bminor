@@ -1,0 +1,10 @@
+b: boolean;
+i: integer = 100;
+
+if( i > (i*j) )
+{
+    j: integer = 100;
+    b = false;
+}
+
+b = true;

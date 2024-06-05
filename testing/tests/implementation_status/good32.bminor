@@ -1,3 +1,5 @@
+b: boolean;
+
 if( 20 > 10 )
 {
     j: integer = 100;
