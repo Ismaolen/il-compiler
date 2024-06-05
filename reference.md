@@ -34,6 +34,12 @@ boolean
 true 
 false 
 integer  
+char
+string
+array
+if
+else
+print
 ```
 
 # Types
@@ -59,14 +65,16 @@ optional initializer. For example:
 - hello: string = "hello bminor";
 - a: array [5] integer;
 - b: array [5] integer = {1,2,3,4,5};
-- months: array [12] string = {"January","February","March"};
+- months: array [3] string = {"January","February","March"};
 - values: array [2] boolean = {true,false};
 
 Strings contain a series of single characters combined into one single string. Arrays always contain one or multiple single values combined into a group.
 
 # Expressions
+
 B-Minor-Minor has some of the arithmetic operators found in C, with the same
 meaning and level of precedence:
+- `[]` : array subscript
 - `+` and `-` : addition and subtraction
 - `*` and `\` : multiplication and division
 - `==` `!=` : comparison for equality and non-equality
@@ -79,13 +87,27 @@ arithmetic operators can only apply to integers. Comparisons can
 be performed on arguments of any type, but only if they match. Logical
 operations can only be performed on booleans.
 
-# Functions and Main
+# Statements
 
-## Functions
-Lastly, the language shall not rely on functions. Thus function declarations and usage are not valid.
-The only builtin function to be used is `print`, for printing to the console. 
+## If
+B-Minor-Minor has the ability to perform if statements. These statements operate like if statements in c.
 
-### Print
+E.g.:
+```c
+if( x == y )
+{
+    result: integer = 100;
+} 
+```
+
+B-Minor-Minor does not have switch statements, while-loops, or do-while loops, since those are easily represented
+as special cases of for and if. As of now, for loops are also not supported by B-Minor-Minor.
+
+## Print
+The print statement is a little unusual because it is a statement and
+not a function call. print takes a list of expressions separated by commas,
+and prints each out to the console.
+
 Usage of `print`:
 
 ```C
@@ -98,6 +120,17 @@ Variable string has following value: Hello World
 ```
 
 `Print` does not need parenthesis to work. To combine multiple strings for an output, use `,` in between either string variables or hard coded strings living in two `" "`. To finalize a print statement we use the `;` as always.
+Note that each element in the list following a print statement is an
+expression of any type. The print mechanism will automatically infer
+the type and print out the proper representation.
+
+# Functions and Main
+
+## Functions
+Lastly, the language shall not rely on functions. Thus function declarations and usage are not valid.
+The only builtin statement that could be considered a function is `print`, for printing to the console. 
+
+
 
 ## Main 
 Due to the fact, that this language does not support function calls, a `main` function is not supported either. The `.bminor` file itself serves as the main function. Because of that no call parameters can be passed to a bminor program.
