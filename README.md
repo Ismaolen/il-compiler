@@ -17,7 +17,7 @@ flowchart TB
         end
         subgraph Code-Generation
             direction LR
-            AST2.json ==> Code-Generator ==> .s
+            checked_ast.json ==> Code-Generator ==> .s
         end
 
     end
