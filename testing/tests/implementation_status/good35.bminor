@@ -1,6 +1,7 @@
-b: boolean;
+b: boolean = true;
+c: boolean = false;
 
-if( true > 0 )
+if( b > c )
 {
     j: integer = 100;
     b = false;

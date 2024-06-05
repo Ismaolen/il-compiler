@@ -11,7 +11,7 @@ from src.data_storage import load_data_from_json
 def main():
     # Path details
     grammar_path = 'grammar/bminor.tx'
-    source_code_path = 'examples/examp.bminor'
+    source_code_path = 'examples/current_status.bminor'
     ast_output_path = 'data/json_asts/ast.json'
     sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
     assembly_output_path = 'data/assembly/output.s'
@@ -27,18 +27,19 @@ def main():
     print_status(data, True)
 
     # Carrying out the semantic analysis
-    semantic_analyzer = SemanticAnalyzer()
-    semantic_analyzer.load_ast(ast_output_path)
-    semantic_analyzer.analyze()
+    #semantic_analyzer = SemanticAnalyzer()
+    #semantic_analyzer.load_ast(ast_output_path)
+    #semantic_analyzer.analyze()
 
-    semantic_analyzer.save_sem_checked_ast(sem_checked_ast_output_path)
+    #semantic_analyzer.save_sem_checked_ast(sem_checked_ast_output_path)
 
-    data = load_data_from_json(sem_checked_ast_output_path)
-    print_status(data, True)
+    #data = load_data_from_json(sem_checked_ast_output_path)
+    #print_status(data, True)
 
     # Generate the assembly code
     code_generator = CodeGenerator()
-    code_generator.load_ast(sem_checked_ast_output_path)
+    #code_generator.load_ast(sem_checked_ast_output_path)
+    code_generator.load_ast(ast_output_path)
     assembly_code = code_generator.generate_code()
     code_generator.save_assembly_code(assembly_code, assembly_output_path)
 

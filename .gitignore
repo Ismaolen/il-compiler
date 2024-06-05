@@ -10,5 +10,5 @@ grammar/examples/test.py
 grammar/examples/tmp.py
 Model_parse_tree.dot
 data/ast_dot_files/hello_meta.dot
-examples/curr_status.bminor
+examples/current_status.bminor
 data/json_asts/ast.json

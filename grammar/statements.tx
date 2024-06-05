@@ -2,6 +2,8 @@ import types
 import expressions
 import declarations
 import assignment
+import print_statement
+
 
 
 // https://www.ibm.com/docs/en/zos/2.4.0?topic=reference-statements
@@ -51,7 +53,7 @@ Jump_statements:
 //		print "hi";
 //	}
 Simple_if_statement:
-    'if' '('  value1=INT Operators='>' value2=INT ')' '{'
+    'if' '('  value1=Literal Operators=Comparison_Operators value2=Literal ')' '{'
     body*=Declarations_or_Assignment
     '}'
 ;
@@ -60,7 +62,9 @@ Simple_if_statement:
 
 Declarations_or_Assignment:
     Declarations+=Declarations |
-    Assignments+=Assignment
+    Assignments+=Assignment |
+    PrintStatements+=PrintStatement |
+    Statements+=Statements
 ;
 
 ///////////////////////////////////////////////////////////////////////////////////////

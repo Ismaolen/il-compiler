@@ -8,8 +8,10 @@ class SemanticAnalyzer:
         Initializes the semantic analyzer.
         """
         self.ast = None
-        self.initialized_variables = {}
-        self.uninitialized_variables = {}
+        self.initialized_variables = []
+        self.uninitialized_variables = []
+        self.declared_variables = []
+        self.declared_arrays = []
 
     def load_ast(self, input_file):
         """
@@ -28,6 +30,10 @@ class SemanticAnalyzer:
         if self.ast is None:
             # Ensure there is an AST to analyze; raise an error if not
             print_status("Loading AST", Exception("No AST loaded. Please load an AST before performing analysis."))
+
+        nodes = self.ast['Model']
+
+        self.check_duplicate_declarations(nodes)
 
         print_status("Performing semantic analysis...", True)
 
@@ -307,9 +313,140 @@ class SemanticAnalyzer:
             del self.uninitialized_variables[var_name]  # And remove from uninitialized variables.
 
 
+    def process_declarations(self, declarations):
+        for declaration in declarations:
+            variable_name = (
+                    declaration.get('variable_declaration_without_initialization', {}).get('name') or
+                    declaration.get('variable_declaration_with_single_value_initialization', {}).get('name') or
+                    declaration.get('variable_declaration_with_arithmetic_operations', {}).get('name')
+            )
+            array_name = (
+                    declaration.get('array_declaration_without_initialization', {}).get('name') or
+                    declaration.get('array_declaration_with_initialization', {}).get('name')
+            )
+            if variable_name: # check if name is not None
+                # Check if a variable with a specific name has already been declared.
+                if variable_name in self.declared_variables or variable_name in self.declared_arrays:
+                    print_status("Error:\t", Exception(f"Duplicate declaration of variable '{variable_name}'."))
+                # Add the variable name to the list to mark it as having already been declared.
+                self.declared_variables.append(variable_name)
+            if array_name:
+                if array_name in self.declared_variables or array_name in self.declared_arrays:
+                    print_status("Error:\t", Exception(f"Duplicate declaration of array '{array_name}'."))
+                self.declared_arrays.append(array_name)
+            # print(variable_name)
+
+    def check_duplicate_declarations(self, models):
+        """
+        Checks whether variables are declared more than once.
+        :return:
+        References:
+           Safe access nested dictionary key:
+                test_dict.get('Gfg', {}).get('is') https://www.geeksforgeeks.org/python-dictionary-get-method/
+        """
+        for model in models:
+            # To check, if the main entry include a specific name and extract it into a separate list.
+            if list(model.keys()) == ['Declarations']:
+                # print("was")
+                declarations = model['Declarations']
+                self.process_declarations(declarations)
+            if list(model.keys()) == ['Statements']:
+                statements = model['Statements']
+                for statement in statements:
+
+
+                    if list(statement.keys()) == ['Decision_Making_Control_Statements']:
+                        decision_control_statements = statement['Decision_Making_Control_Statements']
+                        if list(decision_control_statements.keys()) == ['Simple_if_statement']:
+                            simple_if_statement = decision_control_statements['Simple_if_statement']
+                            # print(if_statement)
+                            for key, items in simple_if_statement.items():
+                                # if isinstance(items, list):
+                                if key == 'body':
+                                    # print(items)
+                                    # It is not required for simple_if_statement because
+                                    # we only have one body. We do not have a nested if statement.
+                                    self.check_duplicate_declarations_in_body(items)
+
+    def check_duplicate_declarations_in_body(self, body):
+        # elif list(node.keys()) == ['Declarations']:
+        # To check, if the main entry include a specific name and extract it into a separate list.
+        for item in body:
+            if list(item.keys()) == ['Declarations']:
+                declarations = item['Declarations']
+
+                self.process_declarations(declarations)
+            if list(item.keys()) == ['Statements']:
+                statements = item['Statements']
+                for statement in statements:
+                    """
+                    We will need this later when we have nested if-statements that have nested 
+                    bodies. Therefore, we will reqursivly check all nested body and process 
+                    declarations in it and add the declared variables to the to 
+                    declared_variables list. At the same time, we will check 
+                    if the variables are already declared.
+                    """
+                    if list(statement.keys()) == ['Decision_Making_Control_Statements']:
+                        decision_control_statements = statement['Decision_Making_Control_Statements']
+                        if list(decision_control_statements.keys()) == ['Simple_if_statement']:
+                            simple_if_statement = decision_control_statements['Simple_if_statement']
+                            for key, item in simple_if_statement.items():
+                                if key == 'body':
+                                    # print(item, "\n1")
+                                    self.check_duplicate_declarations_in_body(item)
+
+
+    def check_type_consistency(self, nodes):
+        """
+        Checks whether the types of variables and assignments are consistent.
+        :param ast:
+        :return:
+        """
+        pass
+
+    def check_initialization_before_use(self, ast):
+        """
+        Checks whether variables have been initialized before they are used.
+        :param ast:
+        :return:
+        """
+        pass
+
+    def check_scope_rules(self, ast):
+        """
+        Ensures that variables are only used within their scope of validity.
+        :param ast:
+        :return:
+        """
+        pass
+
+    def check_array_properties(self, ast):
+        """
+        Überprüft die Korrektheit von Array-Deklarationen und -Initialisierungen.
+        :param ast:
+        :return:
+        """
+        pass
+
+    def check_expression_validity(self, ast):
+        """
+        Checks the correctness of array declarations and initializations.
+        :param ast:
+        :return:
+        """
+        pass
+
+    def check_control_flow_validity(self, ast):
+        """
+        Ensures that control structures such as If statements are correct.
+        :param ast:
+        :return:
+        """
+        pass
+
     def check_zero_division(self, node):
         """
-        Ensures all variables are defined before use.
+        Ensures nmo division by zero happens.
         :param node: The AST node to check.
         """
         # Implementation needed based on AST node structure

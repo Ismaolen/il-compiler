@@ -4,17 +4,20 @@
             "Declarations": [
                 {
                     "variable_declaration_with_single_value_initialization": {
-                        "name": "x",
-                        "type": "integer",
+                        "name": "b",
+                        "type": "boolean",
                         "value": {
-                            "int_value": 5
+                            "boolean_value": "false"
                         }
                     }
                 },
                 {
-                    "variable_declaration_without_initialization": {
-                        "name": "y",
-                        "type": "integer"
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "b2",
+                        "type": "boolean",
+                        "value": {
+                            "boolean_value": "true"
+                        }
                     }
                 },
                 {
@@ -24,73 +27,31 @@
                     }
                 },
                 {
-                    "variable_declaration_without_initialization": {
-                        "name": "v",
-                        "type": "integer"
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "y",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 100
+                        }
                     }
-                }
-            ]
-        },
-        {
-            "Assignments": [
+                },
                 {
-                    "single_value_assignment": {
-                        "variable": "y",
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "x",
+                        "type": "integer",
                         "value": {
                             "int_value": 5
                         }
                     }
                 },
                 {
-                    "single_value_assignment": {
-                        "variable": "y",
-                        "value": {
-                            "variable": "x"
-                        }
-                    }
-                }
-            ]
-        },
-        {
-            "Declarations": [
-                {
                     "variable_declaration_with_arithmetic_operations": {
-                        "name": "l",
+                        "name": "u",
                         "type": "integer",
                         "expression": {
                             "left": {
                                 "left": {
                                     "value": {
-                                        "variable": "j"
-                                    }
-                                }
-                            },
-                            "ops": [
-                                "+"
-                            ],
-                            "rights": [
-                                {
-                                    "left": {
-                                        "value": {
-                                            "int_value": 9
-                                        }
-                                    }
-                                }
-                            ]
-                        }
-                    }
-                }
-            ]
-        },
-        {
-            "Assignments": [
-                {
-                    "assignment_with_arithmetic_operations": {
-                        "variable": "z",
-                        "expression": {
-                            "left": {
-                                "left": {
-                                    "value": {
                                         "variable": "x"
                                     }
                                 }
@@ -99,50 +60,6 @@
                                 "+"
                             ],
                             "rights": [
-                                {
-                                    "left": {
-                                        "value": {
-                                            "int_value": 9
-                                        }
-                                    }
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    "assignment_with_arithmetic_operations": {
-                        "variable": "z",
-                        "expression": {
-                            "left": {
-                                "left": {
-                                    "value": {
-                                        "variable": "x"
-                                    }
-                                }
-                            },
-                            "ops": [
-                                "+",
-                                "-"
-                            ],
-                            "rights": [
-                                {
-                                    "left": {
-                                        "value": {
-                                            "int_value": 9
-                                        }
-                                    },
-                                    "ops": [
-                                        "*"
-                                    ],
-                                    "rights": [
-                                        {
-                                            "value": {
-                                                "int_value": 99
-                                            }
-                                        }
-                                    ]
-                                },
                                 {
                                     "left": {
                                         "value": {
@@ -153,6 +70,713 @@
                             ]
                         }
                     }
+                }
+            ]
+        },
+        {
+            "Assignments": [
+                {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "u",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "x"
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "-"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "y"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "u",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "x"
+                                    }
+                                },
+                                "ops": [
+                                    "*"
+                                ],
+                                "rights": [
+                                    {
+                                        "value": {
+                                            "variable": "y"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "u",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "x"
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "+",
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "y"
+                                        }
+                                    }
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 10
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "u",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "x"
+                                    }
+                                },
+                                "ops": [
+                                    "/",
+                                    "/"
+                                ],
+                                "rights": [
+                                    {
+                                        "value": {
+                                            "variable": "y"
+                                        }
+                                    },
+                                    {
+                                        "value": {
+                                            "int_value": 4
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "single_value_assignment": {
+                        "variable": "z",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Declarations": [
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "o",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "p",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "w",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Assignments": [
+                {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "u",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "y"
+                                    }
+                                },
+                                "ops": [
+                                    "*",
+                                    "/"
+                                ],
+                                "rights": [
+                                    {
+                                        "value": {
+                                            "variable": "x"
+                                        }
+                                    },
+                                    {
+                                        "value": {
+                                            "variable": "w"
+                                        }
+                                    }
+                                ]
+                            },
+                            "ops": [
+                                "+",
+                                "-"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "p"
+                                        }
+                                    }
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "o"
+                                        }
+                                    },
+                                    "ops": [
+                                        "*"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "value": {
+                                                "variable": "z"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "u",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "expression": {
+                                        "left": {
+                                            "left": {
+                                                "value": {
+                                                    "variable": "y"
+                                                }
+                                            },
+                                            "ops": [
+                                                "*"
+                                            ],
+                                            "rights": [
+                                                {
+                                                    "value": {
+                                                        "variable": "x"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                "ops": [
+                                    "/"
+                                ],
+                                "rights": [
+                                    {
+                                        "expression": {
+                                            "left": {
+                                                "left": {
+                                                    "expression": {
+                                                        "left": {
+                                                            "left": {
+                                                                "value": {
+                                                                    "variable": "w"
+                                                                }
+                                                            }
+                                                        },
+                                                        "ops": [
+                                                            "+",
+                                                            "-"
+                                                        ],
+                                                        "rights": [
+                                                            {
+                                                                "left": {
+                                                                    "value": {
+                                                                        "variable": "p"
+                                                                    }
+                                                                }
+                                                            },
+                                                            {
+                                                                "left": {
+                                                                    "value": {
+                                                                        "variable": "o"
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "ops": [
+                                                    "*"
+                                                ],
+                                                "rights": [
+                                                    {
+                                                        "value": {
+                                                            "variable": "z"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "u",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "int_value": 555
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "-",
+                                "+",
+                                "-",
+                                "+",
+                                "-"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "expression": {
+                                            "left": {
+                                                "left": {
+                                                    "value": {
+                                                        "variable": "y"
+                                                    }
+                                                },
+                                                "ops": [
+                                                    "*"
+                                                ],
+                                                "rights": [
+                                                    {
+                                                        "value": {
+                                                            "variable": "x"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "ops": [
+                                        "/"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "expression": {
+                                                "left": {
+                                                    "left": {
+                                                        "expression": {
+                                                            "left": {
+                                                                "left": {
+                                                                    "value": {
+                                                                        "variable": "w"
+                                                                    }
+                                                                }
+                                                            },
+                                                            "ops": [
+                                                                "+",
+                                                                "-"
+                                                            ],
+                                                            "rights": [
+                                                                {
+                                                                    "left": {
+                                                                        "value": {
+                                                                            "variable": "p"
+                                                                        }
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "left": {
+                                                                        "value": {
+                                                                            "variable": "o"
+                                                                        }
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    "ops": [
+                                                        "*"
+                                                    ],
+                                                    "rights": [
+                                                        {
+                                                            "value": {
+                                                                "variable": "z"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 444
+                                        }
+                                    }
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 222
+                                        }
+                                    }
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 544
+                                        }
+                                    }
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 888
+                                        }
+                                    },
+                                    "ops": [
+                                        "*",
+                                        "/",
+                                        "/",
+                                        "*"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "value": {
+                                                "int_value": 333
+                                            }
+                                        },
+                                        {
+                                            "value": {
+                                                "int_value": 333
+                                            }
+                                        },
+                                        {
+                                            "value": {
+                                                "int_value": 2
+                                            }
+                                        },
+                                        {
+                                            "value": {
+                                                "int_value": 67
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Declarations": [
+                {
+                    "variable_declaration_without_initialization": {
+                        "name": "c",
+                        "type": "char"
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "ch",
+                        "type": "char",
+                        "value": {
+                            "char_value": "'q'"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Assignments": [
+                {
+                    "single_value_assignment": {
+                        "variable": "c",
+                        "value": {
+                            "char_value": "' '"
+                        }
+                    }
+                },
+                {
+                    "single_value_assignment": {
+                        "variable": "c",
+                        "value": {
+                            "char_value": "'''"
+                        }
+                    }
+                },
+                {
+                    "single_value_assignment": {
+                        "variable": "c",
+                        "value": {
+                            "char_value": "''"
+                        }
+                    }
+                },
+                {
+                    "single_value_assignment": {
+                        "variable": "c",
+                        "value": {
+                            "char_value": "'2'"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Declarations": [
+                {
+                    "variable_declaration_without_initialization": {
+                        "name": "s",
+                        "type": "string"
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "st",
+                        "type": "string",
+                        "value": {
+                            "str_value": "1234"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Assignments": [
+                {
+                    "single_value_assignment": {
+                        "variable": "s",
+                        "value": {
+                            "str_value": "hello bminor"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Declarations": [
+                {
+                    "array_declaration_without_initialization": {
+                        "name": "a",
+                        "art": "array",
+                        "size": 5,
+                        "type": "integer"
+                    }
+                },
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "intarr",
+                        "art": "array",
+                        "size": 5,
+                        "type": "integer",
+                        "values": [
+                            {
+                                "int_value": 1
+                            },
+                            {
+                                "int_value": 2
+                            },
+                            {
+                                "int_value": 3
+                            },
+                            {
+                                "int_value": 4
+                            },
+                            {
+                                "int_value": 5
+                            }
+                        ]
+                    }
+                },
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "barr",
+                        "art": "array",
+                        "size": 2,
+                        "type": "boolean",
+                        "values": [
+                            {
+                                "boolean_value": "true"
+                            },
+                            {
+                                "boolean_value": "false"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "cmonths",
+                        "art": "array",
+                        "size": 3,
+                        "type": "char",
+                        "values": [
+                            {
+                                "char_value": "'J'"
+                            },
+                            {
+                                "char_value": "'F'"
+                            },
+                            {
+                                "char_value": "'M'"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "smonths",
+                        "art": "array",
+                        "size": 3,
+                        "type": "string",
+                        "values": [
+                            {
+                                "str_value": "January"
+                            },
+                            {
+                                "str_value": "February"
+                            },
+                            {
+                                "str_value": "March"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "Statements": [
+                {
+                    "Decision_Making_Control_Statements": {
+                        "Simple_if_statement": {
+                            "value1": {
+                                "variable": "x"
+                            },
+                            "Operators": {
+                                "Equal_to": "=="
+                            },
+                            "value2": {
+                                "variable": "y"
+                            },
+                            "body": [
+                                {
+                                    "Declarations": [
+                                        {
+                                            "variable_declaration_with_single_value_initialization": {
+                                                "name": "j1",
+                                                "type": "integer",
+                                                "value": {
+                                                    "int_value": 100
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "PrintStatements": [
+                {
+                    "values": [
+                        {
+                            "str_value": "Hello"
+                        },
+                        {
+                            "str_value": "\\n"
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "array": "intarr",
+                            "index": 1
+                        },
+                        {
+                            "str_value": "\\n"
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "str_value": "The month after February is: "
+                        },
+                        {
+                            "array": "smonths",
+                            "index": 2
+                        },
+                        {
+                            "str_value": "\\n"
+                        }
+                    ]
                 }
             ]
         }

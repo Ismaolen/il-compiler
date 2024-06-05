@@ -44,21 +44,12 @@ class Parser:
         print_status(f'Successfully loaded source code from filename: {source_code_file}', True)
 
         # Parse the source text into an AST using the loaded metamodel.
-        print(source_text)
+        #print(source_text)
         # self.ast = self.metamodel.model_from_str(source_text)  # , debug=False)
         self.ast = self.metamodel.model_from_str(source_text, debug=False)
         textx.export.model_export(self.ast, 'data/ast_dot_files/parse_tree.dot')
 
-        # self.print_ast(self.ast)
-
-        # model_ast_data = self.collect_ast_data(self.ast)
-        #model_ast_data = self.ast_to_dict(self.ast)
-        #save_data_in_json_format(model_ast_data, "data/json_asts/ast2.json")
-
-        #exit(0)
-
-        # print_status("Parsing completed.", True)
-        return self.ast  # Return the generated AST.
+        print_status("Parsing completed.", True)
 
     def save_ast(self, output_file):
         """
@@ -98,7 +89,7 @@ class Parser:
             return result
         else:
             # Return the node as is if it's a basic type (int, str, float, bool) or convert to string if not
-            print(node)
+            #print(node)
             # return node
             if node is None:
                 return "None"
@@ -113,6 +104,10 @@ class Parser:
             # Es besteht das Problem, dass Werte,
             # die mit 0 initialisiert wurden, auch wieder gelöscht
             # werden, was sich später als nachteilig erweisen kann.
+            return True
+
+        if (key in {'Less_than', 'Greater_than', 'Less_than_or_equal_to',
+                    'Greater_than_or_equal_to', 'Equal_to', 'Not_equal_to'} and value is ""):
             return True
 
         if (key in {'variable_declaration_with_single_value_initialization',
@@ -130,7 +125,7 @@ class Parser:
 
         # Ignorieren von Listen, die nicht gesetzt sind, für eine bessere Sichtbarkeit
         # in den AST not value, um zu prüfen, ob die übergebene Liste leer ist.
-        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments'} and not value:
+        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments', 'PrintStatements'} and not value:
             # print(value)
             # print(key)
             return True

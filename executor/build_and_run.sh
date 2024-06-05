@@ -6,7 +6,7 @@
 # -o: Specifies the output file name
 # -nostartfiles: Do not use standard system startup files when linking. Useful for custom initialization scenarios. https://stackoverflow.com/questions/43050089/when-is-the-gcc-flag-nostartfiles-used#:~:text=You'd%20use%20%2Dnostartfiles%20(,software%20like%20kernels%20or%20firmwares.
 # -lc: Link against the standard C library (needed for certain functionalities like system calls) https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html
-gcc -no-pie -g  data/output.s -o executor/myprogram.out -nostartfiles -lc
+gcc -no-pie -g  data/assembly/output.s -o executor/myprogram.out -nostartfiles -lc
 # Execute the generated program
 ./executor/myprogram.out
 # Show Exit-Code
