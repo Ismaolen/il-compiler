@@ -47,6 +47,7 @@ class Parser:
         print(source_text)
         # self.ast = self.metamodel.model_from_str(source_text)  # , debug=False)
         self.ast = self.metamodel.model_from_str(source_text, debug=False)
+        textx.export.model_export(self.ast, 'data/ast_dot_files/parse_tree.dot')
 
         # self.print_ast(self.ast)
 

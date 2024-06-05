@@ -76,6 +76,11 @@ The lexing and parsing part of this compiler is defined in `textX` grammar and t
 
 The used `textX` grammar can be found in the directory [grammar](./grammar). The main grammar file ist called [bminor.tx](./grammar/bminor.tx), which includes the grammar files for [types](./grammar/types.tx), [declarations](./grammar/declarations.tx), [statements](./grammar/statements.tx) and [assignments](./grammar/assignment.tx).
 
+The dot graph for the used grammar looks like the following:
+
+![grammarDOT](./data/ast_dot_files/grammar.png)
+
+
 # Semantic Analysis
 Semantic analysis is performed after the `json` AST has been created.
 

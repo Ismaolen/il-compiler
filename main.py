@@ -11,7 +11,7 @@ from src.data_storage import load_data_from_json
 def main():
     # Path details
     grammar_path = 'grammar/bminor.tx'
-    source_code_path = 'testing/tests/implementation_status/bad48.bminor'
+    source_code_path = 'examples/examp.bminor'
     ast_output_path = 'data/json_asts/ast.json'
     sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
     assembly_output_path = 'data/assembly/output.s'
@@ -36,8 +36,6 @@ def main():
     data = load_data_from_json(sem_checked_ast_output_path)
     print_status(data, True)
 
-    return 0
-
     # Generate the assembly code
     code_generator = CodeGenerator()
     code_generator.load_ast(sem_checked_ast_output_path)
@@ -51,7 +49,7 @@ def main():
 
     # Build and run the assembly code
     # print("Current directory:", os.getcwd())
-    subprocess.run(["executer/build_and_run.sh"])
+    subprocess.run(["executor/build_and_run.sh"])
 
     return 0
 

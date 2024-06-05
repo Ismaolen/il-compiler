@@ -1,4 +1,4 @@
-# to run: gcc -no-pie -g data/output.s -o executer/myprogram.out -nostartfiles -lc; ./executer/myprogram.out; echo $?;
+# to run: gcc -no-pie -g data/output.s -oexecutor/myprogram.out -nostartfiles -lc; ./executor/myprogram.out; echo $?;
 .intel_syntax noprefix
 .section .data
 y: .long 80        # Deklaration und Initialisierung der Variable y
