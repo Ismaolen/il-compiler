@@ -64,7 +64,9 @@ Simple_if_statement:
 Declarations_or_Assignment:
     Declarations+=Declarations |
     Assignments+=Assignment |
-    PrintStatements+=PrintStatement
+    PrintStatements+=PrintStatement |
+    Statements+=Statements
+
 ;
 
 

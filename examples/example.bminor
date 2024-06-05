@@ -3,6 +3,44 @@
 
 
 
+
+
+
+
+
+//Integer Array declaration and output at specific index
+a_1_to_5: array [5] integer = {1,2,3,4,5};
+print "Array a_1_to_5 at index 1:\t", a_1_to_5[1], "\n";
+print "Array a_1_to_5 at index 4:\t", a_1_to_5[4], "\n";
+
+
+
+//Strings Array declaration and output at specific index
+months: array [3] string = {"January","February","March"};
+print "Array months at index 1:\t", months[1], "\n";
+print "Array months at index 2:\t", months[2], "\n";
+print "Array a_1_to_5 at index 0:\t", a_1_to_5[0], "\n";
+
+//boolean Array declaration and output at specific index
+boolean_array: array [2] boolean = {true,false, false, true};
+print "Array boolean_array at index 3:\t", boolean_array[2], "\n";
+
+
+//string declaration and output at specific index
+hello_world_str: string = "Hello World";
+print "Variable string have following value:\t", hello_world_str, "\n";
+
+//char declaration and output at specific index
+character: char = 'A';
+print "\nVariable character have following value:\t", character, "\n";
+
+//boolean declaration and output at specific index
+boolean_value1: boolean = true;
+print "\nVariable boolean_value have following value:\t", boolean_value1, "\n";
+boolean_value2: boolean = false;
+print "\nVariable boolean_value have following value:\t", boolean_value2, "\n";
+
+
 // Variable declarations
 x: integer = 40;
 y: integer = 40;
@@ -16,9 +54,67 @@ result2: integer = (f * x) / y + 1;
 // 40
 result3: integer = y + 1 / ((y * x) / f);
 
-print "\nResult 1 value:\t", result1;
-print "\nResult 2 value:\t", result2;
-print "\nResult 3 value:\t", result3;
+print "\nResult 1 value:\t", result1 , "\n";
+print "\nResult 2 value:\t", result2 , "\n";
+print "\nResult 3 value:\t", result3, "\n";
+
+
+
+
+
+
+
+
+
+if( y == x )
+{
+print "Value of Result 1 in if statement is:\t\t\t", result1,  "\n";
+print "Value of Result 2 in if statement is:\t\t\t", result2,  "\n";
+print "Value of Result 3 in if statement is:\t\t\t", result3,  "\n";
+// 40 + 60 = 100
+result4: integer = y + f;
+print "Value of Result_4 declared in if statement is:\t", result4, "\n";
+
+result4 = 10;
+print "value of Result_4 set in the if statement is:\t", result4, "\n";
+
+result5: integer = 60;
+print "Value of Result_5 declared in if statement is:\t", result5, "\n";
+
+
+hello_world_str = "Hello World in if-statement";
+print "Value of hello_world_str set in if statement is:\t", hello_world_str, "\n";
+
+character = 'B';
+print "Value of character set in if statement is:\t", character, "\n";
+
+boolean_value1 = false;
+print "Value of boolean_value1 set in if statement is:\t", boolean_value1, "\n";
+    //if( y == x )
+    //{
+    //    print "Value of character set in if statement is:\t", character, "\n";
+    //}
+
+// 164
+result1 = y + x + x + y + (x / y) * 4;
+print "Value of result1 set in if statement is:\t", result1, "\n";
+
+// 164
+result1 = y + x + x + y + (x / y) - 4;
+print "Value of result1 set in if statement is:\t", result1, "\n";
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
