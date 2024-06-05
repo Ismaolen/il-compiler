@@ -9,11 +9,11 @@ flowchart TB
         direction LR
         subgraph Lexing/Parsing
             direction LR
-            .bminor ==> TextX ==> AST ==> AST1.json
+            .bminor ==> TextX ==> AST ==> ast.json
         end
         subgraph Semantic-Analysis
             direction LR
-            AST1.json ==> Semantic-Analyzer ==> AST2.json
+            ast.json ==> Semantic-Analyzer ==> checked_ast.json
         end
         subgraph Code-Generation
             direction LR
