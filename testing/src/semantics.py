@@ -8,6 +8,8 @@ class SemanticAnalyzer:
         Initializes the semantic analyzer.
         """
         self.ast = None
+        self.initialized_variables = {}
+        self.uninitialized_variables = {}
 
     def load_ast(self, input_file):
         """
@@ -26,63 +28,286 @@ class SemanticAnalyzer:
         if self.ast is None:
             # Ensure there is an AST to analyze; raise an error if not
             print_status("Loading AST", Exception("No AST loaded. Please load an AST before performing analysis."))
+
         print_status("Performing semantic analysis...", True)
 
-        defined_variables = {}  # Initialize a dictionary to track defined variables.
-        for declaration in self.ast['declarations']:
-            var_name = declaration['name']  # Get the variable name from the declaration.
-            var_type = declaration['type']  # Get the variable type from the declaration.
-            if var_name in defined_variables:
-                # Check if the variable has already been defined, which is not allowed.
-                print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
-            # Add the variable to the dictionary of defined variables.
-            defined_variables[var_name] = var_type
-
-            if 'init' in declaration and declaration['init'] is not None:
-                # If there is an initialization expression, validate it.
-                self.validate_expression(declaration['init'], defined_variables)
+        for block in self.ast['Model']:
+            if 'Declarations' in block and block['Declarations'] is not None:
+                self.get_defined_variables(block['Declarations']) # Initialize a dictionary to track defined variables.
+                continue
+            elif 'Assignments' in block and block['Assignments'] is not None:
+                self.check_assign_types(block['Assignments'])  # Make sure that assignments are correct.
+                continue
 
         print_status("Semantic analysis completed.", True)
 
-    def validate_expression(self, expression, defined_variables):
-        """
-        Validates an expression within a variable declaration.
-        """
-        if 'arith_expression' in expression:
-            # If the expression is an arithmetic expression, validate it.
-            self.validate_arithmetic(expression['arith_expression'], defined_variables)
 
-    def validate_arithmetic(self, arith_expression, defined_variables):
+    def get_defined_variables(self, node):
         """
-        Validates the structure of an arithmetic expression.
+        Initialize a dictionary to track defined variables.
+        :param node: Declaration node.
         """
-        if 'left' in arith_expression:
-            # Validate the left side of the arithmetic expression.
-            self.validate_factor(arith_expression['left']['factor'], defined_variables)
-        for right in arith_expression.get('right', []):
-            # Iterate and validate each 'right' element in the expression.
-            self.validate_factor(right['factor'], defined_variables)
 
-    def validate_factor(self, factor, defined_variables):
-        """
-        Validates a single factor in an arithmetic expression.
-        """
-        if 'simple' in factor and 'value' in factor['simple']:
-            # Retrieve the value from the factor if it is simple and has a value.
-            value = factor['simple']['value']
-            if isinstance(value, str) and value not in defined_variables:
-                # If the value is a string and not defined in the list of variables, raise an error.
-                print_status("Usage of variables before definition", Exception(f"Variable '{value}' used before declaration."))
+        for declaration in node:
+            if ('variable_declaration_without_initialization' in declaration and
+                    declaration['variable_declaration_without_initialization'] is not None):
 
-    def check_types(self, node):
+                variable = declaration['variable_declaration_without_initialization']
+                var_name = variable['name']  # Get the variable name from the declaration.
+                var_type = variable['type']  # Get the variable type from the declaration.
+                self.push_back_uninitialized_variable(var_name, var_type)
+                continue
+            elif ('variable_declaration_with_single_value_initialization' in declaration and
+                    declaration['variable_declaration_with_single_value_initialization'] is not None):
+
+                variable = declaration['variable_declaration_with_single_value_initialization']
+                self.check_decl_types(variable)  # Check if variable declaration has correct type.
+                var_name = variable['name']  # Get the variable name from the declaration.
+                var_type = variable['type']  # Get the variable type from the declaration.
+                self.push_back_initialized_variable(var_name, var_type)
+                continue
+            elif ('variable_declaration_with_arithmetic_operations' in declaration and
+                    declaration['variable_declaration_with_arithmetic_operations'] is not None):
+
+                expression = declaration['variable_declaration_with_arithmetic_operations']
+                var_name = expression['name']  # Get the variable name from the declaration.
+                var_type = expression['type']  # Get the variable type from the declaration.
+                self.push_back_initialized_variable(var_name, var_type)
+                self.check_arithmetic_types(var_name, expression['expression'])  # Check if variable declaration operation has correct type.
+                continue
+
+
+    def check_decl_types(self, variable):
         """
         Checks types in the AST node.
+        :param variable: The variable to check.
+        """
+        var_name = variable['name']  # Get the variable name from the declaration.
+        var_type = variable['type']  # Get the variable type from the declaration.
+        var_value_key = variable['value']  # Get the variable type from the declaration.
+        [var_value, var_value_type] = self.get_value_and_type(var_value_key)  # Get the value and its type to be checked.
+
+        if var_value_type != var_type:
+            print_status("Decl type", Exception(f"'{var_name}' has wrong type of declaration value: '{var_value}' is not '{var_type}' "))
+
+
+    def push_back_initialized_variable(self, var_name, var_type):
+        """
+        Push back initialised variable into variable list.
+        :param var_name: Variable name.
+        :param var_type: Variable type.
+        """
+        if var_name in self.initialized_variables:
+            # Check if the variable has already been defined, which is not allowed.
+            print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
+        # Add the variable to the dictionary of defined variables.
+        self.initialized_variables[var_name] = var_type
+
+
+    def push_back_uninitialized_variable(self, var_name, var_type):
+        """
+        Push back initialised variable into variable list.
+        :param var_name: Variable name.
+        :param var_type: Variable type.
+        """
+        if var_name in self.uninitialized_variables:
+            # Check if the variable has already been defined, which is not allowed.
+            print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
+        # Add the variable to the dictionary of defined variables.
+        self.uninitialized_variables[var_name] = var_type
+
+    def get_variable_type(self, var_name, check_defined):
+        """
+        Get a variable type of the variable lists.
+        :param var_name: Variable name.
+        :param check_defined: Check if variable has been defined yet.
+        :return var_type: Variable type.
+        """
+        var_type = 'none'  # Variable type to be returned.
+
+        if var_name in self.uninitialized_variables:
+            var_type = self.uninitialized_variables[var_name]
+            if check_defined:
+                print_status("Undefined", Exception(f"Cannot assign '{var_name}' to a variable, '{var_name}' has not been initialised yet"))  # throw error if variable has not been defined yet
+            return var_type
+        elif var_name in self.initialized_variables:
+            var_type = self.initialized_variables[var_name]
+            return var_type
+        else:
+            print_status("Undefined", Exception(f"Variable '{var_name}' does not exist"))  # throw error if variable does not exist
+
+
+    def get_value_and_type(self, value_key):
+        """
+        Get a value and its type from a key.
+        :param value_key: Value key to get the value and type of.
+        :return value: The actual value.
+        :return value_type: Value type.
+        """
+        value = 'none'  # Value to be returned.
+        value_type = 'none'  # Type to be returned.
+
+        if 'int_value' in value_key and value_key['int_value'] is not None:
+            value_type = 'integer'  # Get the type
+            value = value_key['int_value']  # Get the value
+        elif 'boolean_value' in value_key and value_key['boolean_value'] is not None:
+            value_type = 'boolean'  # Get the type
+            value = value_key['boolean_value']  # Get the value
+        elif 'char_value' in value_key and value_key['char_value'] is not None:
+            value_type = 'char'  # Get the type
+            value = value_key['char_value']  # Get the value
+        elif 'str_value' in value_key and value_key['str_value'] is not None:
+            value_type = 'string'  # Get the type
+            value = value_key['str_value']  # Get the value
+
+        return [value, value_type]
+
+
+    def check_assign_types(self, node):
+        """
+        Checks assignment types in the AST node.
         :param node: The AST node to check.
         """
-        # Implementation needed based on AST node structure
-        pass
+        for assignment in node:
+            if 'single_value_assignment' in assignment and assignment is not None:
+                self.check_single_assign_types(assignment['single_value_assignment'])  # Make sure that singular assignments are correct.
+                continue
+            elif 'assignment_with_arithmetic_operations' in assignment and assignment is not None:
+                self.check_arithmetic_assign_types(assignment['assignment_with_arithmetic_operations'])  # Make sure that arithmetic assignments are correct.
+                continue
 
-    def check_variable_definitions(self, node):
+
+    def check_single_assign_types(self, node):
+        """
+        Checks single assignment types in the AST node.
+        :param node: The AST node to check.
+        """
+        var_value_key = node['value']  # Get the variable type from the declaration.
+
+        if 'variable' in var_value_key and var_value_key['variable'] is not None:
+            self.check_variable_assignment_types(node)  # Check if variable assignment has correct type.
+        else:
+            self.check_value_assignment_types(node)  # Check if value assignment has correct type.
+
+
+    def check_arithmetic_assign_types(self, node):
+        """
+        Checks arithmetic assignment types in the AST node.
+        :param node: The AST node to check.
+        """
+        var_name = node['variable']  # Get the variable name from the declaration.
+        var_type = self.get_variable_type(var_name, 0)
+
+        self.check_arithmetic_types(var_name, node['expression'])   # Test the arithmetic expression.
+
+
+    def check_arithmetic_types(self, var_name, node):
+        """
+        Checks arithmetic assignment types in the AST node.
+        :param var_name: The variable to check type against.
+        :param node: The AST node to check.
+        """
+        if 'left' in node and node['left'] is not None:  # if it is the base left
+            left_val = node['left']['left']['value']  # Get the left value
+            right_node = node['rights']  # Get the right node
+        else:  # if it is a left in the rights
+            left_val = node[0]['left']['value']  # Get the left value
+            right_node = node[0]['rights']  # Get the right node
+
+        if 'variable' in left_val and left_val['variable'] is not None:
+            self.check_arithmetic_variable_assignment_types(var_name, left_val)  # Check if variable assignment has correct type.
+        else:
+            self.check_arithmetic_value_assignment_types(var_name, left_val)  # Check if value assignment has correct type.
+
+        if 'rights' in right_node[0] and right_node[0] is not None:  # If other right exist, we need to go deeper
+            self.check_arithmetic_types(var_name, right_node)
+
+        if 'left' in right_node[0] and right_node[0] is not None:  # If no right but left exist, we hit the bottom
+            right_val = right_node[0]['left']['value']
+            if 'variable' in right_val and right_val['variable'] is not None:
+                self.check_arithmetic_variable_assignment_types(var_name, right_val)  # Check if variable assignment has correct type.
+            else:
+                self.check_arithmetic_value_assignment_types(var_name, right_val)  # Check if value assignment has correct type.
+        else:  # If no other right is in the right node, we hit the bottom
+            right_val = right_node[0]['value']  # Get the right value
+
+            if 'variable' in right_val and right_val['variable'] is not None:
+                self.check_arithmetic_variable_assignment_types(var_name, right_val)  # Check if variable assignment has correct type.
+            else:
+                self.check_arithmetic_value_assignment_types(var_name, right_val)  # Check if value assignment has correct type.
+
+
+    def check_arithmetic_value_assignment_types(self, var_name, assign_val):
+        """
+        Checks value assignment of a variable.
+        :param var_name: The variable to check type against.
+        :param assign_val: The value to check its type.
+        """
+        var_type = self.get_variable_type(var_name, 0)
+
+        [new_value, new_value_type] = self.get_value_and_type(assign_val)  # Get the new value and its type to be checked.
+
+        if new_value_type != var_type:
+            print_status("Assign type", Exception(f"'{var_name}' has wrong type of assignment: '{new_value}' is not '{var_type}' "))  # throw error if types do not match
+
+
+    def check_arithmetic_variable_assignment_types(self, var_name, assign_var):
+        """
+        Checks variable assignment of a variable.
+        :param var: The variable to check type against.
+        :param assign_var: The variable to check its type.
+        """
+        var_type = self.get_variable_type(var_name, 0)
+
+        new_var_name = assign_var['variable']  # Get the variable name of the assigned variable.
+        new_var_type = self.get_variable_type(new_var_name, 1)
+
+        if new_var_type != var_type:
+            print_status("Assign var type", Exception(
+                f"'{var_name}' has wrong type of assignment : '{new_var_name}' is not '{var_type}', it is '{new_var_type}' "))  # throw error if types do not match
+
+
+    def check_value_assignment_types(self, variable):
+        """
+        Checks value assignment in the AST node.
+        :param variable: The variable to check.
+        """
+        var_name = variable['variable']  # Get the variable name from the declaration.
+        var_type = self.get_variable_type(var_name, 0)
+
+        new_value_key = variable['value']  # Get the variable type from the declaration.
+        [new_value, new_value_type] = self.get_value_and_type(new_value_key)  # Get the new value and its type to be checked.
+
+        if new_value_type != var_type:
+            print_status("Assign type", Exception(f"'{var_name}' has wrong type of assignment: '{new_value}' is not '{var_type}' "))  # throw error if types do not match
+
+        if var_name in self.uninitialized_variables:
+            self.push_back_initialized_variable(var_name, var_type)  # Variable is not initialized, add to initialized variables.
+            del self.uninitialized_variables[var_name]  # And remove from uninitialized variables.
+
+
+    def check_variable_assignment_types(self, variable):
+        """
+        Checks variable assignment in the AST node.
+        :param variable: The variable to check.
+        """
+        var_name = variable['variable']  # Get the variable name from the declaration.
+        var_type = self.get_variable_type(var_name, 0)
+
+        new_var_key = variable['value']  # Get the variable type from the declaration.
+        new_var_name = new_var_key['variable']  # Get the variable name of the assigned variable.
+        new_var_type = var_type = self.get_variable_type(new_var_name, 1)
+
+        if new_var_type != var_type:
+            print_status("Assign var type", Exception(
+                f"'{var_name}' has wrong type of assignment : '{new_var_name}' is not '{var_type}', it is '{new_var_type}' "))  # throw error if types do not match
+
+        if var_name in self.uninitialized_variables:
+            self.push_back_initialized_variable(var_name, var_type)  # Variable is not initialized, add to initialized variables.
+            del self.uninitialized_variables[var_name]  # And remove from uninitialized variables.
+
+
+    def check_zero_division(self, node):
         """
         Ensures all variables are defined before use.
         :param node: The AST node to check.

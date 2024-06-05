@@ -11,7 +11,7 @@ from src.data_storage import load_data_from_json
 def main():
     # Path details
     grammar_path = 'grammar/bminor.tx'
-    source_code_path = 'examples/examp.bminor'
+    source_code_path = 'testing/tests/implementation_status/bad48.bminor'
     ast_output_path = 'data/json_asts/ast.json'
     sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
     assembly_output_path = 'data/assembly/output.s'

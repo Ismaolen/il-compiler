@@ -4,64 +4,31 @@
             "Declarations": [
                 {
                     "variable_declaration_with_single_value_initialization": {
-                        "name": "x",
+                        "name": "y",
                         "type": "integer",
                         "value": {
-                            "int_value": 5
+                            "int_value": 100
                         }
                     }
                 },
                 {
-                    "variable_declaration_without_initialization": {
-                        "name": "y",
-                        "type": "integer"
-                    }
-                },
-                {
-                    "variable_declaration_without_initialization": {
-                        "name": "z",
-                        "type": "integer"
-                    }
-                },
-                {
-                    "variable_declaration_without_initialization": {
-                        "name": "v",
-                        "type": "integer"
-                    }
-                }
-            ]
-        },
-        {
-            "Assignments": [
-                {
-                    "single_value_assignment": {
-                        "variable": "y",
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "c",
+                        "type": "char",
                         "value": {
-                            "int_value": 5
+                            "char_value": "'q'"
                         }
                     }
                 },
-                {
-                    "single_value_assignment": {
-                        "variable": "y",
-                        "value": {
-                            "variable": "x"
-                        }
-                    }
-                }
-            ]
-        },
-        {
-            "Declarations": [
                 {
                     "variable_declaration_with_arithmetic_operations": {
-                        "name": "l",
+                        "name": "u",
                         "type": "integer",
                         "expression": {
                             "left": {
                                 "left": {
                                     "value": {
-                                        "variable": "j"
+                                        "variable": "y"
                                     }
                                 }
                             },
@@ -72,81 +39,7 @@
                                 {
                                     "left": {
                                         "value": {
-                                            "int_value": 9
-                                        }
-                                    }
-                                }
-                            ]
-                        }
-                    }
-                }
-            ]
-        },
-        {
-            "Assignments": [
-                {
-                    "assignment_with_arithmetic_operations": {
-                        "variable": "z",
-                        "expression": {
-                            "left": {
-                                "left": {
-                                    "value": {
-                                        "variable": "x"
-                                    }
-                                }
-                            },
-                            "ops": [
-                                "+"
-                            ],
-                            "rights": [
-                                {
-                                    "left": {
-                                        "value": {
-                                            "int_value": 9
-                                        }
-                                    }
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    "assignment_with_arithmetic_operations": {
-                        "variable": "z",
-                        "expression": {
-                            "left": {
-                                "left": {
-                                    "value": {
-                                        "variable": "x"
-                                    }
-                                }
-                            },
-                            "ops": [
-                                "+",
-                                "-"
-                            ],
-                            "rights": [
-                                {
-                                    "left": {
-                                        "value": {
-                                            "int_value": 9
-                                        }
-                                    },
-                                    "ops": [
-                                        "*"
-                                    ],
-                                    "rights": [
-                                        {
-                                            "value": {
-                                                "int_value": 99
-                                            }
-                                        }
-                                    ]
-                                },
-                                {
-                                    "left": {
-                                        "value": {
-                                            "variable": "y"
+                                            "variable": "c"
                                         }
                                     }
                                 }
