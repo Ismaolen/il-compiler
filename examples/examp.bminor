@@ -2,16 +2,22 @@
 x: integer = 5;
 y: integer;
 z: integer;
+v: integer;
 
 y = 5;
 
 y = x;
 
-l: integer = x + 9;
+//l: integer = x + 9;
+l: integer = j + 9;
 
 z = x + 9;
 
 z = x + 9 * 99 - y;
+
+// v = x / 0;
+
+// v = 4 / 0;
 
 //y = z;
 

@@ -22,6 +22,12 @@
                         "name": "z",
                         "type": "integer"
                     }
+                },
+                {
+                    "variable_declaration_without_initialization": {
+                        "name": "v",
+                        "type": "integer"
+                    }
                 }
             ]
         },
@@ -55,7 +61,7 @@
                             "left": {
                                 "left": {
                                     "value": {
-                                        "variable": "x"
+                                        "variable": "j"
                                     }
                                 }
                             },

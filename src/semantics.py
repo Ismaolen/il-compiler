@@ -49,9 +49,6 @@ class SemanticAnalyzer:
         """
 
         for declaration in node:
-            var_name = {}  # Get the variable name from the declaration.
-            var_type = {}
-
             if ('variable_declaration_without_initialization' in declaration and
                     declaration['variable_declaration_without_initialization'] is not None):
 
@@ -60,8 +57,7 @@ class SemanticAnalyzer:
                 var_type = variable['type']  # Get the variable type from the declaration.
                 self.push_back_uninitialized_variable(var_name, var_type)
                 continue
-
-            if ('variable_declaration_with_single_value_initialization' in declaration and
+            elif ('variable_declaration_with_single_value_initialization' in declaration and
                     declaration['variable_declaration_with_single_value_initialization'] is not None):
 
                 variable = declaration['variable_declaration_with_single_value_initialization']
@@ -69,6 +65,15 @@ class SemanticAnalyzer:
                 var_name = variable['name']  # Get the variable name from the declaration.
                 var_type = variable['type']  # Get the variable type from the declaration.
                 self.push_back_initialized_variable(var_name, var_type)
+                continue
+            elif ('variable_declaration_with_arithmetic_operations' in declaration and
+                    declaration['variable_declaration_with_arithmetic_operations'] is not None):
+
+                expression = declaration['variable_declaration_with_arithmetic_operations']
+                var_name = expression['name']  # Get the variable name from the declaration.
+                var_type = expression['type']  # Get the variable type from the declaration.
+                self.push_back_initialized_variable(var_name, var_type)
+                self.check_arithmetic_types(var_name, expression['expression'])  # Check if variable declaration operation has correct type.
                 continue
 
 
