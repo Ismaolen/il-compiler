@@ -3,23 +3,20 @@ x: integer = 5;
 y: integer;
 z: integer;
 v: integer;
+//strfalse: integer = "hello";  // Wrong type decl
+//str: string = "hello" + 22;  // wrong type decl
+str: string = "hello";
 
 y = 5;
 
 y = x;
 
-//l: integer = x + 9;
-l: integer = j + 9;
+//y = z; // z has not been initialized yet
+//l: integer = j + 9; // Variable j does not exist
+
+//z = x - str + 9; // wrong type assignment
 
 z = x + 9;
 
 z = x + 9 * 99 - y;
-
-// v = x / 0;
-
-// v = 4 / 0;
-
-//y = z;
-
-//y = g;
 

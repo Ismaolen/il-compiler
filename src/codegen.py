@@ -218,7 +218,7 @@ class CodeGenerator:
         if decl['type'] == 'integer':
             self.variables.append(f'{name}: .long 0')
         elif decl['type'] == 'char':
-            self.variables.append(f'{name}: .byte 0')
+            self.variables.append(f'{name}: .asciz ""')
         elif decl['type'] == 'boolean':
             self.variables.append(f'{name}: .byte 0')
         elif decl['type'] == 'string':

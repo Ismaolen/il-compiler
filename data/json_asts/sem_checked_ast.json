@@ -28,6 +28,15 @@
                         "name": "v",
                         "type": "integer"
                     }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "str",
+                        "type": "string",
+                        "value": {
+                            "str_value": "hello"
+                        }
+                    }
                 }
             ]
         },
@@ -48,15 +57,10 @@
                             "variable": "x"
                         }
                     }
-                }
-            ]
-        },
-        {
-            "Declarations": [
+                },
                 {
-                    "variable_declaration_with_arithmetic_operations": {
-                        "name": "l",
-                        "type": "integer",
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "z",
                         "expression": {
                             "left": {
                                 "left": {
@@ -66,7 +70,8 @@
                                 }
                             },
                             "ops": [
-                                "+"
+                                "+",
+                                "-"
                             ],
                             "rights": [
                                 {
@@ -75,15 +80,18 @@
                                             "int_value": 9
                                         }
                                     }
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "str"
+                                        }
+                                    }
                                 }
                             ]
                         }
                     }
-                }
-            ]
-        },
-        {
-            "Assignments": [
+                },
                 {
                     "assignment_with_arithmetic_operations": {
                         "variable": "z",

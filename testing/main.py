@@ -81,18 +81,18 @@ def main(in_file: str, out_file: str, log_level: int):
 
 
     # Carrying out the semantic analysis
-    semantic_analyzer = SemanticAnalyzer()
-    semantic_analyzer.load_ast(ast_output_path)
-    semantic_analyzer.analyze()
+    #semantic_analyzer = SemanticAnalyzer()
+    #semantic_analyzer.load_ast(ast_output_path)
+    #semantic_analyzer.analyze()
 
-    semantic_analyzer.save_sem_checked_ast(sem_checked_ast_output_path)
+    #semantic_analyzer.save_sem_checked_ast(sem_checked_ast_output_path)
 
-    data = load_data_from_json(sem_checked_ast_output_path)
-    print_status(data, True)
+    #data = load_data_from_json(sem_checked_ast_output_path)
+    #print_status(data, True)
 
     # Generate the assembly code
     code_generator = CodeGenerator()
-    code_generator.load_ast(sem_checked_ast_output_path)
+    code_generator.load_ast(ast_output_path)
     assembly_code = code_generator.generate_code()
     code_generator.save_assembly_code(assembly_code, assembly_output_path)
 

@@ -103,7 +103,7 @@ cd testing
 python runtests.py
 ```
 
-If output of errors is wanted, use option `-p` for printing errors:
+If output of errors are wanted, use option `-p` for printing errors:
 ```Bash
 python runtests.py -p
 ```

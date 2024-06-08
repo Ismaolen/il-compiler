@@ -8,8 +8,8 @@ class SemanticAnalyzer:
         Initializes the semantic analyzer.
         """
         self.ast = None
-        self.initialized_variables = []
-        self.uninitialized_variables = []
+        self.initialized_variables = {}
+        self.uninitialized_variables = {}
         self.declared_variables = []
         self.declared_arrays = []
 

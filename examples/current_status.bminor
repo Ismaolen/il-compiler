@@ -27,11 +27,7 @@ u = 555 - (y * x) / ((w + p - o) * z) + 444 - 222 + 544 - 888 * 333 / 333 / 2 * 
 
 // Character variable with value or without initialization
 c: char;
-ch: char = 'q';
-c = ' ';
-c = ''';
-c = '';
-c = '2';
+cha: char = 'q';
 
 // String variable with value or without initialization
 s: string;
@@ -53,14 +49,28 @@ if( x == y )
 
 // Print statements
 print "Hello", "\n";
-print intarr[1], "\n";
+print "Character: ", cha, "\n";
+print intarr[1], ", ", intarr[2], "\n";
 print "The month after February is: ", smonths[2], "\n";
 
 // Single line comments
 // Comment
 
+// Comment block
+/*
+    text
+*/
+
+
 
 //---------Not possible---------------
+
+// Multiple char definitions
+//c: char;
+//charr: char 'q'
+//c = '2';
+//c = '-';
+//print "Character: ", charr, "\n";
 
 // If-Statement with values
 //i: integer = 100;
@@ -117,9 +127,4 @@ j4: integer;
     //    j7: integer = 100;
     //}
 //}
-
-// Comment block
-// /*
-//    text
-// */
 
