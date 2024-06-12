@@ -6,10 +6,18 @@ v: integer;
 //strfalse: integer = "hello";  // Wrong type decl
 //str: string = "hello" + 22;  // wrong type decl
 str: string = "hello";
+//p: integer = x / str / 5;
+//p: integer = x / 5 / str;
+//n: integer = 5 / 0;
+//n: integer = 5 / 8 / 0;
+//n: integer = 5 + 8 / 0;
+//y = 5 + 8 / 0;
 
 y = 5;
 
 y = x;
+
+//z = x / 5 / str;
 
 //y = z; // z has not been initialized yet
 //l: integer = j + 9; // Variable j does not exist
@@ -19,4 +27,3 @@ y = x;
 z = x + 9;
 
 z = x + 9 * 99 - y;
-

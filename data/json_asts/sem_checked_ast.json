@@ -70,40 +70,6 @@
                                 }
                             },
                             "ops": [
-                                "+",
-                                "-"
-                            ],
-                            "rights": [
-                                {
-                                    "left": {
-                                        "value": {
-                                            "int_value": 9
-                                        }
-                                    }
-                                },
-                                {
-                                    "left": {
-                                        "value": {
-                                            "variable": "str"
-                                        }
-                                    }
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    "assignment_with_arithmetic_operations": {
-                        "variable": "z",
-                        "expression": {
-                            "left": {
-                                "left": {
-                                    "value": {
-                                        "variable": "x"
-                                    }
-                                }
-                            },
-                            "ops": [
                                 "+"
                             ],
                             "rights": [

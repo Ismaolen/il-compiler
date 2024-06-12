@@ -43,6 +43,42 @@
         {
             "Assignments": [
                 {
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "y",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "int_value": 5
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 8
+                                        }
+                                    },
+                                    "ops": [
+                                        "/"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "value": {
+                                                "int_value": "0"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
                     "single_value_assignment": {
                         "variable": "y",
                         "value": {
@@ -55,40 +91,6 @@
                         "variable": "y",
                         "value": {
                             "variable": "x"
-                        }
-                    }
-                },
-                {
-                    "assignment_with_arithmetic_operations": {
-                        "variable": "z",
-                        "expression": {
-                            "left": {
-                                "left": {
-                                    "value": {
-                                        "variable": "x"
-                                    }
-                                }
-                            },
-                            "ops": [
-                                "-",
-                                "+"
-                            ],
-                            "rights": [
-                                {
-                                    "left": {
-                                        "value": {
-                                            "variable": "str"
-                                        }
-                                    }
-                                },
-                                {
-                                    "left": {
-                                        "value": {
-                                            "int_value": 9
-                                        }
-                                    }
-                                }
-                            ]
                         }
                     }
                 },

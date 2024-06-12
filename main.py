@@ -50,7 +50,6 @@ def main():
     print_status("Compilation completed. The assembly code has been saved.", True)
 
     # Build and run the assembly code
-    # print("Current directory:", os.getcwd())
     subprocess.run(["executor/build_and_run.sh"])
 
     return 0

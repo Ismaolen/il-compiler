@@ -27,8 +27,11 @@ def parser_init():
         help="Path to file with b-minor code",
         action="store",
         dest="in_file",
-        required=True,
+        nargs='?',
+        const='examples/example.bminor',
+        required=False,
         type=str,
+        default='examples/example.bminor'
     )
 
     parser.add_argument(
