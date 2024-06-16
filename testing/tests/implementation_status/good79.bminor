@@ -1,0 +1,12 @@
+b: boolean;
+i: integer = 100;
+
+if( i > (i / 4) )
+{
+    j: integer = 100;
+    b = false;
+}
+else
+{
+    b = true;
+}

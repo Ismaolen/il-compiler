@@ -1,0 +1,13 @@
+b: boolean;
+i: integer = 100;
+
+
+while(b == true)
+{
+    i = i + 1 * 600;
+
+    if(i > 5000)
+    {
+        b = false;
+    }
+}

@@ -2,7 +2,7 @@ b: boolean;
 
 i: integer = 100;
 
-if( i == -20 )
+if( i == -(20) )
 {
     j: integer = 100;
     b = false;

@@ -1,0 +1,9 @@
+b: boolean;
+i: integer = 100;
+
+
+while()
+{
+    i = i + 1;
+    print i;
+}

@@ -1,0 +1,15 @@
+while: char = 'g';
+i: integer = 100;
+
+
+while(c == 'g')
+{
+    i = i + 1;
+
+    if(i > 105)
+    {
+        c = 'h';
+    }
+
+    print c;
+}

@@ -54,7 +54,9 @@ A single `.bminor` file can be compiled into a `.s` file via the following comma
 python main.py --in filename.bminor --out filename.s
 ```
 
-The parameter `--in` is required, while `--out` is not required and defaults to `./data/output.s`.
+The parameter `--in` is not required and defaults to `./examples/example.bminor`.
+
+The parameter `--out` is not required and defaults to `./data/output.s`.
 
 ## Log levels
 The parameter `--ll` is not required.

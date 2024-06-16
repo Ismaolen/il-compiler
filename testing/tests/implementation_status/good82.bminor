@@ -1,0 +1,8 @@
+b: boolean;
+i: integer = 110;
+
+
+while(i > 100)
+{
+    i = i - 1;
+}
