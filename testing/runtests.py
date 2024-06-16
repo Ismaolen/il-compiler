@@ -133,6 +133,11 @@ def main(printError: bool):
     assembly_path = 'data/assembly/implementation_status'
     run_test_dir(test_path, assembly_path, "good", printError)
     run_test_dir(test_path, assembly_path, "bad", printError)
+
+    print("\n ---------->>ALGORITHM TESTS<<---------- \n")
+    test_path = 'tests/algorithms'
+    assembly_path = 'data/assembly/algorithms'
+    run_test_dir(test_path, assembly_path, "good", printError)
     
 
 if __name__ == '__main__':
