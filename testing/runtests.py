@@ -31,6 +31,8 @@ def run_test_dir(test_path, assembly_path, type, printError):
     RESET = '\033[0m'
     RED = '\033[91m'
     GREEN = '\033[92m'
+    fail_count = 0
+    success_count = 0
 
     filetype_names = "*" + type + "*.bminor"
     pathlist = Path(test_path).rglob(filetype_names)
@@ -49,13 +51,21 @@ def run_test_dir(test_path, assembly_path, type, printError):
         if result.returncode == 0:
             if type == "good":
                 print(f"{GREEN}{test_file} successful! (CORRECT){RESET}")
+                success_count = success_count + 1
             else:
                 print(f"{RED}{test_file} successful! (INCORRECT){RESET}")
+                fail_count = fail_count + 1
         else:
             if type == "good":
                 print(f"{RED}{test_file} failed! (INCORRECT){RESET}")
+                fail_count = fail_count + 1
             else:
                 print(f"{GREEN}{test_file} failed! (CORRECT){RESET}")
+                success_count = success_count + 1
+
+    print("\n")
+    print(f"---------- {GREEN}{success_count} successes {RESET}|{RED} {fail_count} fails {RESET}----------")
+    print("\n")
 
 
 def run_test_parser(printError):
@@ -65,6 +75,8 @@ def run_test_parser(printError):
     RESET = '\033[0m'
     RED = '\033[91m'
     GREEN = '\033[92m'
+    fail_count = 0
+    success_count = 0
 
     for dir in os.listdir(test_path):
         folder_path = os.path.join(test_path, dir)
@@ -95,8 +107,14 @@ def run_test_parser(printError):
             
             if result:
                 print(f"{GREEN}{input_file} successful! (CORRECT){RESET}")
+                success_count = success_count + 1
             else:
                 print(f"{RED}{input_file} failed! (INCORRECT){RESET}")
+                fail_count = fail_count + 1
+
+    print("\n")
+    print(f"---------- {GREEN}{success_count} successes {RESET}|{RED} {fail_count} fails {RESET}----------")
+    print("\n")
 
 
 def main(printError: bool):
