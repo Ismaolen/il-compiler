@@ -40,6 +40,7 @@ array
 if
 else
 print
+while
 ```
 
 # Types
@@ -94,14 +95,34 @@ B-Minor-Minor has the ability to perform if statements. These statements operate
 
 E.g.:
 ```c
+result: integer;
+
 if( x == y )
 {
-    result: integer = 100;
+    result = 100;
 } 
+else
+{
+    result = 1;
+}
+
 ```
 
-B-Minor-Minor does not have switch statements, while-loops, or do-while loops, since those are easily represented
-as special cases of for and if. As of now, for loops are also not supported by B-Minor-Minor.
+## While
+B-Minor-Minor has the ability to perform while loops. This loop operates like a while-loop in c.
+
+E.g.:
+```c
+i: integer = 100;
+
+while(i < 110)
+{
+    i = i + 1;
+}
+
+```
+
+
 
 ## Print
 The print statement is a little unusual because it is a statement and

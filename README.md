@@ -92,6 +92,7 @@ Current analysis include:
 - Datatype checks at variable assignment to another variable
 - Check for the usage of non existent variables
 - Check for the usage of uninitialized variables
+- Check for division by zero (0)
 
 # Testing
 There are three types of tests:
