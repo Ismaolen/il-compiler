@@ -13,8 +13,13 @@ str: string = "hello";
 //n: integer = 5 + 8 / 0;
 //y = 5 + 8 / 0;
 
-y = 5;
+//intarr: array [5] integer = {1,2,3,4,5,6};
+//intarr2: array [5] integer = {1,2,3,4};
+//intarr3: array [x] integer = {1,2,3,4,5};
 
+
+y = 5;
+//jkl =5;
 y = x;
 
 //z = x / 5 / str;
@@ -27,3 +32,41 @@ y = x;
 z = x + 9;
 
 z = x + 9 * 99 - y;
+
+
+if( x == y )
+{
+    xx: integer = 100;
+    yy: integer = x * xx;
+}
+
+//xx = 10;
+
+if( y == x )
+{
+    xxx: integer = 100;
+    yyy: integer = x * xx;
+}
+
+if( y == x )
+{
+}
+
+//if( str == y )
+//{
+//}
+
+//if( ppp == y )
+//{
+//}
+
+//if( y == x )
+//{
+//    n: integer = 5 / 0;
+//}
+
+if( y == x )
+{
+    xxxx: integer = 100;
+    x = 10 * xxxx;
+}

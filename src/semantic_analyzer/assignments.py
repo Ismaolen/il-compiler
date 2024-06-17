@@ -9,19 +9,22 @@ class AssignmentsAnalyzer:
 
         self.initialized_variables = {}
         self.uninitialized_variables = {}
+        self.depth = 0
 
-    def analyze(self, assignments, initialized_variables, uninitialized_variables):
+    def analyze(self, assignments, initialized_variables, uninitialized_variables, depth=0):
         """
         Performs semantic analysis on the declarations to ensure variable declarations and uses are valid.
         :param assignments: Declaration node.
         :param initialized_variables: Initialized variables to be used in assignments.
         :param uninitialized_variables: Uninitialized variables to be assigned in assignments.
+        :param depth: Depth of the node.
         """
 
         print_status("Performing semantic analysis on assignments...", True)
 
         self.initialized_variables = initialized_variables
         self.uninitialized_variables = uninitialized_variables
+        self.depth = depth
 
         self.check_assign_types(assignments)
 
@@ -45,18 +48,31 @@ class AssignmentsAnalyzer:
                                                        'assignment_with_arithmetic_operations'])  # Make sure that arithmetic assignments are correct.
                 continue
 
-    def push_back_initialized_variable(self, var_name, var_type):
+    def push_back_initialized_variable(self, var_name, dep, var_type):
         """
         Push back initialised variable into variable list.
+        :param var_name: Variable name.
+        :param dep: Depth of the variable.
+        :param var_type: Variable type.
+        """
+
+        if (var_name, dep) in self.initialized_variables:
+            # Check if the variable has already been defined, which is not allowed.
+            print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
+        # Add the variable to the dictionary of defined variables.
+        self.initialized_variables[(var_name, dep)] = var_type
+
+    def pop_uninitialized_variable(self, var_name, var_type):
+        """
+        Pops an uninitialised variable and adds it to the initialised variable list.
         :param var_name: Variable name.
         :param var_type: Variable type.
         """
 
-        if var_name in self.initialized_variables:
-            # Check if the variable has already been defined, which is not allowed.
-            print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
-        # Add the variable to the dictionary of defined variables.
-        self.initialized_variables[var_name] = var_type
+        for dep in range(self.depth, -1, -1):
+            if (var_name, dep) in self.uninitialized_variables:
+                self.push_back_initialized_variable(var_name, dep, var_type)  # Variable is not initialized, add to initialized variables.
+                del self.uninitialized_variables[var_name, dep]  # And remove from uninitialized variables.
 
     def get_variable_type(self, var_name, check_defined):
         """
@@ -68,18 +84,18 @@ class AssignmentsAnalyzer:
 
         var_type = 'none'  # Variable type to be returned.
 
-        if var_name in self.uninitialized_variables:
-            var_type = self.uninitialized_variables[var_name]
-            if check_defined:
-                print_status("Undefined", Exception(
-                    f"Cannot assign '{var_name}' to a variable, '{var_name}' has not been initialised yet"))  # throw error if variable has not been defined yet
-            return var_type
-        elif var_name in self.initialized_variables:
-            var_type = self.initialized_variables[var_name]
-            return var_type
-        else:
-            print_status("Undefined",
-                         Exception(f"Variable '{var_name}' does not exist"))  # throw error if variable does not exist
+        for dep in range(self.depth, -1, -1):
+            if (var_name, dep) in self.uninitialized_variables:
+                var_type = self.uninitialized_variables[(var_name, dep)]
+                if dep == 0 and check_defined:
+                    print_status("Undefined", Exception(
+                        f"Cannot assign '{var_name}' to a variable, '{var_name}' has not been initialised yet"))  # throw error if variable has not been defined yet
+                return var_type
+            elif (var_name, dep) in self.initialized_variables:
+                var_type = self.initialized_variables[(var_name, dep)]
+                return var_type
+
+        print_status("Undefined", Exception(f"Variable '{var_name}' does not exist"))  # throw error if variable does not exist
 
     def get_value_and_type(self, value_key):
         """
@@ -225,10 +241,7 @@ class AssignmentsAnalyzer:
             print_status("Assign type", Exception(
                 f"'{var_name}' has wrong type of assignment: '{new_value}' is not '{var_type}' "))  # throw error if types do not match
 
-        if var_name in self.uninitialized_variables:
-            self.push_back_initialized_variable(var_name,
-                                                var_type)  # Variable is not initialized, add to initialized variables.
-            del self.uninitialized_variables[var_name]  # And remove from uninitialized variables.
+        self.pop_uninitialized_variable(var_name, var_type)
 
     def check_variable_assignment_types(self, variable):
         """
@@ -247,7 +260,4 @@ class AssignmentsAnalyzer:
             print_status("Assign var type", Exception(
                 f"'{var_name}' has wrong type of assignment : '{new_var_name}' is not '{var_type}', it is '{new_var_type}' "))  # throw error if types do not match
 
-        if var_name in self.uninitialized_variables:
-            self.push_back_initialized_variable(var_name,
-                                                var_type)  # Variable is not initialized, add to initialized variables.
-            del self.uninitialized_variables[var_name]  # And remove from uninitialized variables.
+        self.pop_uninitialized_variable(var_name, var_type)

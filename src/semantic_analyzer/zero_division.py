@@ -22,6 +22,9 @@ class ZeroDivisionAnalyzer:
             elif 'Assignments' in block and block['Assignments'] is not None:
                 self.check_assignments(block['Assignments'])
                 continue
+            elif 'Statements' in block and block['Statements'] is not None:
+                self.check_statements(block['Statements'])
+                continue
 
         print_status("Semantic analysis for zero divisions completed.", True)
 
@@ -53,6 +56,29 @@ class ZeroDivisionAnalyzer:
                 continue
             else:
                 continue
+
+    def check_statements(self, node):
+        """
+        Checks statement types in the AST node.
+        :param node: The statements to check.
+        """
+
+        for control_statement in node:
+            if 'Decision_Making_Control_Statements' in control_statement and control_statement['Decision_Making_Control_Statements'] is not None:
+                decision_statement = control_statement['Decision_Making_Control_Statements']
+                if 'Simple_if_statement' in decision_statement and decision_statement['Simple_if_statement'] is not None:
+                    body = decision_statement['Simple_if_statement']['body']  # Check the body of the if statement.
+                    for block in body:
+                        if 'Declarations' in block and block['Declarations'] is not None:
+                            self.check_declarations(block['Declarations'])
+                            continue
+                        elif 'Assignments' in block and block['Assignments'] is not None:
+                            self.check_assignments(block['Assignments'])
+                            continue
+                        elif 'Statements' in block and block['Statements'] is not None:
+                            self.check_statements(block['Statements'])
+                            continue
+                    continue
 
     def check_expression(self, var_name, node):
         """
@@ -101,7 +127,7 @@ class ZeroDivisionAnalyzer:
         Checks value assignment of a variable.
         :param var_name: The variable to check for zero division.
         :param operator: The operator to check.
-        :param val: The value to check if its zero.
+        :param var: The value to check if its zero.
         """
 
         if operator != '/':
