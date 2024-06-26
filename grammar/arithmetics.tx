@@ -16,7 +16,7 @@ Numerical_Expression:
 ;
 
 Expression:
-    value=Literal | '(' expression=Arithmetic_Condition ')'
+    left=AddExpr | '(' expression=Arithmetic_Condition ')'
 ;
 
 Expression_Operators:

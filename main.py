@@ -12,7 +12,7 @@ def main():
     # Path details
     grammar_path = 'grammar/bminor.tx'
     # Source_code_path = 'examples/current_status.bminor'
-    source_code_path = 'examples/examp.bminor'
+    source_code_path = 'examples/ifexample.bminor'
     ast_output_path = 'data/json_asts/ast.json'
     sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
     assembly_output_path = 'data/assembly/output.s'

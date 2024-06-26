@@ -139,20 +139,30 @@
                                 "left": {
                                     "left": {
                                         "value": {
-                                            "variable": "x"
+                                            "left": {
+                                                "left": {
+                                                    "value": {
+                                                        "variable": "x"
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
                                 },
                                 "ops": [
-                                    {
-                                        "Equal_to": "=="
-                                    }
+                                    "=="
                                 ],
                                 "rights": [
                                     {
                                         "left": {
                                             "value": {
-                                                "variable": "y"
+                                                "left": {
+                                                    "left": {
+                                                        "value": {
+                                                            "variable": "y"
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -199,8 +209,7 @@
                                 ]
                             }
                         ]
-                    },
-                    "while_loop": "None"
+                    }
                 },
                 {
                     "if_statement": {
@@ -209,20 +218,30 @@
                                 "left": {
                                     "left": {
                                         "value": {
-                                            "variable": "y"
+                                            "left": {
+                                                "left": {
+                                                    "value": {
+                                                        "variable": "y"
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
                                 },
                                 "ops": [
-                                    {
-                                        "Equal_to": "=="
-                                    }
+                                    "=="
                                 ],
                                 "rights": [
                                     {
                                         "left": {
                                             "value": {
-                                                "variable": "x"
+                                                "left": {
+                                                    "left": {
+                                                        "value": {
+                                                            "variable": "x"
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -269,8 +288,7 @@
                                 ]
                             }
                         ]
-                    },
-                    "while_loop": "None"
+                    }
                 },
                 {
                     "if_statement": {
@@ -279,20 +297,30 @@
                                 "left": {
                                     "left": {
                                         "value": {
-                                            "variable": "y"
+                                            "left": {
+                                                "left": {
+                                                    "value": {
+                                                        "variable": "y"
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
                                 },
                                 "ops": [
-                                    {
-                                        "Equal_to": "=="
-                                    }
+                                    "=="
                                 ],
                                 "rights": [
                                     {
                                         "left": {
                                             "value": {
-                                                "variable": "x"
+                                                "left": {
+                                                    "left": {
+                                                        "value": {
+                                                            "variable": "x"
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -300,8 +328,7 @@
                             }
                         },
                         "body": []
-                    },
-                    "while_loop": "None"
+                    }
                 },
                 {
                     "if_statement": {
@@ -310,20 +337,30 @@
                                 "left": {
                                     "left": {
                                         "value": {
-                                            "variable": "y"
+                                            "left": {
+                                                "left": {
+                                                    "value": {
+                                                        "variable": "y"
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
                                 },
                                 "ops": [
-                                    {
-                                        "Equal_to": "=="
-                                    }
+                                    "=="
                                 ],
                                 "rights": [
                                     {
                                         "left": {
                                             "value": {
-                                                "variable": "x"
+                                                "left": {
+                                                    "left": {
+                                                        "value": {
+                                                            "variable": "x"
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -418,8 +455,7 @@
                                 }
                             ]
                         }
-                    },
-                    "while_loop": "None"
+                    }
                 },
                 {
                     "if_statement": {
@@ -432,20 +468,30 @@
                                                 "left": {
                                                     "left": {
                                                         "value": {
-                                                            "variable": "y"
+                                                            "left": {
+                                                                "left": {
+                                                                    "value": {
+                                                                        "variable": "y"
+                                                                    }
+                                                                }
+                                                            }
                                                         }
                                                     }
                                                 },
                                                 "ops": [
-                                                    {
-                                                        "Equal_to": "=="
-                                                    }
+                                                    "=="
                                                 ],
                                                 "rights": [
                                                     {
                                                         "left": {
                                                             "value": {
-                                                                "variable": "x"
+                                                                "left": {
+                                                                    "left": {
+                                                                        "value": {
+                                                                            "variable": "x"
+                                                                        }
+                                                                    }
+                                                                }
                                                             }
                                                         }
                                                     }
@@ -456,9 +502,7 @@
                                 }
                             },
                             "ops": [
-                                {
-                                    "logical_or": "||"
-                                }
+                                "||"
                             ],
                             "rights": [
                                 {
@@ -469,20 +513,30 @@
                                                     "left": {
                                                         "left": {
                                                             "value": {
-                                                                "variable": "x"
+                                                                "left": {
+                                                                    "left": {
+                                                                        "value": {
+                                                                            "variable": "x"
+                                                                        }
+                                                                    }
+                                                                }
                                                             }
                                                         }
                                                     },
                                                     "ops": [
-                                                        {
-                                                            "Equal_to": "=="
-                                                        }
+                                                        "=="
                                                     ],
                                                     "rights": [
                                                         {
                                                             "left": {
                                                                 "value": {
-                                                                    "variable": "y"
+                                                                    "left": {
+                                                                        "left": {
+                                                                            "value": {
+                                                                                "variable": "y"
+                                                                            }
+                                                                        }
+                                                                    }
                                                                 }
                                                             }
                                                         }
@@ -508,8 +562,7 @@
                                 ]
                             }
                         ]
-                    },
-                    "while_loop": "None"
+                    }
                 },
                 {
                     "while_loop": {
@@ -522,20 +575,30 @@
                                                 "left": {
                                                     "left": {
                                                         "value": {
-                                                            "variable": "y"
+                                                            "left": {
+                                                                "left": {
+                                                                    "value": {
+                                                                        "variable": "y"
+                                                                    }
+                                                                }
+                                                            }
                                                         }
                                                     }
                                                 },
                                                 "ops": [
-                                                    {
-                                                        "Equal_to": "=="
-                                                    }
+                                                    "=="
                                                 ],
                                                 "rights": [
                                                     {
                                                         "left": {
                                                             "value": {
-                                                                "variable": "x"
+                                                                "left": {
+                                                                    "left": {
+                                                                        "value": {
+                                                                            "variable": "x"
+                                                                        }
+                                                                    }
+                                                                }
                                                             }
                                                         }
                                                     }
@@ -546,9 +609,7 @@
                                 }
                             },
                             "ops": [
-                                {
-                                    "logical_or": "||"
-                                }
+                                "||"
                             ],
                             "rights": [
                                 {
@@ -559,20 +620,30 @@
                                                     "left": {
                                                         "left": {
                                                             "value": {
-                                                                "variable": "x"
+                                                                "left": {
+                                                                    "left": {
+                                                                        "value": {
+                                                                            "variable": "x"
+                                                                        }
+                                                                    }
+                                                                }
                                                             }
                                                         }
                                                     },
                                                     "ops": [
-                                                        {
-                                                            "Equal_to": "=="
-                                                        }
+                                                        "=="
                                                     ],
                                                     "rights": [
                                                         {
                                                             "left": {
                                                                 "value": {
-                                                                    "variable": "y"
+                                                                    "left": {
+                                                                        "left": {
+                                                                            "value": {
+                                                                                "variable": "y"
+                                                                            }
+                                                                        }
+                                                                    }
                                                                 }
                                                             }
                                                         }
@@ -629,20 +700,30 @@
                                                 "left": {
                                                     "left": {
                                                         "value": {
-                                                            "variable": "y"
+                                                            "left": {
+                                                                "left": {
+                                                                    "value": {
+                                                                        "variable": "y"
+                                                                    }
+                                                                }
+                                                            }
                                                         }
                                                     }
                                                 },
                                                 "ops": [
-                                                    {
-                                                        "Not_equal_to": "!="
-                                                    }
+                                                    "!="
                                                 ],
                                                 "rights": [
                                                     {
                                                         "left": {
                                                             "value": {
-                                                                "variable": "x"
+                                                                "left": {
+                                                                    "left": {
+                                                                        "value": {
+                                                                            "variable": "x"
+                                                                        }
+                                                                    }
+                                                                }
                                                             }
                                                         }
                                                     }
@@ -653,12 +734,8 @@
                                 }
                             },
                             "ops": [
-                                {
-                                    "logical_and": "&&"
-                                },
-                                {
-                                    "logical_or": "||"
-                                }
+                                "&&",
+                                "||"
                             ],
                             "rights": [
                                 {
@@ -669,20 +746,30 @@
                                                     "left": {
                                                         "left": {
                                                             "value": {
-                                                                "variable": "x"
+                                                                "left": {
+                                                                    "left": {
+                                                                        "value": {
+                                                                            "variable": "x"
+                                                                        }
+                                                                    }
+                                                                }
                                                             }
                                                         }
                                                     },
                                                     "ops": [
-                                                        {
-                                                            "Equal_to": "=="
-                                                        }
+                                                        "=="
                                                     ],
                                                     "rights": [
                                                         {
                                                             "left": {
                                                                 "value": {
-                                                                    "int_value": 5
+                                                                    "left": {
+                                                                        "left": {
+                                                                            "value": {
+                                                                                "int_value": 5
+                                                                            }
+                                                                        }
+                                                                    }
                                                                 }
                                                             }
                                                         }
@@ -699,39 +786,49 @@
                                                 "left": {
                                                     "left": {
                                                         "left": {
-                                                            "expression": {
+                                                            "value": {
                                                                 "left": {
                                                                     "left": {
-                                                                        "left": {
-                                                                            "value": {
-                                                                                "variable": "x"
-                                                                            }
-                                                                        },
-                                                                        "ops": [
-                                                                            "-"
-                                                                        ],
-                                                                        "rights": [
-                                                                            {
-                                                                                "value": {
-                                                                                    "int_value": 10
+                                                                        "expression": {
+                                                                            "left": {
+                                                                                "left": {
+                                                                                    "value": {
+                                                                                        "variable": "x"
+                                                                                    }
                                                                                 }
-                                                                            }
-                                                                        ]
+                                                                            },
+                                                                            "ops": [
+                                                                                "-"
+                                                                            ],
+                                                                            "rights": [
+                                                                                {
+                                                                                    "left": {
+                                                                                        "value": {
+                                                                                            "int_value": 10
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
                                                                     }
                                                                 }
                                                             }
                                                         }
                                                     },
                                                     "ops": [
-                                                        {
-                                                            "Equal_to": "=="
-                                                        }
+                                                        "=="
                                                     ],
                                                     "rights": [
                                                         {
                                                             "left": {
                                                                 "value": {
-                                                                    "variable": "y"
+                                                                    "left": {
+                                                                        "left": {
+                                                                            "value": {
+                                                                                "variable": "y"
+                                                                            }
+                                                                        }
+                                                                    }
                                                                 }
                                                             }
                                                         }
@@ -757,8 +854,7 @@
                                 ]
                             }
                         ]
-                    },
-                    "while_loop": "None"
+                    }
                 },
                 {
                     "if_statement": {
@@ -767,20 +863,30 @@
                                 "left": {
                                     "left": {
                                         "value": {
-                                            "variable": "y"
+                                            "left": {
+                                                "left": {
+                                                    "value": {
+                                                        "variable": "y"
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
                                 },
                                 "ops": [
-                                    {
-                                        "Equal_to": "=="
-                                    }
+                                    "=="
                                 ],
                                 "rights": [
                                     {
                                         "left": {
                                             "value": {
-                                                "variable": "x"
+                                                "left": {
+                                                    "left": {
+                                                        "value": {
+                                                            "variable": "x"
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -797,20 +903,30 @@
                                                     "left": {
                                                         "left": {
                                                             "value": {
-                                                                "variable": "y"
+                                                                "left": {
+                                                                    "left": {
+                                                                        "value": {
+                                                                            "variable": "y"
+                                                                        }
+                                                                    }
+                                                                }
                                                             }
                                                         }
                                                     },
                                                     "ops": [
-                                                        {
-                                                            "Equal_to": "=="
-                                                        }
+                                                        "=="
                                                     ],
                                                     "rights": [
                                                         {
                                                             "left": {
                                                                 "value": {
-                                                                    "variable": "x"
+                                                                    "left": {
+                                                                        "left": {
+                                                                            "value": {
+                                                                                "variable": "x"
+                                                                            }
+                                                                        }
+                                                                    }
                                                                 }
                                                             }
                                                         }
@@ -827,20 +943,30 @@
                                                                         "left": {
                                                                             "left": {
                                                                                 "value": {
-                                                                                    "variable": "y"
+                                                                                    "left": {
+                                                                                        "left": {
+                                                                                            "value": {
+                                                                                                "variable": "y"
+                                                                                            }
+                                                                                        }
+                                                                                    }
                                                                                 }
                                                                             }
                                                                         },
                                                                         "ops": [
-                                                                            {
-                                                                                "Equal_to": "=="
-                                                                            }
+                                                                            "=="
                                                                         ],
                                                                         "rights": [
                                                                             {
                                                                                 "left": {
                                                                                     "value": {
-                                                                                        "variable": "x"
+                                                                                        "left": {
+                                                                                            "left": {
+                                                                                                "value": {
+                                                                                                    "variable": "x"
+                                                                                                }
+                                                                                            }
+                                                                                        }
                                                                                     }
                                                                                 }
                                                                             }
@@ -890,8 +1016,7 @@
                                                                         ]
                                                                     }
                                                                 ]
-                                                            },
-                                                            "while_loop": "None"
+                                                            }
                                                         }
                                                     ]
                                                 },
@@ -937,8 +1062,7 @@
                                                     ]
                                                 }
                                             ]
-                                        },
-                                        "while_loop": "None"
+                                        }
                                     }
                                 ]
                             },
@@ -984,8 +1108,7 @@
                                 ]
                             }
                         ]
-                    },
-                    "while_loop": "None"
+                    }
                 }
             ]
         }

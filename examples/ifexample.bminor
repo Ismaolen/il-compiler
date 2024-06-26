@@ -1,0 +1,3 @@
+if (x < 10 && (y > 20 || z == 0)) {
+    print "\tValue of Result 1 in IF-Complex is:\t\t\t", result1, "\n\t";
+}
