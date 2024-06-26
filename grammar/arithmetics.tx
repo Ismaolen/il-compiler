@@ -1,0 +1,80 @@
+import types
+import expressions
+
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+Arithmetic_Condition:
+    left=Logical_Condition (ops=Logical_Operators rights=Logical_Condition)*
+;
+
+Logical_Condition:
+    left=Numerical_Expression (ops=Comparison_Operators rights=Numerical_Expression)*
+;
+
+Numerical_Expression:
+    left=Expression (ops=Expression_Operators rights=Expression)*
+;
+
+Expression:
+    value=Literal | '(' expression=Arithmetic_Condition ')'
+;
+
+Expression_Operators:
+    '+' | '-' | '*' | '/'
+;
+
+/*
+///////////////////////////////////////////////////////////////////////////////////////
+
+Logical_Condition:
+    left_condition=Numerical_Expression (Operator=Comparison_Operators right_conditions=Numerical_Expression)*
+    left_condition=Numerical_Expression Operator=Logical_Operators right_condition=Numerical_Expression
+
+;
+Numerical_Expression:
+    '(' Numerical_Expression ')' |
+    left_value=Literal |
+    left_value=Numerical_Expression Operator=Expr_Op right_value=Numerical_Expression
+
+;
+
+
+
+
+
+
+
+Arithmetic_Condition:
+    left_condition=Expr Operator=Comparison_Operators right_condition=Expr |
+    left_condition=Arithmetic_Condition Operator=Logical_Operators right_condition=Arithmetic_Condition |
+    '!' Arithmetic_Condition |
+    Nested_Arithmetic_Condition
+;
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+Expr:
+    left_value=Expr Expr_Op right_value=Expr |
+    Literal |
+    Nested_Expr
+
+;
+
+Expr_Op:
+    '+' | '-' | '*' | '/'
+;
+
+Nested_Expr:
+    '(' Expr ')'
+;
+
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+Nested_Arithmetic_Condition:
+    '(' Arithmetic_Condition ')'
+;
+
+///////////////////////////////////////////////////////////////////////////////////////
+*/

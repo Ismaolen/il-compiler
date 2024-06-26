@@ -3,60 +3,43 @@ import expressions
 import declarations
 import assignment
 import print_statement
+import arithmetics
 
 
 
 // https://www.ibm.com/docs/en/zos/2.4.0?topic=reference-statements
 // https://www.simplilearn.com/tutorials/c-tutorial/conditional-control-statements-in-c
+
 Statements:
-    Decision_Making_Control_Statements=Decision_Making_Control_Statements
-    // Conditional_Control_Statements
+    if_statement=If_Statement |
+    while_loop = While_Loop
     // Loop_Control_Statements/Repetition Statements/Iteration statements für ,
     // while, for-loop später https://www.ibm.com/docs/en/zos/2.4.0?topic=statements-iteration
-    // Jump_statements
 ;
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
-Decision_Making_Control_Statements:
-    Simple_if_statement=Simple_if_statement
-    // If-else_statements
-    // Nested_if-else_statements
-    // else_if_ladder_statements
-;
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-/*
-Conditional_Control_Statements:
-    Swtich_Statments
-;
-
-Loop_Control_Statements:
-    While Loop
-    do-while Loop
-    For Loop
-;
-
-// https://www.ibm.com/docs/en/zos/2.4.0?topic=statements-jump
-Jump_statements:
-    break_statement
-    continue_statement
-    return_statement
-;
-*/
-
-/////////////////////////////////////////////////////////////////////////////////////////////////
-///////////////////////////// Simple_if_statement ///////////////////////////////////////////////
-//if( 10 < 20 )
-//	{
-//		print "hi";
-//	}
-Simple_if_statement:
-    'if' '('  value1=Literal Operators=Comparison_Operators value2=Literal ')' '{'
+While_Loop:
+    'while' '(' condition=Arithmetic_Condition ')' '{'
     body*=Declarations_or_Assignment
     '}'
 ;
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+If_Statement:
+    'if' '(' condition=Arithmetic_Condition ')' '{'
+    body*=Declarations_or_Assignment
+    '}'
+    else_statement=else_statement?
+;
+
+else_statement:
+    'else' '{'
+    body*=Declarations_or_Assignment
+    "}"
+;
+
 
 ///////////////////////////////////////////////////////////////////////////////////////
 

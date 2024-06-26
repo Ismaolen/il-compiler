@@ -110,13 +110,20 @@ class Parser:
                     'Greater_than_or_equal_to', 'Equal_to', 'Not_equal_to'} and value is ""):
             return True
 
+        if key in {'logical_and', 'logical_or'} and value is "":
+            return True
+
         if (key in {'variable_declaration_with_single_value_initialization',
                     'variable_declaration_with_arithmetic_operations',
                     'array_declaration_without_initialization',
                     'array_declaration_with_initialization',
                     'single_value_assignment',
                     'assignment_with_arithmetic_operations',
-                    'variable_declaration_without_initialization'}
+                    'variable_declaration_without_initialization',
+                    'if_statement',
+                    'else_statement',
+                    'while_loop',
+                    'condition'}
                 and value is None):
             # Es besteht das Problem, dass Werte,
             # die mit 0 initialisiert wurden, auch wieder gelöscht

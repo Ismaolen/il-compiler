@@ -9,7 +9,6 @@ import assignment
 import print_statement
 
 Model:
-     // declarations*=Declarations |
     Model*=Models
 ;
 

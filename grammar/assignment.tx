@@ -3,7 +3,6 @@ import expressions
 
 
 Assignment:
-
     single_value_assignment=single_value_assignment |
     assignment_with_arithmetic_operations=assignment_with_arithmetic_operations
 ;

@@ -65,8 +65,47 @@ if( y == x )
 //    n: integer = 5 / 0;
 //}
 
+
 if( y == x )
 {
+    xxxx: integer = 100;
+    x = 10 * xxxx;
+}
+else
+{
+    xxxx: integer = 100;
+    x = 10 * xxxx;
+}
+
+if( ( y == x ) || ( x == y ) )
+{
+    x = 55;
+}
+
+while( ( y == x ) || ( x == y ) )
+{
+    x = x + 6;
+}
+
+if( (y != x) && (x == 5) || ( (x - 10) == y) )
+{
+    x = 55;
+}
+
+if( y == x )
+{
+    if( y == x )
+    {
+        if( y == x )
+        {
+            xxxx: integer = 100;
+            x = 10 * xxxx;
+        }
+
+        xxxx: integer = 100;
+        x = 10 * xxxx;
+    }
+
     xxxx: integer = 100;
     x = 10 * xxxx;
 }

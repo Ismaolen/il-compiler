@@ -42,7 +42,7 @@ ID:
 ;
 
 KEYWORD:
-'if' | 'while'
+'if' | 'while' | 'else'
 ;
 
 INT:
@@ -76,18 +76,24 @@ Operators:
 // Comparison Operators: https://www.codecademy.com/article/fwd-js-comparison-logical
 // Expressions: https://www3.nd.edu/~dthain/courses/cse40243/fall2020/bminor.html
 Comparison_Operators:
+    '<' | '>' | '<=' | '>=' | '==' | '!='
+;
+/*Comparison_Operators:
     Less_than='<' |
     Greater_than='>' |
     Less_than_or_equal_to='<=' |
     Greater_than_or_equal_to='>=' |
     Equal_to='==' |
     Not_equal_to='!='
-;
+;*/
 
 // Logical Operators: https://www.codecademy.com/article/fwd-js-comparison-logical
 Logical_Operators:
+    '&&' | '||'
+;
+/*Logical_Operators:
     logical_and='&&' |
     logical_or='||'
-;
+;*/
 
 ///////////////////////////////////////////////////////////////////////////////////////
