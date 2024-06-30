@@ -49,14 +49,6 @@
                     }
                 },
                 {
-                    "array_declaration_without_initialization": {
-                        "name": "intarr3",
-                        "art": "array",
-                        "size": {},
-                        "type": "integer"
-                    }
-                },
-                {
                     "array_declaration_with_initialization": {
                         "name": "intarr5",
                         "art": "array",

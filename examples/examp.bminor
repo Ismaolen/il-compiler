@@ -16,7 +16,7 @@ str: string = "hello";
 intarr0: array [5] integer;
 //intarr1: array [5] integer = {1,2,3,4,5,6};
 //intarr2: array [5] integer = {1,2,3,4};
-intarr3: array [0] integer;
+//intarr3: array [0] integer;
 //intarr4: array [str] integer;
 intarr5: array [x] integer = {1,2,3,4,5};
 //intarr6: array [2] integer = {x,y};

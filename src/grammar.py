@@ -106,12 +106,10 @@ class Parser:
             # werden, was sich später als nachteilig erweisen kann.
             return True
 
-        if (key is 'variable_size'
-                and value is ""):
+        if key is 'variable_size' and value is "":
             return True
 
-        if (key is 'integer_size'
-                and value is -1):
+        if key is 'integer_size' and value is None:
             return True
 
         if (key in {'Less_than', 'Greater_than', 'Less_than_or_equal_to',

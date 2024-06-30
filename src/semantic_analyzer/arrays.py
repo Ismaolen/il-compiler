@@ -68,7 +68,7 @@ class ArrayAnalyzer:
             size = array_size['integer_size']
 
             if size <= 0:
-                print_status("Wrong array size", Exception(f"'{array_name}' has invalid size "))
+                print_status("Wrong array size", Exception(f"'{array_name}' has invalid size: '{size}' "))
         elif ('variable_size' in array_size and array_size['variable_size'] is not None):
             variable = array_size['variable_size']
             variable_type = self.get_variable_type(variable, 1)

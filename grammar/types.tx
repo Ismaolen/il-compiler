@@ -99,7 +99,11 @@ Logical_Operators:
 ///////////////////////////////////////////////////////////////////////////////////////
 
 Size:
-    integer_size=INT | variable_size=ID
+    integer_size=INT_size | variable_size=ID
+;
+
+INT_size:
+  INT | "0"
 ;
 
 Default_value:
