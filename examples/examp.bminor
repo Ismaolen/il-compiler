@@ -13,9 +13,17 @@ str: string = "hello";
 //n: integer = 5 + 8 / 0;
 //y = 5 + 8 / 0;
 
-//intarr: array [5] integer = {1,2,3,4,5,6};
+intarr0: array [5] integer;
+//intarr1: array [5] integer = {1,2,3,4,5,6};
 //intarr2: array [5] integer = {1,2,3,4};
-//intarr3: array [x] integer = {1,2,3,4,5};
+intarr3: array [0] integer;
+//intarr4: array [str] integer;
+intarr5: array [x] integer = {1,2,3,4,5};
+//intarr6: array [2] integer = {x,y};
+
+intarr: array [5] integer = {1,2,3,4,5};
+intarrIdx: integer = 2;
+print intarr[1], ", ", intarr[intarrIdx], "\n";
 
 
 y = 5;

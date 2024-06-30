@@ -4,7 +4,7 @@ from logger.logger import print_status
 class AssignmentsAnalyzer:
     def __init__(self):
         """
-        Initializes the semantic analyzer.
+        Initializes the assignment analyzer.
         """
 
         self.initialized_variables = {}
@@ -13,7 +13,7 @@ class AssignmentsAnalyzer:
 
     def analyze(self, assignments, initialized_variables, uninitialized_variables, depth=0):
         """
-        Performs semantic analysis on the declarations to ensure variable declarations and uses are valid.
+        Performs semantic analysis on the assignments to ensure variable declarations and uses are valid.
         :param assignments: Declaration node.
         :param initialized_variables: Initialized variables to be used in assignments.
         :param uninitialized_variables: Uninitialized variables to be assigned in assignments.

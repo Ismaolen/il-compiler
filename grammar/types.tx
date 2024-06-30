@@ -97,3 +97,15 @@ Logical_Operators:
 ;*/
 
 ///////////////////////////////////////////////////////////////////////////////////////
+
+Size:
+    integer_size=INT | variable_size=ID
+;
+
+Default_value:
+    "null"
+;
+
+Default_values:
+    "null"
+;

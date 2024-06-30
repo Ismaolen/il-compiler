@@ -22,5 +22,5 @@ Print_Literal:
 ;
 
 IndexedAccess:
- array=variable_or_none '[' index=INT ']'
+ array=variable_or_none '[' index=Size ']'
 ;

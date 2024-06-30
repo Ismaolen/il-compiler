@@ -82,37 +82,21 @@ class SemanticAnalyzer:
         for block in self.ast['Model']:
             if 'Declarations' in block and block['Declarations'] is not None:
                 declarations_analyzer = DeclarationsAnalyzer()
-                [self.initialized_variable, self.uninitialized_variable] = declarations_analyzer.analyze(block['Declarations'])  # Initialize a dictionary to track defined variables.
+                [self.initialized_variables, self.uninitialized_variables] = declarations_analyzer.analyze(block['Declarations'])  # Initialize a dictionary to track defined variables.
                 continue
             elif 'Assignments' in block and block['Assignments'] is not None:
                 assignments_analyzer = AssignmentsAnalyzer()
-                [self.initialized_variable, self.uninitialized_variable] = assignments_analyzer.analyze(block['Assignments'], self.initialized_variable, self.uninitialized_variable)  # Make sure that assignments are correct.
+                [self.initialized_variables, self.uninitialized_variables] = assignments_analyzer.analyze(block['Assignments'], self.initialized_variables, self.uninitialized_variables)  # Make sure that assignments are correct.
                 continue
             elif 'Statements' in block and block['Statements'] is not None:
                 statements_analyzer = StatementsAnalyzer()
-                [self.initialized_variable, self.uninitialized_variable] = statements_analyzer.analyze(block['Statements'], self.initialized_variable, self.uninitialized_variable)  # Make sure that statements are correct.
+                [self.initialized_variables, self.uninitialized_variables] = statements_analyzer.analyze(block['Statements'], self.initialized_variables, self.uninitialized_variables)  # Make sure that statements are correct.
                 continue
 
         zero_division_analyzer = ZeroDivisionAnalyzer()
         zero_division_analyzer.analyze(self.ast)
 
         print_status("Semantic analysis completed.", True)
-
-    def check_array_properties(self, ast):
-        """
-        Überprüft die Korrektheit von Array-Deklarationen und -Initialisierungen.
-        :param ast:
-        :return:
-        """
-        pass
-
-    def check_expression_validity(self, ast):
-        """
-        Checks the correctness of array declarations and initializations.
-        :param ast:
-        :return:
-        """
-        pass
 
     def save_sem_checked_ast(self, output_file):
         """

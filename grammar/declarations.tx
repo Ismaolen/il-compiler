@@ -24,9 +24,7 @@ Declarations:
 variable_declaration_without_initialization:
     !KEYWORD name=ID ':' type=Type  ('=' value=Default_value)? ';'
 ;
-Default_value:
-"null"
-;
+
 ////////////////////////////////////////////////////////////////////////////////////
 
 
@@ -43,22 +41,19 @@ variable_declaration_with_single_value_initialization:
 /////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////// a: array [5] integer; /////////////////////////////////
 array_declaration_without_initialization:
-    !KEYWORD name=ID ':' art='array' '[' size=INT ']'  type=Type  ('=' value=Default_values)? ';'
+    !KEYWORD name=ID ':' art='array' '[' size=Size ']'  type=Type  ('=' value=Default_values)? ';'
 ;
 
-Default_values:
-"null"
-;
-////////////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////////
 ////////////////////// a: array [5] integer = {1,2,3,4,5}; ///////////////////////
 // months: array [12] string = {"January","February","March",...};
 //  values+=Literal[',']  repräsentiert eine Liste von Literale die sich innerhalb {...} befinden.
 array_declaration_with_initialization:
-    !KEYWORD name=ID ':' art='array' '[' size=INT ']'  type=Type '=' '{' values+=Literal[',']  '}' ';'
+    !KEYWORD name=ID ':' art='array' '[' size=Size ']'  type=Type '=' '{' values+=Literal[',']  '}' ';'
 ;
 ///////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////////

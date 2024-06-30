@@ -1,10 +1,11 @@
 from logger.logger import print_status
+from src.semantic_analyzer.arrays import ArrayAnalyzer
 
 
 class DeclarationsAnalyzer:
     def __init__(self):
         """
-        Initializes the semantic analyzer.
+        Initializes the declaration analyzer.
         """
 
         self.initialized_variables = {}
@@ -64,6 +65,18 @@ class DeclarationsAnalyzer:
                 var_type = expression['type']  # Get the variable type from the declaration.
                 self.push_back_initialized_variable(var_name, self.depth, var_type)
                 self.check_arithmetic_types(var_name, expression['expression'])  # Check if variable declaration operation has correct type.
+                continue
+            elif ('array_declaration_without_initialization' in declaration and
+                    declaration['array_declaration_without_initialization'] is not None):
+
+                array_analyzer = ArrayAnalyzer()
+                array_analyzer.analyze(declaration, self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that array declarations are correct.
+                continue
+            elif ('array_declaration_with_initialization' in declaration and
+                    declaration['array_declaration_with_initialization'] is not None):
+
+                array_analyzer = ArrayAnalyzer()
+                array_analyzer.analyze(declaration, self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that array declarations are correct.
                 continue
 
     def push_back_initialized_variable(self, var_name, dep, var_type):

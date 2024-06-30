@@ -1,14 +1,12 @@
 from logger.logger import print_status
 from src.semantic_analyzer.declarations import DeclarationsAnalyzer
 from src.semantic_analyzer.assignments import AssignmentsAnalyzer
-from src.semantic_analyzer.zero_division import ZeroDivisionAnalyzer
-from src.data_storage import load_data_from_json, save_data_in_json_format
 
 
 class StatementsAnalyzer:
     def __init__(self):
         """
-        Initializes the semantic analyzer.
+        Initializes the statement analyzer.
         """
         self.initialized_variables = {}
         self.uninitialized_variables = {}

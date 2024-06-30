@@ -90,9 +90,14 @@ Current analysis include:
 - Datatype checks at variable declaration
 - Datatype checks at variable assignment to a value
 - Datatype checks at variable assignment to another variable
+- Datatype checks at every nesting depth (if, while)
 - Check for the usage of non existent variables
 - Check for the usage of uninitialized variables
 - Check for division by zero (0)
+- Check for correctness of if statements and its body
+- Check for right array declarations, so that the type fits the assign types and assign amount
+- Check for array element access is not out of bounds
+- Check for correctness of print statements
 
 # Testing
 There are three types of tests:

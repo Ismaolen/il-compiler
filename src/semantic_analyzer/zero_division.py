@@ -4,7 +4,7 @@ from logger.logger import print_status
 class ZeroDivisionAnalyzer:
     def __init__(self):
         """
-        Initializes the semantic analyzer.
+        Initializes the zero division analyzer.
         """
 
     def analyze(self, ast):

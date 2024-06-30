@@ -11,4 +11,3 @@ grammar/examples/tmp.py
 Model_parse_tree.dot
 data/ast_dot_files/hello_meta.dot
 data/json_asts/ast.json
-src/semanticsOld.py
