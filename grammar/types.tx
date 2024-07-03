@@ -5,17 +5,6 @@ Type:
 ;
 
 
-
-
-
-
-
-
-//Literal:
-//  INT | BOOLEAN | CHAR | STRING | ID  // Unterstützung für boolesche Werte, Zeichen, IDs als direkte Werte
-//;
-
-
 // Literal mit spezifischen Einträgen im Zweig für die verschiedenen Typen, besser geeignet für die syntaktische Analyse.
 // Damit kann direkt festgestellt werden, ob der zugewiesene Wert ein int, boolean,
 // string oder char value ist, ohne dies gesondert prüfen zu müssen.
@@ -42,28 +31,13 @@ CHAR | /''/
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ID:
   // /^(?!if$)[a-zA-Z_][a-zA-Z0-9_]*$/ // ids without if
   /[a-zA-Z_][a-zA-Z0-9_]*/  // Identifiers can start with a letter or underscore followed by any alphanumeric characters
 ;
 
 KEYWORD:
-'if' | 'while'
+'if' | 'while' | 'else' | 'print'
 ;
 
 INT:
@@ -88,31 +62,29 @@ Comment:
 ;
 
 
+ConditionLiteral:
+    INT | STRING | CHAR;
+
+VariableReference:
+    name=ID;
 
 
 
+AddOp: '+' | '-';
+MulOp:  '*' | '/' | '%';
+
+RelationalOperator:
+    '<' | '<=' | '>' | '>=';
+
+EqualityOperator:
+    '==' | '!=';
 
 
 
-
-Operators:
-    Comparison_Operators |
-    Logical_Operators
+Print_Literal:
+ int_value=zero_or_int | char_value=char_or_none | str_value=string_or_empty_string | variable=variable_or_none
 ;
 
-// Comparison Operators: https://www.codecademy.com/article/fwd-js-comparison-logical
-// Expressions: https://www3.nd.edu/~dthain/courses/cse40243/fall2020/bminor.html
-Comparison_Operators:
-    Less_than='<' |
-    Greater_than='>' |
-    Less_than_or_equal_to='<=' |
-    Greater_than_or_equal_to='>=' |
-    Equal_to='==' |
-    Not_equal_to='!='
-;
-
-// Logical Operators: https://www.codecademy.com/article/fwd-js-comparison-logical
-Logical_Operators:
-    logical_and='&&' |
-    logical_or='||'
+IndexedAccess:
+ array=variable_or_none '[' index=INT ']'
 ;

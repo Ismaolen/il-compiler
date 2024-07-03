@@ -3,6 +3,9 @@ import expressions
 import declarations
 import assignment
 import print_statement
+import conditions
+
+
 // https://www.ibm.com/docs/en/zos/2.4.0?topic=reference-statements
 // https://www.simplilearn.com/tutorials/c-tutorial/conditional-control-statements-in-c
 Statements:
@@ -15,11 +18,85 @@ Statements:
 
 
 Decision_Making_Control_Statements:
-    Simple_if_statement=Simple_if_statement
-    // If-else_statements
+    If_else_statement=If_else_statement | Simple_if_statement=Simple_if_statement
+
     // Nested_if-else_statements
     // else_if_ladder_statements
 ;
+
+
+
+// TODO: https://stackoverflow.com/questions/54205626/how-would-you-parse-a-standard-if-else-if-else-statement-with-rply
+// TODO: https://stackoverflow.com/questions/9283288/parsing-if-else-if-statement-algorithm
+///////////////////////////// Simple_if_statement ///////////////////////////////////////////////
+//if( 10 < 20 )
+//	{
+//		print "hi";
+//	}
+Simple_if_statement:
+    if_body_single_line=if_body_single_line | if_body_curly_braces=if_body_curly_braces
+;
+
+
+
+///////////////////////////// Simple_if_statement ///////////////////////////////////////////////
+If_else_statement:
+    (if_body_single_line=if_body_single_line | if_body_curly_braces=if_body_curly_braces)
+    (else_body_single_line=else_body_single_line | else_body_curly_braces=else_body_curly_braces)
+;
+
+if_body_single_line:
+    'if' '('  condition=Condition ')'
+            body=Declarations_or_Assignment_single_line
+;
+
+else_body_single_line:
+   'else'
+        body=Declarations_or_Assignment_single_line
+;
+
+
+if_body_curly_braces:
+    'if' '('  condition=Condition ')'
+    '{'
+            body+=Declarations_or_Assignment
+    '}'
+;
+
+else_body_curly_braces:
+   'else'
+   '{'
+        body+=Declarations_or_Assignment
+   '}'
+;
+
+
+
+
+
+Declarations_or_Assignment:
+    Declarations+=Declarations |
+    Assignments+=Assignment |
+    PrintStatements+=PrintStatement |
+    Statements+=Statements
+
+;
+
+
+Declarations_or_Assignment_single_line:
+    Declarations=Declarations |
+    Assignments=Assignment |
+    PrintStatements=PrintStatement |
+    Statements=Statements
+
+;
+
+
+
+
+
+
+
 
 
 /*
@@ -40,45 +117,4 @@ Jump_statements:
     return_statement
 ;
 */
-
-///////////////////////////// Simple_if_statement ///////////////////////////////////////////////
-//if( 10 < 20 )
-//	{
-//		print "hi";
-//	}
-Simple_if_statement:
-    'if' '('  value1=Literal Operators=Comparison_Operators value2=Literal ')' '{'
-    body*=Declarations_or_Assignment
-    '}'
-;
-
-
-
-
-
-
-
-
-
-
-Declarations_or_Assignment:
-    Declarations+=Declarations |
-    Assignments+=Assignment |
-    PrintStatements+=PrintStatement |
-    Statements+=Statements
-
-;
-
-
-
-
-
-
-
-
-
-
-
-
-
 

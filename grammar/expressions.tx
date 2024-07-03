@@ -12,5 +12,3 @@ MulExpr:
 Primary:
     value=Literal | '(' expression=AddExpr ')'
 ;
-AddOp: '+' | '-';
-MulOp: '*' | '/';

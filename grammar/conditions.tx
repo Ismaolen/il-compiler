@@ -1,0 +1,244 @@
+import types
+import expressions
+import declarations
+import assignment
+
+
+
+
+Condition:
+    OrExpression;
+
+OrExpression:
+    left=AndExpression (operator='||' left=AndExpression)*;
+
+AndExpression:
+    left=EqualityExpression (operator='&&' left=EqualityExpression)*;
+
+EqualityExpression:
+    left=RelationalExpression (operator=EqualityOperator left=RelationalExpression)*;
+
+RelationalExpression:
+    left=AdditiveExpression (operator=RelationalOperator left=AdditiveExpression)*;
+
+AdditiveExpression:
+    left=MultiplicativeExpression (operator=AddOp left=MultiplicativeExpression)*;
+
+MultiplicativeExpression:
+    left=PrimaryExpression (operator=MulOp left=PrimaryExpression)*;
+
+PrimaryExpression:
+    value=IndexedAccess
+    | value=Literal
+    | '(' condition=Condition ')'
+    | logical='!' '(' condition=Condition ')'
+    // | logical='!' value=Literal
+    | logical='-' '(' condition=Condition ')'
+    // | logical='-' value=Literal
+;
+
+
+
+
+
+
+/*
+Condition:
+    parts=SingleExpression (operators=Operator parts=SingleExpression)*
+;
+
+SingleExpression:
+    value=Literal |
+    '(' condition=Condition ')';
+
+Operator:
+       '+' | '-' | '*' | '/' | '<' | '<=' | '>' | '>=' | '==' | '!=' | '&&' | '||'
+;
+*/
+
+
+
+/*
+Condition:
+    OrExpression
+;
+
+OrExpression:
+    left=AndExpression (ops='||' rights=AndExpression)*
+;
+
+AndExpression:
+    left=EqualityExpression (ops='&&' rights=EqualityExpression)*
+;
+
+EqualityExpression:
+    left=RelationalExpression (ops=EqualityOperator rights=RelationalExpression)*
+;
+
+RelationalExpression:
+    left=AdditiveExpression (ops=RelationalOperator rights=AdditiveExpression)*
+;
+
+AdditiveExpression:
+    left=MultiplicativeExpression (ops=AddOp rights=MultiplicativeExpression)*
+;
+
+MultiplicativeExpression:
+    left=PrimaryExpression (ops=MulOp rights=PrimaryExpression)*
+;
+
+
+
+PrimaryExpression:
+    value=Literal | '(' condition=Condition ')'
+    | logical='!' '(' condition=Condition ')' | logical='!' value=Literal
+    | logical='-' '(' condition=Condition ')' | logical='-' value=Literal
+;
+
+
+//UnaryExpression:
+//    logical='!' condition=PrimaryExpression | 	// logical not
+//    logical='-' condition=PrimaryExpression |     // unary negation
+//    condition=PrimaryExpression
+//;
+
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+Condition:
+    left=Logical_Condition (ops=Logical_Operators rights=Logical_Condition)*
+;
+
+Logical_Condition:
+    left=Numerical_Expression (ops=Comparison_Operators rights=Numerical_Expression)*
+;
+
+Numerical_Expression:
+    left=Expression (ops=Expression_Operators rights=Expression)*
+;
+
+Expression:
+    left=AddExpr | '(' expression=Condition ')'
+;
+
+Expression_Operators:
+    '+' | '-' | '*' | '/'
+;
+
+Logical_Operators:
+    '&&' | '||'
+;
+
+
+Comparison_Operators:
+    '<' | '>' | '<=' | '>=' | '==' | '!='
+;
+
+*/
+
+
+
+
+
+
+
+
+
+
+/*
+Condition:
+    left=UnaryExpression  (operators=Operator rights=UnaryExpression)*
+;
+
+UnaryExpression:
+    operators='!' condition=Condition |  // Logische Negation
+    operators='-' condition=Condition |  // Arithmetische Negation
+    condition=PrimaryExpression;
+
+PrimaryExpression:
+    value=Literal |
+    '(' condition=Condition ')';
+
+Operator:
+       '+' | '-' | '*' | '/' | '<' | '<=' | '>' | '>=' | '==' | '!=' | '&&' | '||'
+;
+*/
+
+
+/*
+Condition:
+    parts=SingleExpression (operators=Operator parts=SingleExpression)*
+;
+
+SingleExpression:
+    value=Literal |
+    '(' condition=Condition ')';
+
+Operator:
+       '+' | '-' | '*' | '/' | '<' | '<=' | '>' | '>=' | '==' | '!=' | '&&' | '||'
+;
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+Operators:
+    Comparison_Operators |
+    Logical_Operators
+;
+
+// Comparison Operators: https://www.codecademy.com/article/fwd-js-comparison-logical
+// Expressions: https://www3.nd.edu/~dthain/courses/cse40243/fall2020/bminor.html
+Comparison_Operators:
+    Less_than='<' |
+    Greater_than='>' |
+    Less_than_or_equal_to='<=' |
+    Greater_than_or_equal_to='>=' |
+    Equal_to='==' |
+    Not_equal_to='!='
+;
+
+// Logical Operators: https://www.codecademy.com/article/fwd-js-comparison-logical
+Logical_Operators:
+    logical_and='&&' |
+    logical_or='||'
+;
+*/
