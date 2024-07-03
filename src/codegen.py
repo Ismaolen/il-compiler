@@ -1,10 +1,6 @@
-import json
-from collections import defaultdict
-from gettext import find
-
 from logger.logger import print_status
 from src.data_storage import load_data_from_json
-from tmp.tmp2 import *
+from src.process_conditions import *
 
 # https://www.tutorialspoint.com/assembly_programmin
 # https://www.tutorialspoint.com/assembly_programming/assembly_strings.htm
@@ -442,7 +438,7 @@ class CodeGenerator:
         # Beispiel zur Nutzung der verbesserten Funktion
         structured_data = traverse(condition)
         # print(structured_data)
-        print_expression(structured_data)
+        process_conditions(structured_data)
         exit(0)
         assembly_output = process_condition4(structured_data, end_label, if_body)
         self.assembly_code.append(assembly_output)
