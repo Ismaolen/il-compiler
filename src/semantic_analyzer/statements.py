@@ -1,6 +1,7 @@
 from logger.logger import print_status
 from src.semantic_analyzer.declarations import DeclarationsAnalyzer
 from src.semantic_analyzer.assignments import AssignmentsAnalyzer
+from src.semantic_analyzer.arrays import ArrayAnalyzer
 
 
 class StatementsAnalyzer:
@@ -28,23 +29,23 @@ class StatementsAnalyzer:
         self.depth = depth + 1
 
         for control_statement in statements:
-            if 'Decision_Making_Control_Statements' in control_statement and control_statement['Decision_Making_Control_Statements'] is not None:
-                decision_statement = control_statement['Decision_Making_Control_Statements']
-                if 'Simple_if_statement' in decision_statement and decision_statement['Simple_if_statement'] is not None:
-                    self.check_if_types(decision_statement['Simple_if_statement'])  # Check the types of the if statement.
-                    self.check_if_body(decision_statement['Simple_if_statement']['body'])  # Check the body of the if statement.
-                    continue
-                    #elif 'Assignments' in block and block['Assignments'] is not None:
-                        #self.check_assign_types(block['Assignments'])  # Make sure that assignments are correct.
-                        #continue
+            #if 'Decision_Making_Control_Statements' in control_statement and control_statement['Decision_Making_Control_Statements'] is not None:
+                #decision_statement = control_statement['Decision_Making_Control_Statements']
+                #if 'Simple_if_statement' in decision_statement and decision_statement['Simple_if_statement'] is not None:
+            if 'if_statement' in control_statement and control_statement['if_statement'] is not None:
+                #self.check_if_types(control_statement['if_statement'])  # Check the types of the if statement.
+                self.check_if_body(control_statement['if_statement']['body'])  # Check the body of the if statement.
+                # Remove variables and arrays of previous if scope
+                self.initialized_variables = {key: value for key, value in self.initialized_variables.items() if key[1] <= self.depth - 1}
+                self.uninitialized_variables = {key: value for key, value in self.uninitialized_variables.items() if key[1] <= self.depth - 1}
+                array_analyzer = ArrayAnalyzer()
+                array_analyzer.remove_unscoped_arrays(self.depth)
+                continue
+                #elif 'Assignments' in block and block['Assignments'] is not None:
+                    #self.check_assign_types(block['Assignments'])  # Make sure that assignments are correct.
+                    #continue
 
         print_status("Semantic analysis on statements completed.", True)
-
-        # return changed global variables, but not scoped ones
-        self.initialized_variables = set(var for var in self.initialized_variables if var[1] == self.depth-1)
-        self.uninitialized_variables = set(var for var in self.uninitialized_variables if var[1] == self.depth-1)
-        #self.initialized_variables = {k: v for k, v in self.initialized_variables_combined.items() if k not in self.initialized_variables_scope}
-        #self.uninitialized_variables = {k: v for k, v in self.uninitialized_variables_combined.items() if k not in self.uninitialized_variables_scope}
 
         return [self.initialized_variables, self.uninitialized_variables]
 

@@ -21,6 +21,9 @@ intarr0: array [5] integer;
 intarr5: array [x] integer = {1,2,3,4,5};
 //intarr6: array [2] integer = {x,y};
 
+//arrtest: integer = 5 + intarr5[1];  // shall not be possible
+//------------------
+
 intarr: array [5] integer = {1,2,3,4,5};
 intarrIdx: integer = 2;
 print intarr[1], ", ", intarr[intarrIdx], "\n";
@@ -48,12 +51,10 @@ if( x == y )
     yy: integer = x * xx;
 }
 
-//xx = 10;
-
 if( y == x )
 {
     xxx: integer = 100;
-    yyy: integer = x * xx;
+    yyy: integer = x * xxx;
 }
 
 if( y == x )
@@ -73,6 +74,12 @@ if( y == x )
 //    n: integer = 5 / 0;
 //}
 
+if( y == x )
+{
+    intarr5: array [5] integer = {1,2,3,4,5};
+    intarr7: array [5] integer = {1,2,3,4,5};
+}
+intarr7: array [6] integer = {1,2,3,4,5,6};
 
 if( y == x )
 {

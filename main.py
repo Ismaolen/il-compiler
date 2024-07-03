@@ -37,10 +37,10 @@ def main():
     data = load_data_from_json(sem_checked_ast_output_path)
     print_status(data, True)
 
+    '''
     # Generate the assembly code
     code_generator = CodeGenerator()
     code_generator.load_ast(sem_checked_ast_output_path)
-    #code_generator.load_ast(ast_output_path)
     assembly_code = code_generator.generate_code()
     code_generator.save_assembly_code(assembly_code, assembly_output_path)
 
@@ -51,8 +51,9 @@ def main():
 
     # Build and run the assembly code
     subprocess.run(["executor/build_and_run.sh"])
-
+    '''
     return 0
+
 
 if __name__ == '__main__':
     

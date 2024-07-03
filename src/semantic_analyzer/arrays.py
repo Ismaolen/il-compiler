@@ -87,7 +87,7 @@ class ArrayAnalyzer:
 
         if (ArrayAnalyzer, dep) in ArrayAnalyzer.initialized_arrays:
             # Check if the variable has already been defined, which is not allowed.
-            print_status("Variable redefinition", Exception(f"Variable '{array_name}' is redefined."))
+            print_status("Array redefinition", Exception(f"Array '{array_name}' is redefined."))
         # Add the variable to the dictionary of defined variables.
         ArrayAnalyzer.initialized_arrays[(array_name, dep)] = (array_type, array_size)
 
@@ -102,9 +102,9 @@ class ArrayAnalyzer:
 
         if (array_name, dep) in ArrayAnalyzer.uninitialized_arrays:
             # Check if the variable has already been defined, which is not allowed.
-            print_status("Variable redefinition", Exception(f"Variable '{array_name}' is redefined."))
+            print_status("Array redefinition", Exception(f"Array '{array_name}' is redefined."))
         # Add the variable to the dictionary of defined variables.
-        ArrayAnalyzer.initialized_arrays[(array_name, dep)] = (array_type, array_size)
+        ArrayAnalyzer.uninitialized_arrays[(array_name, dep)] = (array_type, array_size)
 
     def check_decl_types(self, array):
         """
@@ -156,13 +156,13 @@ class ArrayAnalyzer:
                 var_type = self.uninitialized_variables[(var_name, dep)]
                 if dep == 0 and check_defined:
                     print_status("Undefined", Exception(
-                        f"Cannot assign '{var_name}' to a variable, '{var_name}' has not been initialised yet"))  # throw error if variable has not been defined yet
+                        f"Cannot assign '{var_name}' to an array value, '{var_name}' has not been initialised yet"))  # throw error if variable has not been defined yet
                 return var_type
             elif (var_name, dep) in self.initialized_variables:
                 var_type = self.initialized_variables[(var_name, dep)]
                 return var_type
 
-        print_status("Undefined", Exception(f"Variable '{var_name}' does not exist"))  # throw error if variable does not exist
+        print_status("Undefined", Exception(f"Variable '{var_name}' does not exist, thus cannot be used as an array value"))  # throw error if variable does not exist
 
     def get_value_and_type(self, value_key):
         """
@@ -189,6 +189,17 @@ class ArrayAnalyzer:
             value = value_key['str_value']  # Get the value
 
         return [value, value_type]
+
+    def remove_unscoped_arrays(self, depth):
+        """
+        Pops none global arrays, after a scope is closed.
+        :param depth: Depth of the node.
+        """
+
+        if ArrayAnalyzer.initialized_arrays:
+            ArrayAnalyzer.initialized_arrays = {key: value for key, value in ArrayAnalyzer.initialized_arrays.items() if key[1] <= depth - 1}
+        if ArrayAnalyzer.uninitialized_arrays:
+            ArrayAnalyzer.uninitialized_arrays = {key: value for key, value in ArrayAnalyzer.uninitialized_arrays.items() if key[1] <= depth - 1}
 
 
 ArrayAnalyzer.initialized_arrays = {}

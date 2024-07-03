@@ -376,7 +376,7 @@
                                                     "rights": [
                                                         {
                                                             "value": {
-                                                                "variable": "xx"
+                                                                "variable": "xxx"
                                                             }
                                                         }
                                                     ]
@@ -429,6 +429,143 @@
                         "body": []
                     }
                 },
+                {
+                    "if_statement": {
+                        "condition": {
+                            "left": {
+                                "left": {
+                                    "left": {
+                                        "left": {
+                                            "left": {
+                                                "left": {
+                                                    "value": {
+                                                        "variable": "y"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "ops": [
+                                    "=="
+                                ],
+                                "rights": [
+                                    {
+                                        "left": {
+                                            "left": {
+                                                "left": {
+                                                    "left": {
+                                                        "value": {
+                                                            "variable": "x"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "body": [
+                            {
+                                "Declarations": [
+                                    {
+                                        "array_declaration_with_initialization": {
+                                            "name": "intarr5",
+                                            "art": "array",
+                                            "size": {
+                                                "integer_size": 5
+                                            },
+                                            "type": "integer",
+                                            "values": [
+                                                {
+                                                    "int_value": 1
+                                                },
+                                                {
+                                                    "int_value": 2
+                                                },
+                                                {
+                                                    "int_value": 3
+                                                },
+                                                {
+                                                    "int_value": 4
+                                                },
+                                                {
+                                                    "int_value": 5
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "array_declaration_with_initialization": {
+                                            "name": "intarr7",
+                                            "art": "array",
+                                            "size": {
+                                                "integer_size": 5
+                                            },
+                                            "type": "integer",
+                                            "values": [
+                                                {
+                                                    "int_value": 1
+                                                },
+                                                {
+                                                    "int_value": 2
+                                                },
+                                                {
+                                                    "int_value": 3
+                                                },
+                                                {
+                                                    "int_value": 4
+                                                },
+                                                {
+                                                    "int_value": 5
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "Declarations": [
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "intarr7",
+                        "art": "array",
+                        "size": {
+                            "integer_size": 6
+                        },
+                        "type": "integer",
+                        "values": [
+                            {
+                                "int_value": 1
+                            },
+                            {
+                                "int_value": 2
+                            },
+                            {
+                                "int_value": 3
+                            },
+                            {
+                                "int_value": 4
+                            },
+                            {
+                                "int_value": 5
+                            },
+                            {
+                                "int_value": 6
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "Statements": [
                 {
                     "if_statement": {
                         "condition": {

@@ -89,7 +89,7 @@ class DeclarationsAnalyzer:
 
         if (var_name, dep) in self.initialized_variables:
             # Check if the variable has already been defined, which is not allowed.
-            print_status("Variable redefinition", Exception(f"Variable '{var_name}' is redefined."))
+            print_status("Variable redefinition", Exception(f"Variable '{var_name}' in depth '{dep}' is redefined."))
         # Add the variable to the dictionary of defined variables.
         self.initialized_variables[(var_name, dep)] = var_type
 
