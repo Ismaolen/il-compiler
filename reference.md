@@ -123,7 +123,6 @@ while(i < 110)
 ```
 
 
-
 ## Print
 The print statement is a little unusual because it is a statement and
 not a function call. print takes a list of expressions separated by commas,

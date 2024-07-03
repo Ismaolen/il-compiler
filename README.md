@@ -76,7 +76,7 @@ python main.py --in filename.bminor --out filename.s -ll 0
 The lexing and parsing part of this compiler is defined in `textX` grammar and thus `textX` takes over this part.
 
 
-The used `textX` grammar can be found in the directory [grammar](./grammar). The main grammar file ist called [bminor.tx](./grammar/bminor.tx), which includes the grammar files for [types](./grammar/types.tx), [declarations](./grammar/declarations.tx), [statements](./grammar/statements.tx) and [assignments](./grammar/assignment.tx).
+The used `textX` grammar can be found in the directory [grammar](./grammar). The main grammar file ist called [bminor.tx](./grammar/bminor.tx), which includes the grammar files for [types](./grammar/types.tx), [declarations](./grammar/declarations.tx), [statements](./grammar/statements.tx), [assignments](./grammar/assignment.tx), [conditions](./grammar/conditions.tx), [expressions](./grammar/expressions.tx) and [print-statements](./grammar/print_statements.tx).
 
 The dot graph for the used grammar looks like the following:
 
