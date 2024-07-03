@@ -67,18 +67,40 @@ class ZeroDivisionAnalyzer:
             if 'Decision_Making_Control_Statements' in control_statement and control_statement['Decision_Making_Control_Statements'] is not None:
                 decision_statement = control_statement['Decision_Making_Control_Statements']
                 if 'Simple_if_statement' in decision_statement and decision_statement['Simple_if_statement'] is not None:
-                    body = decision_statement['Simple_if_statement']['body']  # Check the body of the if statement.
-                    for block in body:
-                        if 'Declarations' in block and block['Declarations'] is not None:
-                            self.check_declarations(block['Declarations'])
-                            continue
-                        elif 'Assignments' in block and block['Assignments'] is not None:
-                            self.check_assignments(block['Assignments'])
-                            continue
-                        elif 'Statements' in block and block['Statements'] is not None:
-                            self.check_statements(block['Statements'])
-                            continue
+                    simple_if_statement = decision_statement['Simple_if_statement']
+
+                    if 'if_body_curly_braces' in simple_if_statement and simple_if_statement['if_body_curly_braces'] is not None:
+                        self.check_statement_body(simple_if_statement['if_body_curly_braces']['body'])  # Check the body of the if statement.
+
                     continue
+
+                elif 'If_else_statement' in decision_statement and decision_statement['If_else_statement'] is not None:
+                    if_else_statement = decision_statement['If_else_statement']
+
+                    if 'if_body_curly_braces' in if_else_statement and if_else_statement['if_body_curly_braces'] is not None:
+                        self.check_statement_body(if_else_statement['if_body_curly_braces']['body'])  # Check the body of the if statement.
+
+                    if 'else_body_curly_braces' in if_else_statement and if_else_statement['else_body_curly_braces'] is not None:
+                        self.check_statement_body(if_else_statement['else_body_curly_braces']['body'])  # Check the body of the if statement.
+
+                    continue
+
+    def check_statement_body(self, body):
+        """
+        Checks value assignment of a variable.
+        :param body: The statement body.
+        """
+
+        for block in body:
+            if 'Declarations' in block and block['Declarations'] is not None:
+                self.check_declarations(block['Declarations'])
+                continue
+            elif 'Assignments' in block and block['Assignments'] is not None:
+                self.check_assignments(block['Assignments'])
+                continue
+            elif 'Statements' in block and block['Statements'] is not None:
+                self.check_statements(block['Statements'])
+                continue
 
     def check_expression(self, var_name, node):
         """

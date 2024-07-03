@@ -29,19 +29,37 @@ class StatementsAnalyzer:
         self.depth = depth + 1
 
         for control_statement in statements:
-            #if 'Decision_Making_Control_Statements' in control_statement and control_statement['Decision_Making_Control_Statements'] is not None:
-                #decision_statement = control_statement['Decision_Making_Control_Statements']
-                #if 'Simple_if_statement' in decision_statement and decision_statement['Simple_if_statement'] is not None:
-            if 'if_statement' in control_statement and control_statement['if_statement'] is not None:
-                self.check_types(control_statement['if_statement']['condition'], 0)  # Check the types of the if statement.
-                self.check_statement_body(control_statement['if_statement']['body'])  # Check the body of the if statement.
-                self.delete_scoped_data()
-                continue
-            elif 'while_loop' in control_statement and control_statement['while_loop'] is not None:
-                self.check_types(control_statement['while_loop']['condition'], 1)  # Check the types of the while_loop statement.
-                self.check_statement_body(control_statement['while_loop']['body'])  # Check the body of the while_loop statement.
-                self.delete_scoped_data()
-                continue
+            if 'Decision_Making_Control_Statements' in control_statement and control_statement['Decision_Making_Control_Statements'] is not None:
+                decision_statement = control_statement['Decision_Making_Control_Statements']
+
+                if 'Simple_if_statement' in decision_statement and decision_statement['Simple_if_statement'] is not None:
+                    simple_if_statement = decision_statement['Simple_if_statement']
+
+                    if 'if_body_curly_braces' in simple_if_statement and simple_if_statement['if_body_curly_braces'] is not None:
+                        self.check_types(simple_if_statement['if_body_curly_braces']['condition'], 0)  # Check the types of the if statement.
+                        self.check_statement_body(simple_if_statement['if_body_curly_braces']['body'])  # Check the body of the if statement.
+                        self.delete_scoped_data()
+                    continue
+
+                elif 'If_else_statement' in decision_statement and decision_statement['If_else_statement'] is not None:
+                    if_else_statement = decision_statement['If_else_statement']
+
+                    if 'if_body_curly_braces' in if_else_statement and if_else_statement['if_body_curly_braces'] is not None:
+                        self.check_types(if_else_statement['if_body_curly_braces']['condition'],0)  # Check the types of the if statement.
+                        self.check_statement_body(if_else_statement['if_body_curly_braces']['body'])  # Check the body of the if statement.
+                        self.delete_scoped_data()
+                    if 'else_body_curly_braces' in if_else_statement and if_else_statement['else_body_curly_braces'] is not None:
+                        self.check_statement_body(if_else_statement['else_body_curly_braces']['body'])  # Check the body of the if statement.
+                        self.delete_scoped_data()
+                    continue
+
+                #elif 'while_loop' in decision_statement and decision_statement['while_loop'] is not None:
+                    #while_loop = decision_statement['while_loop']
+
+                    #self.check_types(decision_statement['while_loop']['condition'], 1)  # Check the types of the while_loop statement.
+                    #self.check_statement_body(decision_statement['while_loop']['body'])  # Check the body of the while_loop statement.
+                    #self.delete_scoped_data()
+                    #continue
 
         print_status("Semantic analysis on statements completed.", True)
 

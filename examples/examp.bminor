@@ -43,6 +43,7 @@ if( x == y )
 {
     xx: integer = 100;
     yy: integer = x * xx;
+    //n: integer = 5 / 0;                       // Division by zero
 }
 
 if( y == x )
