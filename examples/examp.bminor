@@ -3,42 +3,36 @@ x: integer = 5;
 y: integer;
 z: integer;
 v: integer;
-//strfalse: integer = "hello";  // Wrong type decl
-//str: string = "hello" + 22;  // wrong type decl
+//strfalse: integer = "hello";                  // Wrong type decl
+//str: string = "hello" + 22;                   // wrong type decl
 str: string = "hello";
-//p: integer = x / str / 5;
-//p: integer = x / 5 / str;
-//n: integer = 5 / 0;
-//n: integer = 5 / 8 / 0;
-//n: integer = 5 + 8 / 0;
-//y = 5 + 8 / 0;
+//str = 'g';                                    // wrong type assignment
+//p: integer = x / str / 5;                     // Not same types in expression
+//p: integer = x / 5 / str;                     // Not same types in expression
+//n: integer = 5 / 0;                           // Division by zero
+//n: integer = 5 / 8 / 0;                       // Division by zero
+//n: integer = 5 + 8 / 0;                       // Division by zero
+//y = 5 + 8 / 0;                                // Division by zero
 
 intarr0: array [5] integer;
-//intarr1: array [5] integer = {1,2,3,4,5,6};
-//intarr2: array [5] integer = {1,2,3,4};
-//intarr3: array [0] integer;
-//intarr4: array [str] integer;
-intarr5: array [x] integer = {1,2,3,4,5};
+//intarr1: array [5] integer = {1,2,3,4,5,6};   // Wrong amount of values
+//intarr2: array [5] integer = {1,2,3,4};       // Wrong amount of values
+//intarr3: array [0] integer;                   // Invalid array size
+//intarr4: array [str] integer;                 // Invalid array size type
+//intarr5: array [x] integer = {1,2,3,4,5};
 //intarr6: array [2] integer = {x,y};
-
-//arrtest: integer = 5 + intarr5[1];  // shall not be possible
-//------------------
-
-intarr: array [5] integer = {1,2,3,4,5};
-intarrIdx: integer = 2;
-print intarr[1], ", ", intarr[intarrIdx], "\n";
-
+//intarr7: array [5] integer = {1,2,"hi",4};    // Wrong value types
 
 y = 5;
-//jkl =5;
+//jkl = 5;                                      // Assignment to a non existent variable
 y = x;
 
-//z = x / 5 / str;
+//z = x / 5 / str;                              // Wrong assignment type
 
-//y = z; // z has not been initialized yet
-//l: integer = j + 9; // Variable j does not exist
+//y = z;                                        // z has not been initialized yet
+//l: integer = j + 9;                           // Variable j does not exist
 
-//z = x - str + 9; // wrong type assignment
+//z = x - str + 9;                              // wrong type assignment
 
 z = x + 9;
 

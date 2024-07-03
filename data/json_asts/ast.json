@@ -49,93 +49,14 @@
                     }
                 },
                 {
-                    "array_declaration_with_initialization": {
-                        "name": "intarr5",
+                    "array_declaration_without_initialization": {
+                        "name": "intarr3",
                         "art": "array",
                         "size": {
-                            "variable_size": "x"
+                            "integer_size": 0
                         },
-                        "type": "integer",
-                        "values": [
-                            {
-                                "int_value": 1
-                            },
-                            {
-                                "int_value": 2
-                            },
-                            {
-                                "int_value": 3
-                            },
-                            {
-                                "int_value": 4
-                            },
-                            {
-                                "int_value": 5
-                            }
-                        ]
+                        "type": "integer"
                     }
-                },
-                {
-                    "array_declaration_with_initialization": {
-                        "name": "intarr",
-                        "art": "array",
-                        "size": {
-                            "integer_size": 5
-                        },
-                        "type": "integer",
-                        "values": [
-                            {
-                                "int_value": 1
-                            },
-                            {
-                                "int_value": 2
-                            },
-                            {
-                                "int_value": 3
-                            },
-                            {
-                                "int_value": 4
-                            },
-                            {
-                                "int_value": 5
-                            }
-                        ]
-                    }
-                },
-                {
-                    "variable_declaration_with_single_value_initialization": {
-                        "name": "intarrIdx",
-                        "type": "integer",
-                        "value": {
-                            "int_value": 2
-                        }
-                    }
-                }
-            ]
-        },
-        {
-            "PrintStatements": [
-                {
-                    "values": [
-                        {
-                            "array": "intarr",
-                            "index": {
-                                "integer_size": 1
-                            }
-                        },
-                        {
-                            "str_value": ", "
-                        },
-                        {
-                            "array": "intarr",
-                            "index": {
-                                "variable_size": "intarrIdx"
-                            }
-                        },
-                        {
-                            "str_value": "\\n"
-                        }
-                    ]
                 }
             ]
         },

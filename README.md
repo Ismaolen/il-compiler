@@ -86,18 +86,131 @@ The dot graph for the used grammar looks like the following:
 # Semantic Analysis
 Semantic analysis is performed after the `json` AST has been created.
 
+Datatype checks happen at every nesting depth (if, while).
+
 Current analysis include:
-- Datatype checks at variable declaration
-- Datatype checks at variable assignment to a value
-- Datatype checks at variable assignment to another variable
-- Datatype checks at every nesting depth (if, while)
-- Check for the usage of non existent variables
-- Check for the usage of uninitialized variables
-- Check for division by zero (0)
-- Check for correctness of if statements and its body
-- Check for right array declarations, so that the type fits the assign types and assign amount
-- Check for array element access is not out of bounds
-- Check for correctness of print statements
+
+## 1) Datatype checks at variable declaration of single value
+For example :
+```c
+false_string: integer = "hello";
+```
+Throws the following error:
+
+```Bash
+'strfalse' has wrong type of declaration value: 'hello' is not 'integer'
+```
+
+## 2) Datatype checks at variable declaration of arithmetic expression
+For example :
+```c
+str: string = "hello" + 22;
+```
+Throws the following error:
+
+```Bash
+'str' has wrong type of assignment: '22' is not 'string' 
+```
+
+## 3) Datatype checks at variable assignment to a value
+For example :
+```c
+str: string;  
+str = 'g';
+```
+Throws the following error:
+
+```Bash
+'str' has wrong type of assignment: ''g'' is not 'string' 
+```
+
+## 4) Datatype checks at variable assignment to a variable
+For example :
+```c
+x: integer = 5;
+z: integer;
+str: string = "hello";
+z = x / 5 / str;
+```
+Throws the following error:
+
+```Bash
+'z' has wrong type of assignment : 'str' is not 'integer', it is 'string' 
+```
+
+## 5) Check for the usage of non existent variables
+For example :
+```c
+nonexistent = 5;    
+```
+Throws the following error:
+
+```Bash
+'Variable 'nonexistent' does not exist
+```
+
+## 6) Check for the usage of uninitialized variables
+For example :
+```c
+y: integer;
+z: integer;
+y = z; 
+```
+Throws the following error:
+
+```Bash
+Cannot assign 'z' to a variable, 'z' has not been initialised yet
+```
+
+## 7) Check for division by zero (0)
+For example :
+```c
+res: integer = 5 / 0;  
+```
+Throws the following error:
+
+```Bash
+'res' has an assignment error: Division by zero
+```
+
+## 8) Check for right array declarations, so that the type fits the assign value types
+For example :
+```c
+intarray: array [5] integer = {1,2,"hi",4,5};
+```
+Throws the following error:
+
+```Bash
+'intarray' has wrong type of declaration value: 'hi' is type 'string' and not 'integer' 
+```
+
+## 9) Check correct array size
+For example :
+```c
+intarray: array [5] integer = {1,2,3,4}; 
+```
+Throws the following error:
+
+```Bash
+'intarray' has wrong amount of initialization values: '4' are defined, but '5' are expected 
+```
+
+And so that the array actually has a valid size:
+
+```c
+intarray: array [0] integer;
+```
+Throws the following error:
+
+```Bash
+'intarray' has invalid size: '0' 
+```
+
+## 10) Check for correctness of the condition of if-statements and while-loops
+TBA.
+
+## 11) Check for correctness of the body of if-statements and while-loops
+Those checks involve the same checks as above.
 
 # Testing
 There are three types of tests:
