@@ -33,23 +33,54 @@ class StatementsAnalyzer:
                 #decision_statement = control_statement['Decision_Making_Control_Statements']
                 #if 'Simple_if_statement' in decision_statement and decision_statement['Simple_if_statement'] is not None:
             if 'if_statement' in control_statement and control_statement['if_statement'] is not None:
-                #self.check_if_types(control_statement['if_statement'])  # Check the types of the if statement.
-                self.check_if_body(control_statement['if_statement']['body'])  # Check the body of the if statement.
-                # Remove variables and arrays of previous if scope
-                self.initialized_variables = {key: value for key, value in self.initialized_variables.items() if key[1] <= self.depth - 1}
-                self.uninitialized_variables = {key: value for key, value in self.uninitialized_variables.items() if key[1] <= self.depth - 1}
-                array_analyzer = ArrayAnalyzer()
-                array_analyzer.remove_unscoped_arrays(self.depth)
+                self.check_types(control_statement['if_statement']['condition'], 0)  # Check the types of the if statement.
+                self.check_statement_body(control_statement['if_statement']['body'])  # Check the body of the if statement.
+                self.delete_scoped_data()
                 continue
-                #elif 'Assignments' in block and block['Assignments'] is not None:
-                    #self.check_assign_types(block['Assignments'])  # Make sure that assignments are correct.
-                    #continue
+            elif 'while_loop' in control_statement and control_statement['while_loop'] is not None:
+                self.check_types(control_statement['while_loop']['condition'], 1)  # Check the types of the while_loop statement.
+                self.check_statement_body(control_statement['while_loop']['body'])  # Check the body of the while_loop statement.
+                self.delete_scoped_data()
+                continue
 
         print_status("Semantic analysis on statements completed.", True)
 
         return [self.initialized_variables, self.uninitialized_variables]
 
-    def check_if_types(self, statements):
+    def delete_scoped_data(self):
+        """
+        Gets rid of the scoped data, when leaving the scope
+        """
+
+        self.initialized_variables = {key: value for key, value in self.initialized_variables.items() if key[1] <= self.depth - 1}  # Remove scoped initialized variables
+        self.uninitialized_variables = {key: value for key, value in self.uninitialized_variables.items() if key[1] <= self.depth - 1}  # Remove scoped uninitialized variables
+        array_analyzer = ArrayAnalyzer()
+        array_analyzer.remove_unscoped_arrays(self.depth)  # Remove scoped arrays
+
+    def check_types(self, statements, statement_type):
+        """
+        Checks types in the AST node.
+        :param statements: The statements to check.
+        :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
+        """
+
+        pass
+
+        '''
+        var1 = statements['value1']['variable']  # Get the first variable name.
+        var2 = statements['value2']['variable']  # Get the second variable name.
+
+        var1_type = self.get_variable_type(var1, 1)  # Get the first variable type.
+        var2_type = self.get_variable_type(var2, 1)  # Get the second variable type.
+
+        if var1_type != var2_type:
+            if statement_type == 0:
+                print_status("If type", Exception(f"If-Statement: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
+            elif statement_type == 1:
+                print_status("If type", Exception(f"While-Loop: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
+        '''
+
+    def check_condition(self, statements):
         """
         Checks types in the AST node.
         :param statements: The statements to check.
@@ -64,10 +95,10 @@ class StatementsAnalyzer:
         if var1_type != var2_type:
             print_status("If type", Exception(f"If-Statement: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
 
-    def check_if_body(self, body):
+    def check_statement_body(self, body):
         """
         Performs semantic analysis on the body to ensure variable declarations and uses are valid.
-        :param body: If body node.
+        :param body: Statement body node.
         """
 
         for block in body:
