@@ -98,15 +98,20 @@ class Parser:
 
     def ignore_not_initialize_entries(self, key, value):
         # Ignorieren von nicht gesetzten Einträgen für bessere Sichtbarkeit in AST
-        if (key in {'expression', 'int_value', 'boolean_value', 'char_value', 'str_value', 'variable', 'value'}
-                and value in {None}):
-            # Es besteht das Problem, dass Werte,
-            # die mit 0 initialisiert wurden, auch wieder gelöscht
-            # werden, was sich später als nachteilig erweisen kann.
+        if (key in {'expression', 'int_value', 'boolean_value', 'char_value',
+                        'str_value', 'variable', 'value', 'condition'}
+                    and value in {None}):
+                # Es besteht das Problem, dass Werte,
+                # die mit 0 initialisiert wurden, auch wieder gelöscht
+                # werden, was sich später als nachteilig erweisen kann.
             return True
 
+        if isinstance(key, dict):
+            if key in {'left'} and value in {None}:
+                return True
+
         if (key in {'Less_than', 'Greater_than', 'Less_than_or_equal_to',
-                    'Greater_than_or_equal_to', 'Equal_to', 'Not_equal_to'} and value is ""):
+                    'Greater_than_or_equal_to', 'Equal_to', 'Not_equal_to', 'logical'} and value is ""):
             return True
 
         if (key in {'variable_declaration_with_single_value_initialization',
@@ -115,7 +120,13 @@ class Parser:
                     'array_declaration_with_initialization',
                     'single_value_assignment',
                     'assignment_with_arithmetic_operations',
-                    'variable_declaration_without_initialization'}
+                    'variable_declaration_without_initialization',
+                    'If_else_statement',
+                    'Simple_if_statement',
+                    'if_body_single_line',
+                    'if_body_curly_braces',
+                    'else_body_curly_braces',
+                    'else_body_single_line'}
                 and value is None):
             # Es besteht das Problem, dass Werte,
             # die mit 0 initialisiert wurden, auch wieder gelöscht
@@ -124,7 +135,7 @@ class Parser:
 
         # Ignorieren von Listen, die nicht gesetzt sind, für eine bessere Sichtbarkeit
         # in den AST not value, um zu prüfen, ob die übergebene Liste leer ist.
-        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments', 'PrintStatements'} and not value:
+        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments', 'PrintStatements', 'operator'} and not value:
             # print(value)
             # print(key)
             return True
