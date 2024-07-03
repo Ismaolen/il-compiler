@@ -1,0 +1,61 @@
+// arithmetics.tx
+import types
+import expressions
+import declarations
+import assignment
+
+
+Condition:
+    OrExpression;
+
+OrExpression:
+    left=AndExpression (operator='||' left=AndExpression)*;
+
+AndExpression:
+    left=EqualityExpression (operator='&&' left=EqualityExpression)*;
+
+EqualityExpression:
+    left=RelationalExpression (operator=EqualityOperator left=RelationalExpression)*;
+
+RelationalExpression:
+    left=AdditiveExpression (operator=RelationalOperator left=AdditiveExpression)*;
+
+AdditiveExpression:
+    left=MultiplicativeExpression (operator=AddOp left=MultiplicativeExpression)*;
+
+MultiplicativeExpression:
+    left=PrimaryExpression (operator=MulOp left=PrimaryExpression)*;
+
+PrimaryExpression:
+    value=IndexedAccess
+    | value=Literal
+    | '(' condition=Condition ')'
+    | logical='!' '(' condition=Condition ')'
+    // | logical='!' value=Literal
+    | logical='-' '(' condition=Condition ')'
+    // | logical='-' value=Literal
+;
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+/*
+Arithmetic_Condition:
+    left=Logical_Condition (ops=Logical_Operators rights=Logical_Condition)*
+;
+
+Logical_Condition:
+    left=Numerical_Expression (ops=Comparison_Operators rights=Numerical_Expression)*
+;
+
+Numerical_Expression:
+    left=Expression (ops=Expression_Operators rights=Expression)*
+;
+
+Expression:
+    left=AddExpr | '(' expression=Arithmetic_Condition ')'
+;
+
+Expression_Operators:
+    '+' | '-' | '*' | '/'
+;
+*/

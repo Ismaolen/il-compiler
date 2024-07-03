@@ -1,65 +1,61 @@
+/*
+x: integer = 40;
+y: integer = 40;
+z: integer = 30;
+result1: integer = y + x;
+// result3: integer = y + 1 / ((y * x) / z);
+print "\nResult 1 value:\t", result1, "\n";
+
+if( y == x )
+{
+    print "\tValue of Result 1 in IF_ELSE statement is:\t\t\t", result1, "\n";
+        if( y == x )
+        {
+            print "\t\tValue of result1 set in if-else-if statement is:\t", result1, "\n";
+        }
+}
+else
+{
+    print "\tValue of Result 1 in ELSE is:\t\t\t", result1, "\n\t";
+}
+*/
 
 
 
 
 
-// Variable declarations
-x: integer = 0;
-x: integer = "0";
-x: integer = " ";
-x: integer = "";
-x: integer = '';
-x: boolean = none;
-x: integer = d;
-f: integer;
-b: boolean = false;
-y: integer = 100;
+
+
+
+/*
+x: integer = 40;
+y: integer = 40;
+z: integer = 30;
+result1: integer = y + x;
+if (x < 10 && (y > 20 || z == 0)) {
+    print "\tValue of Result 1 in IF-Complex is:\t\t\t", result1, "\n\t";
+}
+
+if( !(y != x) && (x == 5) || -((x - 10) == y) )
+{
+    x = 55;
+}
+*/
+
 x: integer = 5;
-u: integer = x + y;
-t: integer = x * y;
-f: integer = x + y * (f / d) + 1;
-b: boolean = false;
-c: char    = 'q';
-s: string  = "hello bminor\n";
+y: integer = 4;
+boolean_value: boolean = true;
+result1: integer = y + x;
+a_1_to_5: array [5] integer = {1, 2, 3, 4, 5};
 
-
-// Array declaration
-a: array [5] integer;
-a: array [0] integer;
-a: array [5] integer = {1,2,3,4,5};
-months: array [12] string = {"January","February","March"};
-b: array [2] boolean = {true,false};
-
-
-
-
-
-// value_assignment
-x = 5;
-x = y - u;
-b = true;
-
-
-
-
-
-// If statements
-if( 10 > 20 )
+// Prüfen, ob x gleich 5 ist, y nicht 5 ist, boolean_value wahr ist, und der dritte Eintrag im Array a_1_to_5 größer als 2 ist.
+// if (x == 5 && y != 5 && (boolean_value) && a_1_to_5[2] > 2 || !(boolean_value))
+if (x == 5 && y != 5 && (boolean_value == true) && a_1_to_5[2] > 2 || (boolean_value != true))
 {
-j: integer = 100;
-j: integer = 100;
-b = true;
-}
-b = true;
-
-
-
-
-if( 10 > 20 )
-{
-j: integer = 100;
+    print "Alle Bedingungen sind erfüllt.\n";
 }
 
+print "Nicht alle Bedingungen sind erfüllt.\n";
 
 
 
@@ -69,3 +65,30 @@ j: integer = 100;
 
 
 
+
+
+
+
+
+
+
+
+
+
+/*
+if( y == x )
+{
+    print "Value of Result 1 in Simple-if-statement is:\t\t\t", result1, "\n";
+        if( y == x )
+        {
+            print "Value of result1 set in Simple-if-statement-if is:\t", result1, "\n";
+        }
+}
+
+*/
+
+
+
+//print "\nResult 1 value:\t", result1, "\n";
+// result1 = y + x + x + y + (x / y) * 4;
+// print "Value of result1 set in if statement is:\t", result1, "\n";
