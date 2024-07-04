@@ -1,7 +1,16 @@
 x: integer = 5;
 y: integer = 10;
 
-if( ( y == x ) || ( x == y ) )
+if( y )
+{
+    xxxx: integer = 100;
+}
+
+if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == x ) )
+{
+    xxxx: integer = 100;
+}
+else
 {
     xxxx: integer = 100;
 }
@@ -17,9 +26,15 @@ if( y == x )
 }
 
 
+
 /*
 x: string = "ok";
 y: integer = 10;
+
+if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == "g" ) ) // wrong types
+{
+    xxxx: integer = 100;
+}
 
 //if( ( y == x ) || ( "gh" == y ) ) // wrong types
 if( ( y == x ) || ( x == y ) ) // wrong types

@@ -103,35 +103,60 @@ class StatementsAnalyzer:
         :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
         """
 
-        for single_condition in condition['left']:
-            while 'left' in single_condition and single_condition['left'] is not None:
-                single_condition = single_condition['left'][0]
+        single_condition = condition['left'][0]
 
-                if 'condition' in single_condition and single_condition['condition'] is not None:  # Condition has an || or && operation
-                    left_condition = single_condition['condition']['left'][0]['left'][0]['left'][0]
+        while 'left' in single_condition and single_condition['left'] is not None:
+            single_condition = single_condition['left'][0]
+
+            if 'condition' in single_condition and single_condition['condition'] is not None:  # Condition has an || or && operation
+                condition_list = []
+                condition_list.extend(self.find_conditions_recursive(condition))  # Find all ==, !=, <, ... conditions
+
+                for condition in condition_list:
+                    left_condition = condition['left'][0]['left'][0]['left'][0]
                     left = self.get_condition_value(left_condition)
 
-                    right_condition = single_condition['condition']['left'][0]['left'][0]['left'][1]
+                    right_condition = condition['left'][0]['left'][0]['left'][1]
                     right = self.get_condition_value(right_condition)
 
                     self.check_condition_types(left, right, statement_type)
-                    break
+                break
 
-                elif 'operator' in single_condition and single_condition['operator'] is not None:  # Condition has no || or && operation
-                    left_condition = single_condition['left'][0]
-                    left = self.get_condition_value(left_condition)
+            elif 'operator' in single_condition and single_condition['operator'] is not None:  # Condition has no || or && operation
+                left_condition = single_condition['left'][0]
+                left = self.get_condition_value(left_condition)  # Get left condition
 
-                    right_condition = single_condition['left'][1]
-                    right = self.get_condition_value(right_condition)
+                right_condition = single_condition['left'][1]
+                right = self.get_condition_value(right_condition)  # Get right condition
 
-                    self.check_condition_types(left, right, statement_type)
-                    break
+                self.check_condition_types(left, right, statement_type)  # Check the types of left and right
+                break
 
-                elif 'value' in single_condition and single_condition['value'] is not None:  # If no condition, but single value (if(true))
-                    single_var = single_condition['value']
+            elif 'value' in single_condition and single_condition['value'] is not None:  # If no condition, but single value (if(true))
+                single_var = single_condition['value']
 
-                    self.check_condition_types(single_var, None, statement_type)
-                    break
+                self.check_condition_types(single_var, None, statement_type)  # Check the type of the single value
+                break
+
+    def find_conditions_recursive(self, data):
+        """
+        Search data for a condition and return it.
+        :param data: Possible conditions.
+        :return conditions: The found conditions.
+        """
+
+        conditions = []
+
+        if isinstance(data, list):
+            for item in data:
+                conditions.extend(self.find_conditions_recursive(item))
+        elif isinstance(data, dict):
+            if "condition" in data:
+                conditions.append(data["condition"])
+            if "left" in data:
+                conditions.extend(self.find_conditions_recursive(data["left"]))
+
+        return conditions
 
     def get_condition_value(self, condition):
         """

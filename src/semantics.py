@@ -5,6 +5,10 @@ from src.semantic_analyzer.statements import StatementsAnalyzer
 from src.semantic_analyzer.zero_division import ZeroDivisionAnalyzer
 from src.data_storage import load_data_from_json, save_data_in_json_format
 
+
+import json
+
+
 """
 ### Kriterien für die semantische Analyse
 

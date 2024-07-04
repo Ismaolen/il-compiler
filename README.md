@@ -206,8 +206,39 @@ Throws the following error:
 'intarray' has invalid size: '0' 
 ```
 
-## 10) Check for correctness of the condition of if-statements and while-loops
-TBA.
+## 10) Check for correct types of the condition of if-statements and while-loops
+Conditions with multiple expressions:
+For example :
+```c
+x: integer = 5;
+y: integer = 10;
+
+if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == "g" ) )
+{
+    intval: integer = 100;
+}
+```
+Throws the following error:
+
+```Bash
+If-Statement: 'x' and 'g' don't have the same type: 'integer' and 'string' 
+```
+
+And conditions with a single value or variable:
+For example :
+```c
+y: integer = 10;
+
+if( y )
+{
+    intval: integer = 100;
+}
+```
+Throws the following error:
+
+```Bash
+If-Statement: 'y' doesn't have booelan-type: Type is 'integer' 
+```
 
 ## 11) Check for correctness of the body of if-statements and while-loops
 Those checks involve the same checks as above.
