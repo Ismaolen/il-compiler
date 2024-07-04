@@ -19,63 +19,31 @@
                             "int_value": 10
                         }
                     }
+                },
+                {
+                    "array_declaration_without_initialization": {
+                        "name": "intarr0",
+                        "art": "array",
+                        "size": {
+                            "integer_size": 5
+                        },
+                        "type": "integer"
+                    }
+                },
+                {
+                    "array_declaration_without_initialization": {
+                        "name": "intarr1",
+                        "art": "array",
+                        "size": {
+                            "variable_size": "x"
+                        },
+                        "type": "integer"
+                    }
                 }
             ]
         },
         {
             "Statements": [
-                {
-                    "Decision_Making_Control_Statements": {
-                        "Simple_if_statement": {
-                            "if_body_curly_braces": {
-                                "condition": {
-                                    "left": [
-                                        {
-                                            "left": [
-                                                {
-                                                    "left": [
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "variable": "y"
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        }
-                                                    ]
-                                                }
-                                            ]
-                                        }
-                                    ]
-                                },
-                                "body": [
-                                    {
-                                        "Declarations": [
-                                            {
-                                                "variable_declaration_with_single_value_initialization": {
-                                                    "name": "xxxx",
-                                                    "type": "integer",
-                                                    "value": {
-                                                        "int_value": 100
-                                                    }
-                                                }
-                                            }
-                                        ]
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
                 {
                     "Decision_Making_Control_Statements": {
                         "If_else_statement": {

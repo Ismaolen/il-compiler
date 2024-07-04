@@ -4,8 +4,12 @@ import expressions
 
 Assignment:
     single_value_assignment=single_value_assignment |
-    assignment_with_arithmetic_operations=assignment_with_arithmetic_operations
+    assignment_with_arithmetic_operations=assignment_with_arithmetic_operations |
+    array_single_value_assignment=array_single_value_assignment |
+    array_assignment_with_arithmetic_operations=array_assignment_with_arithmetic_operations
+
 ;
+
 
 ///////////////////////////////////////////////////////////////////////////////////
 ////////////////////////// x = 100; ///////////////////////////////////
@@ -23,3 +27,12 @@ assignment_with_arithmetic_operations:
     !KEYWORD variable=ID '=' expression=AddExpr ';'
 ;
 ///////////////////////////////////////////////////////////////////////////////////
+
+array_single_value_assignment:
+ !KEYWORD array=variable_or_none '[' index=Index ']' '=' value=Literal ';'
+;
+
+array_assignment_with_arithmetic_operations:
+ !KEYWORD array=variable_or_none '[' index=Index ']' '=' expression=AddExpr ';'
+;
+

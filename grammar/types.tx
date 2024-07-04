@@ -31,6 +31,16 @@ CHAR | /''/
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
+Size:
+    integer_size=zero_or_int | variable_size=variable_or_none
+;
+
+Index:
+    integer_index=zero_or_int | variable_index=variable_or_none
+;
+
+///////////////////////////////////////////////////////////////////////////////////////
+
 ID:
   // /^(?!if$)[a-zA-Z_][a-zA-Z0-9_]*$/ // ids without if
   /[a-zA-Z_][a-zA-Z0-9_]*/  // Identifiers can start with a letter or underscore followed by any alphanumeric characters
@@ -99,16 +109,6 @@ Default_value:
 
 Default_values:
     "null"
-;
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-Size:
-    integer_size=INT_size | variable_size=ID
-;
-
-INT_size:
-  INT | "0"
 ;
 
 ///////////////////////////////////////////////////////////////////////////////////////

@@ -78,9 +78,11 @@ meaning and level of precedence:
 - `[]` : array subscript
 - `+` and `-` : addition and subtraction
 - `*` and `\` : multiplication and division
+- `%` : modulo operator
 - `==` `!=` : comparison for equality and non-equality
 - `>` `<` : comparison for greater and smaller than
-- `=` assignment
+- `!` : not operator
+- `=` : assignment
 
 B-Minor-Minor is strictly typed. This means that you may only assign a value to a variable if the types match exactly. You cannot
 perform many of the fast-and-loose conversions found in C. For example,

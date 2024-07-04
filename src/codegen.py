@@ -438,16 +438,275 @@ class CodeGenerator:
         # Beispiel zur Nutzung der verbesserten Funktion
         structured_data = traverse(condition)
         # print(structured_data)
-        process_conditions(structured_data)
+        # self.process_conditions(structured_data, label_body=if_body, label_end=end_label)
+        print(structured_data)
+        assembly_output = self.generate_assembly(structured_data, label_true=if_body, label_false=end_label)
+        print('\n'.join(assembly_output))
         exit(0)
         assembly_output = process_condition4(structured_data, end_label, if_body)
         self.assembly_code.append(assembly_output)
 
+    def generate_assembly(self, expr, label_true="IF_BODY_0", label_false="IF_END_0", depth=0, is_ands_left=False):
+        commands = []
+        indent = "    " * depth
+
+        if isinstance(expr, LogicalOperation):
+            if expr.operator == '||':
+                commands.append(f"{indent} # {expr.operator}")
+                next_label = f"OR_TRUE_{depth + 1}"
+                # Nur für den rechten Teil der OR-Operation wird ein neues Label gesetzt
+
+                commands += self.generate_assembly(expr.left, label_true, next_label, depth + 1)
+                commands.append(f"{indent} # {expr.operator}, label_false={label_false}, label_true={label_true}, {next_label}")
+                commands += [f"{indent}{next_label}:"]  # Setze neues Label für den rechten Ausdruck
+                # commands += [f"{indent}{next_label}:"]  # Setze neues Label für den rechten Ausdruck
+                commands.append(f"{indent} # {expr.operator}")
+                commands += self.generate_assembly(expr.right, label_true, label_false, depth + 1)
+            elif expr.operator == '&&':
+                # commands.append(f"{indent} # {expr.operator}, label_false={label_false}, label_true={label_true}")
+                # Keine neuen Labels zwischen AND-Verknüpfungen, da beide Bedingungen wahr sein müssen
+                commands += self.generate_assembly(expr.left, label_true, label_false, depth + 1, is_ands_left=True)
+                commands.append(f"{indent} # {expr.operator}, label_false={label_false}, label_true={label_true}")
+                commands += self.generate_assembly(expr.right, label_true, label_false, depth + 1, is_ands_left=False)
+
+        elif isinstance(expr, RelationalOperation):
+            commands.append(f"\n{indent} # RelationalOperation(operator='{expr.operator}')")
+            left_value_code = process_values(expr.left, indent, 'rax')
+            right_value_code = process_values(expr.right, indent, 'rbx')
+
+            # Füge die generierten Codes für linke und rechte Werte hinzu
+            commands.append(f"{indent} # left={expr.left}")
+            commands.append(left_value_code)
+            commands.append(f"{indent} # left={expr.right}")
+            commands.append(right_value_code)
+
+            # Füge den Vergleich und die Sprunglogik hinzu
+            commands.append(f"{indent} cmp rax, rbx")
+            if is_ands_left:
+                commands.append(f"{indent} HABLANSADABA")
+                commands.append(f"{indent} {comparison_code_revers[expr.operator]} {label_false}")
+                # commands.append(f"{indent} jmp {label_true}")
+            else:
+                commands.append(f"{indent} {comparison_code[expr.operator]} {label_true}")
+                # commands.append(f"{indent} jmp {label_false}")
 
 
+        elif isinstance(expr, UnaryOperation):
+            if expr.operator == '!':
+                commands.append(f"\n{indent} # UnaryOperation(operator='{expr.operator}', operand={expr.operand})")
+                commands.append(f"{indent} movzx rax, byte ptr [{expr.operand.variable}]")
+                commands.append(f"{indent} test rax, rax")
+                if is_ands_left:
+                    commands.append(f"{indent} HABLANSADABA")
+                    commands.append(f"{indent} jz {label_false}\t# Springt zur {label_false}, wenn boolean False ist")
+                else:
+                    commands.append(f"{indent} jz {label_true}\t# Springt zur label_body, wenn boolean False ist")
+                # commands.append(f"{indent} jmp {label_false}")
+
+        elif isinstance(expr, Value):
+            # commands.append(process_values(expr, indent, 'rax'))
+            commands.append(f"\n{indent} # Value(variable='{expr.variable}')")
+            commands.append(f"{indent} movzx rax, byte ptr [{expr.variable}]")
+            commands.append(f"{indent} test rax, rax ")
+            if is_ands_left:
+                commands.append(f"{indent} HABLANSADABA")
+                commands.append(f"{indent} jz {label_false}\t# Springt zur {label_false} wenn boolean_value falsch ist")
+                # commands.append(f"{indent} jmp {label_false}\t# sonst Springe zu nächsten Or_label")
+            else:
+                commands.append(f"{indent} jnz {label_true}\t# Springt zur {label_true} wenn boolean_value Wahr ist")
+                # commands.append(f"{indent} jmp {label_false}\t# sonst Springe zu nächsten {label_false}")
+
+        return commands
+
+    def generate_assembly1(self, expr, current_label, label_true="IF_BODY_0", label_false="IF_END_0", depth=0):
+        commands = []
+        indent = "    " * depth
+
+        if isinstance(expr, LogicalOperation):
+            if expr.operator == '||':
+                commands.append(f"{indent} # {expr.operator}")
+                new_label = f"OR_TRUE_{depth + 1}"
+                # Nur für den rechten Teil der OR-Operation wird ein neues Label gesetzt
+                commands += self.generate_assembly(expr.left, current_label, label_true, new_label, depth + 1)
+                commands += [f"{indent}{new_label}:"]  # Setze neues Label für den rechten Ausdruck
+                commands.append(f"{indent} # {expr.operator}")
+                commands += self.generate_assembly(expr.right, new_label, label_true, label_false, depth + 1)
+            elif expr.operator == '&&':
+                commands.append(f"{indent} # {expr.operator}, current_label={current_label}, label_false={label_false}, label_true={label_true}")
+                # Keine neuen Labels zwischen AND-Verknüpfungen, da beide Bedingungen wahr sein müssen
+                commands += self.generate_assembly(expr.left, current_label, current_label, label_false, depth + 1)
+                commands.append(f"{indent} # {expr.operator}, current_label={current_label}, label_false={label_false}, label_true={label_true}")
+                commands += self.generate_assembly(expr.right, current_label, label_true, label_false, depth + 1)
+
+        elif isinstance(expr, RelationalOperation):
+            commands.append(f"\n{indent} # RelationalOperation(operator='{expr.operator}')")
+            left_value_code = process_values(expr.left, indent, 'rax')
+            right_value_code = process_values(expr.right, indent, 'rbx')
+
+            # Füge die generierten Codes für linke und rechte Werte hinzu
+            commands.append(f"{indent} # left={expr.left}")
+            commands.append(left_value_code)
+            commands.append(f"{indent} # left={expr.right}")
+            commands.append(right_value_code)
+
+            # Füge den Vergleich und die Sprunglogik hinzu
+            commands.append(f"{indent} cmp rax, rbx")
+            commands.append(f"{indent} {comparison_code[expr.operator]} {label_true}")
+            commands.append(f"{indent} jmp {label_false}")
+
+        elif isinstance(expr, UnaryOperation):
+            if expr.operator == '!':
+                commands.append(f"\n{indent} # UnaryOperation(operator='{expr.operator}', operand={expr.operand})")
+                commands.append(f"{indent} movzx rax, byte ptr [{expr.operand.variable}]")
+                commands.append(f"{indent} test rax, rax")
+                commands.append(f"{indent} jz {label_true}\t# Springt zur label_body, wenn boolean False ist")
+                commands.append(f"{indent} jmp {label_false}")
+
+        elif isinstance(expr, Value):
+            # commands.append(process_values(expr, indent, 'rax'))
+            commands.append(f"\n{indent} # Value(variable='{expr.variable}')")
+            commands.append(f"{indent} movzx rax, byte ptr [{expr.variable}]")
+            commands.append(f"{indent} test rax, rax ")
+            commands.append(f"{indent} jnz {label_true}\t# Springt zur if-body wenn boolean_value Wahr ist")
+            commands.append(f"{indent} jmp {label_false}\t# sonst Springe zu nächsten Or_label")
+
+        return commands
+
+    def process_conditions(self, expression, label_body="IF_BODY_0", label_end="IF_END_0"):
+        label_counter = 0
+        assembly_outputs = []
 
 
+        def process_or(expression, depth=0, register='rax', or_label=None):
+            nonlocal label_counter
+            indent = '    ' * depth
 
+
+            #elif isinstance(expression, BinaryOperation):
+            #    print(f"{indent}BinaryOperation(operator='{expression.operator}')")
+            #    process_or(expression.left, depth + 1, register='rax')
+            #    process_or(expression.right, depth + 1, register='rbx')
+
+            if isinstance(expression, LogicalOperation):
+                or_label_id = ""
+
+                #print(expression)
+                if expression.operator == '||':
+                    # print(expression.operator)
+                    print(f"{indent}LogicalOperation(operator='{expression.operator}')")
+                    label_counter += 1
+                    or_label_id = f"or_label_{label_counter}"
+                    # print(f"{indent}{or_label_id}'")
+                    if isinstance(expression.left, Value):
+                        # process_or(expression.left, depth + 1)
+                        # print(f"{indent * (depth + 1)} {expression.left}")
+                        print(f"{indent * (depth + 1)} label_{label_counter}:")
+                        print(f"{indent * (depth + 1)} movzx rax, byte ptr [{expression.left.variable}]")
+                        print(f"{indent * (depth + 1)} test rax, rax ")
+                        print(f"{indent * (depth + 1)} jnz {label_body}\t# Springt zur if-body wenn boolean_value Wahr ist")
+                        print(f"{indent * (depth + 1)} jmp label_{label_counter}\t# sonst Springe zu nächsten Or_label")
+                    else:
+                        print(f"{indent * (depth + 1)}", expression.left)
+                        print(f"{indent}{expression.left.operator}")
+                        process_or(expression.left, depth + 1, or_label=label_counter)
+
+                    if isinstance(expression.right, Value):
+                        # print(f"{indent * (depth + 1)}", expression.right)
+                        # process_or(expression.right, depth + 1)
+                        print(f"{indent * (depth + 1)} label_{label_counter}:")
+                        print(f"{indent * (depth + 1)} movzx rax, byte ptr [{expression.right.variable}]")
+                        print(f"{indent * (depth + 1)} test rax, rax")
+                        print(f"{indent * (depth + 1)} jnz {label_body}\t# Springt zur if-body wenn boolean_value Wahr ist")
+                        print(f"{indent * (depth + 1)} jmp label_{label_counter}\t# sonst Springe zu nächsten Or")
+                    else:
+                        print(f"{indent * (depth + 1)}", expression.right)
+                        print(f"{indent}{expression.right.operator}")
+                        process_or(expression.right, depth + 1, or_label=or_label_id)
+
+                    # print(f"{indent}{label_counter}")
+
+            elif isinstance(expression, Value):
+                process_value(expression, indent, register)
+
+            elif isinstance(expression, UnaryOperation):
+
+                print(f"{indent}UnaryOperation(operator='{expression.operator}')")
+                print(f"{indent}label_{label_counter}:")
+
+                # process_or(expression.operand, depth + 1)
+                print(f"{indent * (depth + 1)} movzx rax, byte ptr [{expression.operand.variable}]")
+                print(f"{indent * (depth + 1)} test rax, rax")
+                print(f"{indent * (depth + 1)} jz {label_body} # Springt zur label_body, wenn boolean False ist")
+                print(f"{indent * (depth + 1)} jmp label_{label_counter}")
+                # process_or(expression.operand, depth + 1)
+
+            elif isinstance(expression, ArithmeticOperation):
+                print(f"{indent}ArithmeticOperation(operator='{expression.operator}')")
+                process_or(expression.left, depth + 1, register='rax')
+                process_or(expression.right, depth + 1, register='rbx')
+            elif isinstance(expression, RelationalOperation):
+                print(f"{indent}RelationalOperation(operator='{expression.operator}')")
+                print(f"{indent}label_{label_counter}:")
+                process_or(expression.left, depth + 1, register='rax')
+                process_or(expression.right, depth + 1, register='rbx')
+                print(f"{indent} cmp rax, rbx")
+                print(f"{indent} jne {label_body}")
+                print(f"{indent} jmp label_{label_counter}")
+
+        def process_and(expression, depth=0, register='rax', or_label='default'):
+            # nonlocal or_label_id
+            nonlocal label_counter
+            indent = '    ' * depth
+            if isinstance(expression, Value):
+                process_value(expression, indent, register)
+
+            elif isinstance(expression, BinaryOperation):
+                print(f"{indent}BinaryOperation(operator='{expression.operator}')")
+                process_and(expression.left, depth + 1, register='rax')
+                process_and(expression.right, depth + 1, register='rbx')
+
+            elif isinstance(expression, LogicalOperation):
+                or_label_id = ""
+                #if expression.operator == '||':
+                # print(f"{indent}LogicalOperation(operator='{expression.operator}')")
+                #    label_counter += 1
+                #    or_label_id = f"or_label_{label_counter}"
+                # print(f"{indent}{or_label_id}'")
+                #    process_and(expression.left, depth + 1, or_label=or_label_id)
+                # print(f"{indent}{or_label_id}'")
+                #    process_and(expression.right, depth + 1, or_label=or_label_id)
+                if expression.operator == '||':
+                    process_and(expression.left, depth + 1, or_label=or_label_id)
+                    process_and(expression.right, depth + 1, or_label=or_label_id)
+                if expression.operator == '&&':
+                    print(f"{indent}LogicalOperation(operator='{expression.operator}')")
+                    print(f"{indent} jne {or_label}")
+                    process_and(expression.left, depth + 1, or_label=or_label_id)
+                    print(f"{indent} jne {or_label_id}'")
+                    process_and(expression.right, depth + 1, or_label=or_label_id)
+
+
+                # print_expression(expression.right, depth + 1, or_label=or_label_id)
+                # print(f'{indent}{expression.operator}')
+            elif isinstance(expression, UnaryOperation):
+                print(f"{indent}UnaryOperation(operator='{expression.operator}')")
+                process_and(expression.operand, depth + 1)
+            elif isinstance(expression, ArithmeticOperation):
+                print(f"{indent}ArithmeticOperation(operator='{expression.operator}')")
+                process_and(expression.left, depth + 1)
+                process_and(expression.right, depth + 1)
+            elif isinstance(expression, RelationalOperation):
+                print(f"{indent}RelationalOperation(operator='{expression.operator}')")
+                process_and(expression.left, depth + 1, register='rax')
+                process_and(expression.right, depth + 1, register='rbx')
+                print(f"{indent} cmp rax, rbx")
+                print(f"{indent} jne {or_label}")
+
+        # process_or(expression)
+        process_or(expression)
+        #print("\n\n\n\n")
+        exit(0)
+        process_and(expression)
 
 
 

@@ -19,6 +19,26 @@
                             "int_value": 10
                         }
                     }
+                },
+                {
+                    "array_declaration_without_initialization": {
+                        "name": "intarr0",
+                        "art": "array",
+                        "size": {
+                            "integer_size": 5
+                        },
+                        "type": "integer"
+                    }
+                },
+                {
+                    "array_declaration_without_initialization": {
+                        "name": "intarr1",
+                        "art": "array",
+                        "size": {
+                            "variable_size": "x"
+                        },
+                        "type": "integer"
+                    }
                 }
             ]
         },
@@ -210,7 +230,74 @@
                                                                                                                                 "left": [
                                                                                                                                     {
                                                                                                                                         "value": {
-                                                                                                                                            "str_value": "g"
+                                                                                                                                            "variable": "x"
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                ]
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "operator": [
+                                                                                                            "=="
+                                                                                                        ]
+                                                                                                    }
+                                                                                                ]
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "left": [
+                                                        {
+                                                            "left": [
+                                                                {
+                                                                    "left": [
+                                                                        {
+                                                                            "left": [
+                                                                                {
+                                                                                    "condition": {
+                                                                                        "left": [
+                                                                                            {
+                                                                                                "left": [
+                                                                                                    {
+                                                                                                        "left": [
+                                                                                                            {
+                                                                                                                "left": [
+                                                                                                                    {
+                                                                                                                        "left": [
+                                                                                                                            {
+                                                                                                                                "left": [
+                                                                                                                                    {
+                                                                                                                                        "value": {
+                                                                                                                                            "variable": "x"
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                ]
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "left": [
+                                                                                                                    {
+                                                                                                                        "left": [
+                                                                                                                            {
+                                                                                                                                "left": [
+                                                                                                                                    {
+                                                                                                                                        "value": {
+                                                                                                                                            "variable": "x"
                                                                                                                                         }
                                                                                                                                     }
                                                                                                                                 ]
@@ -239,6 +326,7 @@
                                                 }
                                             ],
                                             "operator": [
+                                                "&&",
                                                 "&&"
                                             ]
                                         }
