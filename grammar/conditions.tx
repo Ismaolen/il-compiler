@@ -32,7 +32,7 @@ PrimaryExpression:
     | value=Literal
     | '(' condition=Condition ')'
     | logical='!' '(' condition=Condition ')'
-    // | logical='!' value=Literal
+    // | logical='!' value=Literal !(boolean_variable)
     | logical='-' '(' condition=Condition ')'
     // | logical='-' value=Literal
 ;
@@ -97,10 +97,11 @@ PrimaryExpression:
 
 
 //UnaryExpression:
-//    logical='!' condition=PrimaryExpression | 	// logical not
-//    logical='-' condition=PrimaryExpression |     // unary negation
+//    logical='!' condition=Condition | 	// logical not
+//    logical='-' condition=Condition |     // unary negation
 //    condition=PrimaryExpression
 //;
+
 
 
 */

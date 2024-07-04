@@ -99,8 +99,10 @@ class Parser:
     def ignore_not_initialize_entries(self, key, value):
         # Ignorieren von nicht gesetzten Einträgen für bessere Sichtbarkeit in AST
         if (key in {'expression', 'int_value', 'boolean_value', 'char_value',
-                        'str_value', 'variable', 'value', 'condition'}
+                        'str_value', 'variable', 'value',
+                    'condition', 'variable_size', 'integer_size', 'variable_index', 'integer_index'}
                     and value in {None}):
+
                 # Es besteht das Problem, dass Werte,
                 # die mit 0 initialisiert wurden, auch wieder gelöscht
                 # werden, was sich später als nachteilig erweisen kann.
@@ -126,7 +128,9 @@ class Parser:
                     'if_body_single_line',
                     'if_body_curly_braces',
                     'else_body_curly_braces',
-                    'else_body_single_line'}
+                    'else_body_single_line',
+                    'array_assignment_with_arithmetic_operations',
+                    'array_single_value_assignment'}
                 and value is None):
             # Es besteht das Problem, dass Werte,
             # die mit 0 initialisiert wurden, auch wieder gelöscht
