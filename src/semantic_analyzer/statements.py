@@ -36,7 +36,7 @@ class StatementsAnalyzer:
                     simple_if_statement = decision_statement['Simple_if_statement']
 
                     if 'if_body_curly_braces' in simple_if_statement and simple_if_statement['if_body_curly_braces'] is not None:
-                        self.check_types(simple_if_statement['if_body_curly_braces']['condition'], 0)  # Check the types of the if statement.
+                        self.check_condition(simple_if_statement['if_body_curly_braces']['condition'], 0)  # Check the types of the if statement.
                         self.check_statement_body(simple_if_statement['if_body_curly_braces']['body'])  # Check the body of the if statement.
                         self.delete_scoped_data()
                     continue
@@ -45,7 +45,7 @@ class StatementsAnalyzer:
                     if_else_statement = decision_statement['If_else_statement']
 
                     if 'if_body_curly_braces' in if_else_statement and if_else_statement['if_body_curly_braces'] is not None:
-                        self.check_types(if_else_statement['if_body_curly_braces']['condition'],0)  # Check the types of the if statement.
+                        self.check_condition(if_else_statement['if_body_curly_braces']['condition'],0)  # Check the types of the if statement.
                         self.check_statement_body(if_else_statement['if_body_curly_braces']['body'])  # Check the body of the if statement.
                         self.delete_scoped_data()
                     if 'else_body_curly_braces' in if_else_statement and if_else_statement['else_body_curly_braces'] is not None:
@@ -75,44 +75,6 @@ class StatementsAnalyzer:
         array_analyzer = ArrayAnalyzer()
         array_analyzer.remove_unscoped_arrays(self.depth)  # Remove scoped arrays
 
-    def check_types(self, statements, statement_type):
-        """
-        Checks types in the AST node.
-        :param statements: The statements to check.
-        :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
-        """
-
-        pass
-
-        '''
-        var1 = statements['value1']['variable']  # Get the first variable name.
-        var2 = statements['value2']['variable']  # Get the second variable name.
-
-        var1_type = self.get_variable_type(var1, 1)  # Get the first variable type.
-        var2_type = self.get_variable_type(var2, 1)  # Get the second variable type.
-
-        if var1_type != var2_type:
-            if statement_type == 0:
-                print_status("If type", Exception(f"If-Statement: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
-            elif statement_type == 1:
-                print_status("If type", Exception(f"While-Loop: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
-        '''
-
-    def check_condition(self, statements):
-        """
-        Checks types in the AST node.
-        :param statements: The statements to check.
-        """
-
-        var1 = statements['value1']['variable']  # Get the first variable name.
-        var2 = statements['value2']['variable']  # Get the second variable name.
-
-        var1_type = self.get_variable_type(var1, 1)  # Get the first variable type.
-        var2_type = self.get_variable_type(var2, 1)  # Get the second variable type.
-
-        if var1_type != var2_type:
-            print_status("If type", Exception(f"If-Statement: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
-
     def check_statement_body(self, body):
         """
         Performs semantic analysis on the body to ensure variable declarations and uses are valid.
@@ -134,11 +96,103 @@ class StatementsAnalyzer:
                 [self.initialized_variables, self.uninitialized_variables] = statements_analyzer.analyze(block['Statements'], self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that assignments are correct.
                 continue
 
-    def get_variable_type(self, var_name, check_defined):
+    def check_condition(self, condition, statement_type):
+        """
+        Checks types in the AST node. We don't need to check || and && conditions.
+        :param condition: The condition to check.
+        :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
+        """
+
+        for single_condition in condition['left']:
+            while 'left' in single_condition and single_condition['left'] is not None:
+                single_condition = single_condition['left'][0]
+
+                if 'condition' in single_condition and single_condition['condition'] is not None:  # Condition has an || or && operation
+                    left_condition = single_condition['condition']['left'][0]['left'][0]['left'][0]
+                    left = self.get_condition_value(left_condition)
+
+                    right_condition = single_condition['condition']['left'][0]['left'][0]['left'][1]
+                    right = self.get_condition_value(right_condition)
+
+                    self.check_condition_types(left, right, statement_type)
+                    break
+
+                elif 'operator' in single_condition and single_condition['operator'] is not None:  # Condition has no || or && operation
+                    left_condition = single_condition['left'][0]
+                    left = self.get_condition_value(left_condition)
+
+                    right_condition = single_condition['left'][1]
+                    right = self.get_condition_value(right_condition)
+
+                    self.check_condition_types(left, right, statement_type)
+                    break
+
+                elif 'value' in single_condition and single_condition['value'] is not None:  # If no condition, but single value (if(true))
+                    single_var = single_condition['value']
+
+                    self.check_condition_types(single_var, None, statement_type)
+                    break
+
+    def get_condition_value(self, condition):
+        """
+        Get a value and its type from a key.
+        :param condition: Value condition to get the value and type of.
+        :return value: The value with its type.
+        """
+
+        while 'left' in condition and condition['left'] is not None:
+            condition = condition['left'][0]
+
+            if 'value' in condition and condition['value'] is not None:
+                value = condition['value']
+
+                return value
+
+    def check_condition_types(self, left, right, statement_type):
+        """
+        Get a value and its type from a key.
+        :param left: Left value and type.
+        :param right: Right value and type.
+        :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
+        """
+
+        var1, var2, var1_type, var2_type = 'None'
+
+        if 'variable' in left and left['variable'] is not None:
+            var1 = left['variable']  # Get the first variable.
+            var1_type = self.get_variable_type(var1)  # Get the first variable type.
+        else:
+            [var1, var1_type] = self.get_value_and_type(left)  # Get the first value and type.
+
+        if right is not None:
+            if 'variable' in right and right['variable'] is not None:
+                var2 = right['variable']  # Get the first variable.
+                var2_type = self.get_variable_type(var2)  # Get the first variable type.
+            else:
+                [var2, var2_type] = self.get_value_and_type(right)  # Get the first value and type.
+
+        if right is None:
+            if var1_type != 'boolean':  # If single value is no boolean
+                if statement_type == 0:
+                    print_status("If type", Exception(
+                        f"If-Statement: '{var1}' doesn't have booelan-type: Type is '{var1_type}' "))
+                elif statement_type == 1:
+                    print_status("If type", Exception(
+                        f"While-Loop: '{var1}' doesn't have booelan-type: Type is '{var1_type}' "))
+            return
+
+        if var1_type != var2_type:
+            if statement_type == 0:
+                print_status("If type", Exception(
+                    f"If-Statement: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
+            elif statement_type == 1:
+                print_status("If type", Exception(
+                    f"While-Loop: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
+
+    def get_variable_type(self, var_name):
         """
         Get a variable type of the variable lists.
         :param var_name: Variable name.
-        :param check_defined: Check if variable has been defined yet.
         :return var_type: Variable type.
         """
 
@@ -154,3 +208,28 @@ class StatementsAnalyzer:
 
         print_status("Undefined", Exception(f"Variable '{var_name}' does not exist"))  # throw error if variable does not exist
 
+    def get_value_and_type(self, value_key):
+        """
+        Get a value and its type from a key.
+        :param value_key: Value key to get the value and type of.
+        :return value: The actual value.
+        :return value_type: Value type.
+        """
+
+        value = 'none'  # Value to be returned.
+        value_type = 'none'  # Type to be returned.
+
+        if 'int_value' in value_key and value_key['int_value'] is not None:
+            value_type = 'integer'  # Get the type
+            value = value_key['int_value']  # Get the value
+        elif 'boolean_value' in value_key and value_key['boolean_value'] is not None:
+            value_type = 'boolean'  # Get the type
+            value = value_key['boolean_value']  # Get the value
+        elif 'char_value' in value_key and value_key['char_value'] is not None:
+            value_type = 'char'  # Get the type
+            value = value_key['char_value']  # Get the value
+        elif 'str_value' in value_key and value_key['str_value'] is not None:
+            value_type = 'string'  # Get the type
+            value = value_key['str_value']  # Get the value
+
+        return [value, value_type]

@@ -146,7 +146,7 @@ nonexistent = 5;
 Throws the following error:
 
 ```Bash
-'Variable 'nonexistent' does not exist
+Variable 'nonexistent' does not exist
 ```
 
 ## 6) Check for the usage of uninitialized variables

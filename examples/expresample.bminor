@@ -1,0 +1,41 @@
+x: integer = 5;
+y: integer = 10;
+
+if( ( y == x ) || ( x == y ) )
+{
+    xxxx: integer = 100;
+}
+
+if( ( y == x ) )
+{
+    xxxx: integer = 100;
+}
+
+if( y == x )
+{
+    xxxx: integer = 100;
+}
+
+
+/*
+x: string = "ok";
+y: integer = 10;
+
+//if( ( y == x ) || ( "gh" == y ) ) // wrong types
+if( ( y == x ) || ( x == y ) ) // wrong types
+{
+    xxxx: integer = 100;
+}
+
+if( 5 ) // not boolean type
+if( y ) // not boolean type
+{
+    xxxx: integer = 100;
+}
+
+if( y == "g" ) // wrong types
+{
+    xxxx: integer = 100;
+}
+
+*/
