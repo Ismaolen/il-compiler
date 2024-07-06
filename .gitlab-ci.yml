@@ -27,15 +27,13 @@ before_script:
 run:
   script:
     - pip install textX
-    - cd testing
     - python runtests.py
   rules:
     - changes:
       - /*.py
       - src/* 
       - grammar/* 
-      - executor/* 
-      - tests/*.py
+      - executor/*
   artifacts:
     paths:
       - ./*
