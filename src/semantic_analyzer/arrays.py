@@ -64,12 +64,12 @@ class ArrayAnalyzer:
         :param array_size: Array size.
         """
 
-        if ('integer_size' in array_size and array_size['integer_size'] is not None):
+        if 'integer_size' in array_size and array_size['integer_size'] is not None:
             size = array_size['integer_size']
 
             if int(size) <= 0:
                 print_status("Wrong array size", Exception(f"'{array_name}' has invalid size: '{size}' "))
-        elif ('variable_size' in array_size and array_size['variable_size'] is not None):
+        elif 'variable_size' in array_size and array_size['variable_size'] is not None:
             variable = array_size['variable_size']
             variable_type = self.get_variable_type(variable, 1)
 
@@ -119,7 +119,7 @@ class ArrayAnalyzer:
         array_type = array['type']  # Get the array type from the declaration.
         array_size_tuple = array['size']  # Get the array size from the declaration.
 
-        if ('integer_size' in array_size_tuple and array_size_tuple['integer_size'] is not None):
+        if 'integer_size' in array_size_tuple and array_size_tuple['integer_size'] is not None:
             array_size = array_size_tuple['integer_size']
 
         for value in array['values']:
@@ -253,7 +253,80 @@ class ArrayAnalyzer:
 
         self.check_array_assign_index(assignment)  # Check if index is valid
 
-        pass
+        array_name = assignment['array']
+        self.check_arithmetic_types(array_name, assignment['expression'])  # Test the arithmetic expression.
+
+    def check_arithmetic_types(self, array_name, node):
+        """
+        Checks arithmetic assignment types in the AST node.
+        :param array_name: The array name to check type against.
+        :param node: The AST node to check.
+        """
+
+        if 'left' in node and node['left'] is not None:  # if it is not a left in the rights
+            if 'rights' in node and node['rights'] is not None:  # if it is the base left with rights
+                left_val = node['left']['left']['value']  # Get the left value
+                right_node = node['rights']  # Get the right node
+            else:  # if it is the base left without rights
+                left_val = node['left']['left']['value']  # Get the left value
+                right_node = node['left']['rights']  # Get the right node
+        else:  # if it is a left in the rights
+            left_val = node[0]['left']['value']  # Get the left value
+            right_node = node[0]['rights']  # Get the right node
+
+        if 'variable' in left_val and left_val['variable'] is not None:  # Check the left
+            self.check_arithmetic_variable_assignment_types(array_name, left_val)  # Check if variable assignment has correct type.
+        else:
+            self.check_arithmetic_value_assignment_types(array_name, left_val)  # Check if value assignment has correct type.
+        for right in right_node:  # Check the rights
+            if 'rights' in right and right is not None:  # If other right exist, we need to go deeper
+                self.check_arithmetic_types(array_name, right_node)
+            elif 'left' in right and right is not None:  # If no right but left exist, we hit the bottom
+                right_val = right['left']['value']
+                if 'variable' in right_val and right_val['variable'] is not None:
+                    self.check_arithmetic_variable_assignment_types(array_name, right_val)  # Check if variable assignment has correct type.
+                else:
+                    self.check_arithmetic_value_assignment_types(array_name, right_val)  # Check if value assignment has correct type.
+            else:  # If no other right is in the right node, we hit the bottom
+                right_val = right['value']  # Get the right value
+
+                if 'variable' in right_val and right_val['variable'] is not None:
+                    self.check_arithmetic_variable_assignment_types(array_name, right_val)  # Check if variable assignment has correct type.
+                else:
+                    self.check_arithmetic_value_assignment_types(array_name, right_val)  # Check if value assignment has correct type.
+
+    def check_arithmetic_value_assignment_types(self, array_name, assign_val):
+        """
+        Checks value assignment of a variable.
+        :param array_name: The array name to check type against.
+        :param assign_val: The value to check its type.
+        """
+
+        array = self.get_array(array_name,self.depth)
+        array_type = array[0]
+
+        [new_value, new_value_type] = self.get_value_and_type(assign_val)  # Get the new value and its type to be checked.
+
+        if new_value_type != array_type:
+            print_status("Assign type", Exception(
+                f"'Array {array_name}' has wrong type of assignment: '{new_value}' is not '{array_type}' "))  # throw error if types do not match
+
+    def check_arithmetic_variable_assignment_types(self, array_name, assign_var):
+        """
+        Checks variable assignment of a variable.
+        :param array_name: The array name to check type against.
+        :param assign_var: The variable to check its type.
+        """
+
+        array = self.get_array(array_name, self.depth)
+        array_type = array[0]
+
+        new_var_name = assign_var['variable']  # Get the variable name of the assigned variable.
+        new_var_type = self.get_variable_type(new_var_name, 1)
+
+        if new_var_type != array_type:
+            print_status("Assign var type", Exception(
+                f"'Array {array_name}' has wrong type of assignment : '{new_var_name}' is not '{array_type}', it is '{new_var_type}' "))  # throw error if types do not match
 
     def check_array_assign_index(self, assignment):
         """

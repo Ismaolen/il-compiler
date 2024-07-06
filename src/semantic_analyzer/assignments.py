@@ -176,31 +176,25 @@ class AssignmentsAnalyzer:
             right_node = node[0]['rights']  # Get the right node
 
         if 'variable' in left_val and left_val['variable'] is not None:  # Check the left
-            self.check_arithmetic_variable_assignment_types(var_name,
-                                                            left_val)  # Check if variable assignment has correct type.
+            self.check_arithmetic_variable_assignment_types(var_name, left_val)  # Check if variable assignment has correct type.
         else:
-            self.check_arithmetic_value_assignment_types(var_name,
-                                                         left_val)  # Check if value assignment has correct type.
+            self.check_arithmetic_value_assignment_types(var_name, left_val)  # Check if value assignment has correct type.
         for right in right_node:  # Check the rights
             if 'rights' in right and right is not None:  # If other right exist, we need to go deeper
                 self.check_arithmetic_types(var_name, right_node)
             elif 'left' in right and right is not None:  # If no right but left exist, we hit the bottom
                 right_val = right['left']['value']
                 if 'variable' in right_val and right_val['variable'] is not None:
-                    self.check_arithmetic_variable_assignment_types(var_name,
-                                                                    right_val)  # Check if variable assignment has correct type.
+                    self.check_arithmetic_variable_assignment_types(var_name, right_val)  # Check if variable assignment has correct type.
                 else:
-                    self.check_arithmetic_value_assignment_types(var_name,
-                                                                 right_val)  # Check if value assignment has correct type.
+                    self.check_arithmetic_value_assignment_types(var_name, right_val)  # Check if value assignment has correct type.
             else:  # If no other right is in the right node, we hit the bottom
                 right_val = right['value']  # Get the right value
 
                 if 'variable' in right_val and right_val['variable'] is not None:
-                    self.check_arithmetic_variable_assignment_types(var_name,
-                                                                    right_val)  # Check if variable assignment has correct type.
+                    self.check_arithmetic_variable_assignment_types(var_name, right_val)  # Check if variable assignment has correct type.
                 else:
-                    self.check_arithmetic_value_assignment_types(var_name,
-                                                                 right_val)  # Check if value assignment has correct type.
+                    self.check_arithmetic_value_assignment_types(var_name, right_val)  # Check if value assignment has correct type.
 
     def check_arithmetic_value_assignment_types(self, var_name, assign_val):
         """

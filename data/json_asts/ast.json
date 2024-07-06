@@ -22,6 +22,15 @@
                 },
                 {
                     "variable_declaration_with_single_value_initialization": {
+                        "name": "z",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 10
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
                         "name": "b",
                         "type": "boolean",
                         "value": {
@@ -67,18 +76,51 @@
                             "integer_index": 2
                         },
                         "value": {
-                            "variable": "b"
+                            "int_value": 8
                         }
                     }
                 },
                 {
-                    "array_single_value_assignment": {
-                        "array": "intarr",
-                        "index": {
-                            "integer_index": 2
-                        },
-                        "value": {
-                            "int_value": 8
+                    "assignment_with_arithmetic_operations": {
+                        "variable": "z",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "x"
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "+",
+                                "-"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 9
+                                        }
+                                    },
+                                    "ops": [
+                                        "*"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "value": {
+                                                "int_value": 99
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "y"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 },
@@ -92,18 +134,36 @@
                             "left": {
                                 "left": {
                                     "value": {
-                                        "int_value": 8
+                                        "variable": "x"
                                     }
                                 }
                             },
                             "ops": [
-                                "+"
+                                "+",
+                                "-"
                             ],
                             "rights": [
                                 {
                                     "left": {
                                         "value": {
-                                            "int_value": 8
+                                            "int_value": 9
+                                        }
+                                    },
+                                    "ops": [
+                                        "*"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "value": {
+                                                "int_value": 99
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "p"
                                         }
                                     }
                                 }

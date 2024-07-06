@@ -1,5 +1,6 @@
 x: integer = 3;
 y: integer = 10;
+z: integer = 10;
 b: boolean = true;
 
 intarr: array [5] integer = {1,2,3,4,5};
@@ -16,7 +17,7 @@ intarr: array [5] integer = {1,2,3,4,5};
 //intarr[2] = 'w'; // Wrong assign type
 //intarr[2] = p; // Variable does not exist
 intarr[2] = 8;
-intarr[2] = 8 + 8;
+intarr[2] = x + 9 * 99 - p; // Variable does not exist
 
 
 
