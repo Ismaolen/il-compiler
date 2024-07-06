@@ -31,7 +31,7 @@ def parser_init():
         const='examples/expresample.bminor',
         required=False,
         type=str,
-        default='examples/example.bminor'
+        default='examples/expresample.bminor'
     )
 
     parser.add_argument(
