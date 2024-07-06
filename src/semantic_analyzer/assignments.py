@@ -1,4 +1,5 @@
 from logger.logger import print_status
+from src.semantic_analyzer.arrays import ArrayAnalyzer
 
 
 class AssignmentsAnalyzer:
@@ -40,13 +41,22 @@ class AssignmentsAnalyzer:
 
         for assignment in node:
             if 'single_value_assignment' in assignment and assignment is not None:
-                self.check_single_assign_types(
-                    assignment['single_value_assignment'])  # Make sure that singular assignments are correct.
+                self.check_single_assign_types(assignment['single_value_assignment'])  # Make sure that singular assignments are correct.
                 continue
             elif 'assignment_with_arithmetic_operations' in assignment and assignment is not None:
-                self.check_arithmetic_assign_types(assignment[
-                                                       'assignment_with_arithmetic_operations'])  # Make sure that arithmetic assignments are correct.
+                self.check_arithmetic_assign_types(assignment['assignment_with_arithmetic_operations'])  # Make sure that arithmetic assignments are correct.
                 continue
+            elif 'array_single_value_assignment' in assignment and assignment is not None:
+                array_analyzer = ArrayAnalyzer()
+                array_analyzer.check_array_assign(assignment['array_single_value_assignment'], self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that singular array assignments are correct.
+                continue
+            elif 'array_assignment_with_arithmetic_operations' in assignment and assignment is not None:
+                array_analyzer = ArrayAnalyzer()
+                array_analyzer.check_array_arithmetic_assign(assignment['array_assignment_with_arithmetic_operations'], self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that arithmetic assignments are correct.
+                continue
+
+        array_analyzer = ArrayAnalyzer()
+        array_analyzer.remove_unscoped_arrays(self.depth)  # Remove scoped arrays
 
     def push_back_initialized_variable(self, var_name, dep, var_type):
         """

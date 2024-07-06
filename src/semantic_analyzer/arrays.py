@@ -67,7 +67,7 @@ class ArrayAnalyzer:
         if ('integer_size' in array_size and array_size['integer_size'] is not None):
             size = array_size['integer_size']
 
-            if size <= 0:
+            if int(size) <= 0:
                 print_status("Wrong array size", Exception(f"'{array_name}' has invalid size: '{size}' "))
         elif ('variable_size' in array_size and array_size['variable_size'] is not None):
             variable = array_size['variable_size']
@@ -118,6 +118,7 @@ class ArrayAnalyzer:
         array_name = array['name']  # Get the array name from the declaration.
         array_type = array['type']  # Get the array type from the declaration.
         array_size_tuple = array['size']  # Get the array size from the declaration.
+
         if ('integer_size' in array_size_tuple and array_size_tuple['integer_size'] is not None):
             array_size = array_size_tuple['integer_size']
 
@@ -199,7 +200,106 @@ class ArrayAnalyzer:
         if ArrayAnalyzer.initialized_arrays:
             ArrayAnalyzer.initialized_arrays = {key: value for key, value in ArrayAnalyzer.initialized_arrays.items() if key[1] <= depth - 1}
         if ArrayAnalyzer.uninitialized_arrays:
-            ArrayAnalyzer.uninitialized_arrays = {key: value for key, value in ArrayAnalyzer.uninitialized_arrays.items() if key[1] <= depth - 1}
+            ArrayAnalyzer.uninitialized_arrays = {key: value for key, value in ArrayAnalyzer.uninitialized_arrays.items() if key[1] <= depth - 1}\
+
+    def check_array_assign(self, assignment, initialized_variables, uninitialized_variables, depth):
+        """
+        Check array assignment to a single value
+        :param assignment: Assignment to check.
+        :param initialized_variables: Initialized variables to be used in assignments.
+        :param uninitialized_variables: Uninitialized variables to be assigned in assignments.
+        :param depth: Depth of the node.
+        """
+
+        self.initialized_variables = initialized_variables
+        self.uninitialized_variables = uninitialized_variables
+        self.depth = depth
+
+        self.check_array_assign_index(assignment)  # Check if index is valid
+
+        array_name = assignment['array']
+        array = self.get_array(array_name,self.depth)
+
+        assignment_variable_type = {}
+        array_type = array[0]
+
+        assign_value = assignment['value']
+
+        if 'variable' in assign_value and assign_value['variable'] is not None:
+            assignment_variable = assign_value['variable']
+            assignment_variable_type = self.get_variable_type(assignment_variable, 1)
+
+            if array_type != assignment_variable_type:
+                print_status("Assign type", Exception(
+                    f"'{array_name}' has wrong type of assignment value: '{assignment_variable}' is type '{assignment_variable_type}' and not '{array_type}' "))
+        else:
+            [assignment_variable_value, assignment_variable_type] = self.get_value_and_type(assign_value)
+            if array_type != assignment_variable_type:
+                print_status("Assign type", Exception(
+                    f"'{array_name}' has wrong type of assignment value: '{assignment_variable_value}' is type '{assignment_variable_type}' and not '{array_type}' "))
+
+    def check_array_arithmetic_assign(self, assignment, initialized_variables, uninitialized_variables, depth):
+        """
+        Check array assignment to an arithmetic expression
+        :param assignment: Assignment to check.
+        :param initialized_variables: Initialized variables to be used in assignments.
+        :param uninitialized_variables: Uninitialized variables to be assigned in assignments.
+        :param depth: Depth of the node.
+        """
+
+        self.initialized_variables = initialized_variables
+        self.uninitialized_variables = uninitialized_variables
+        self.depth = depth
+
+        self.check_array_assign_index(assignment)  # Check if index is valid
+
+        pass
+
+    def check_array_assign_index(self, assignment):
+        """
+        Check array assignment index validity.
+        :param assignment: Assignment to check.
+        """
+
+        array_name = assignment['array']
+        array = self.get_array(array_name,self.depth)
+
+        if 'variable_index' in assignment['index'] and assignment['index']['variable_index'] is not None:
+            assignment_variable = assignment['index']['variable_index']
+            assignment_variable_type = self.get_variable_type(assignment_variable, 1)
+
+            if assignment_variable_type != 'integer':
+                print_status("Array assignment index", Exception(
+                    f"Assignment of index for array '{array_name}' is invalid: '{assignment_variable}' is type  '{assignment_variable_type}' "))
+
+        elif 'integer_index' in assignment['index'] and assignment['index']['integer_index'] is not None:
+            assignment_index = assignment['index']['integer_index']
+            array_size = array[1]
+
+            if isinstance(array_size, dict) and 'integer_size' in array_size and array_size['integer_size'] is not None:
+                array_int_size = array_size['integer_size']
+                if assignment_index <= 0 or assignment_index > array_int_size:
+                    print_status("Array assignment index", Exception(
+                        f"Assignment of index '{assignment_index}' is invalid: Array '{array_name}' only has size of '{array_int_size}' "))
+
+    def get_array(self, array_name, depth):
+        """
+        Get an array from its name and depth.
+        :param array_name: Name of the array.
+        :param depth: Depth of the node.
+        """
+
+        var_type = 'none'  # Variable type to be returned.
+
+        for dep in range(self.depth, -1, -1):
+            if (array_name, dep) in ArrayAnalyzer.uninitialized_arrays:
+                var_type = ArrayAnalyzer.uninitialized_arrays[(array_name, dep)]
+                return var_type
+            elif (array_name, dep) in ArrayAnalyzer.initialized_arrays:
+                var_type = ArrayAnalyzer.initialized_arrays[(array_name, dep)]
+                return var_type
+
+        print_status("Undefined", Exception(f"Array '{array_name}' does not exist, thus cannot be used to assign a value to"))  # throw error if array does not exist
 
 
 ArrayAnalyzer.initialized_arrays = {}

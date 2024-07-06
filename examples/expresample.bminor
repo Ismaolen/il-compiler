@@ -1,8 +1,23 @@
-x: integer = 5;
+x: integer = 3;
 y: integer = 10;
+b: boolean = true;
 
-intarr0: array [5] integer;
-intarr1: array [x] integer;
+intarr: array [5] integer = {1,2,3,4,5};
+
+//if( b )
+//{
+//   intar[x] = 8; // Array does not exist
+//}
+
+//intar[x] = 8; // Array does not exist
+//intarr[b] = 8; // Wrong index type
+//intarr[6] = 8; // Invalid index
+//intarr[2] = b; // Wrong assign type
+//intarr[2] = 'w'; // Wrong assign type
+//intarr[2] = p; // Variable does not exist
+intarr[2] = 8;
+intarr[2] = 8 + 8;
+
 
 
 //if( y )

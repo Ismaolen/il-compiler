@@ -7,7 +7,7 @@
                         "name": "x",
                         "type": "integer",
                         "value": {
-                            "int_value": 5
+                            "int_value": 3
                         }
                     }
                 },
@@ -21,23 +21,83 @@
                     }
                 },
                 {
-                    "array_declaration_without_initialization": {
-                        "name": "intarr0",
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "b",
+                        "type": "boolean",
+                        "value": {
+                            "boolean_value": "true"
+                        }
+                    }
+                },
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "intarr",
                         "art": "array",
                         "size": {
                             "integer_size": 5
                         },
-                        "type": "integer"
+                        "type": "integer",
+                        "values": [
+                            {
+                                "int_value": 1
+                            },
+                            {
+                                "int_value": 2
+                            },
+                            {
+                                "int_value": 3
+                            },
+                            {
+                                "int_value": 4
+                            },
+                            {
+                                "int_value": 5
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "Assignments": [
+                {
+                    "array_single_value_assignment": {
+                        "array": "intarr",
+                        "index": {
+                            "integer_index": 2
+                        },
+                        "value": {
+                            "int_value": 8
+                        }
                     }
                 },
                 {
-                    "array_declaration_without_initialization": {
-                        "name": "intarr1",
-                        "art": "array",
-                        "size": {
-                            "variable_size": "x"
+                    "array_assignment_with_arithmetic_operations": {
+                        "array": "intarr",
+                        "index": {
+                            "integer_index": 2
                         },
-                        "type": "integer"
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "int_value": 8
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 8
+                                        }
+                                    }
+                                }
+                            ]
+                        }
                     }
                 }
             ]

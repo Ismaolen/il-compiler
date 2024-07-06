@@ -173,7 +173,7 @@ Throws the following error:
 'res' has an assignment error: Division by zero
 ```
 
-## 8) Check for right array declarations, so that the type fits the assign value types
+## 8) Check for correct array declarations, so that the type fits the assign value types
 For example :
 ```c
 intarray: array [5] integer = {1,2,"hi",4,5};
@@ -206,7 +206,21 @@ Throws the following error:
 'intarray' has invalid size: '0' 
 ```
 
-## 10) Check for correct types of the condition of if-statements and while-loops
+## 10) Check for correct array assignments
+For example :
+```c
+b: boolean = true;
+intarray: array [5] integer = {1,2,3,4,5};
+
+intarray[2] = b;
+```
+Throws the following error:
+
+```Bash
+'intarray' has wrong type of assignment value: 'b' is type 'boolean' and not 'integer'
+```
+
+## 11) Check for correct types of the condition of if-statements and while-loops
 Conditions with multiple expressions:
 For example :
 ```c
@@ -240,7 +254,7 @@ Throws the following error:
 If-Statement: 'y' doesn't have booelan-type: Type is 'integer' 
 ```
 
-## 11) Check for correctness of the body of if-statements and while-loops
+## 12) Check for correctness of the body of if-statements and while-loops
 Those checks involve the same checks as above.
 
 # Testing
