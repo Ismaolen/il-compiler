@@ -1,0 +1,1 @@
+smonths: array [3] string = {"January","February","March"};

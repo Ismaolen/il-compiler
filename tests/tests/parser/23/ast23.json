@@ -1,0 +1,145 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "y",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 100
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "x",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "Statements": [
+                {
+                    "Decision_Making_Control_Statements": {
+                        "If_else_statement": {
+                            "if_body_curly_braces": {
+                                "condition": {
+                                    "left": [
+                                        {
+                                            "left": [
+                                                {
+                                                    "left": [
+                                                        {
+                                                            "left": [
+                                                                {
+                                                                    "left": [
+                                                                        {
+                                                                            "left": [
+                                                                                {
+                                                                                    "condition": {
+                                                                                        "left": [
+                                                                                            {
+                                                                                                "left": [
+                                                                                                    {
+                                                                                                        "left": [
+                                                                                                            {
+                                                                                                                "left": [
+                                                                                                                    {
+                                                                                                                        "left": [
+                                                                                                                            {
+                                                                                                                                "left": [
+                                                                                                                                    {
+                                                                                                                                        "value": {
+                                                                                                                                            "variable": "x"
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                ]
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "left": [
+                                                                                                                    {
+                                                                                                                        "left": [
+                                                                                                                            {
+                                                                                                                                "left": [
+                                                                                                                                    {
+                                                                                                                                        "value": {
+                                                                                                                                            "variable": "y"
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                ]
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "operator": [
+                                                                                                            "=="
+                                                                                                        ]
+                                                                                                    }
+                                                                                                ]
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "body": [
+                                    {
+                                        "Declarations": [
+                                            {
+                                                "variable_declaration_with_single_value_initialization": {
+                                                    "name": "x",
+                                                    "type": "integer",
+                                                    "value": {
+                                                        "int_value": 100
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            "else_body_curly_braces": {
+                                "body": [
+                                    {
+                                        "Declarations": [
+                                            {
+                                                "variable_declaration_with_single_value_initialization": {
+                                                    "name": "x",
+                                                    "type": "integer",
+                                                    "value": {
+                                                        "int_value": 101
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

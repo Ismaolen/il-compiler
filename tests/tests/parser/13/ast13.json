@@ -1,0 +1,29 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "cmonths",
+                        "art": "array",
+                        "size": {
+                            "integer_size": 3
+                        },
+                        "type": "char",
+                        "values": [
+                            {
+                                "char_value": "'J'"
+                            },
+                            {
+                                "char_value": "'F'"
+                            },
+                            {
+                                "char_value": "'M'"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

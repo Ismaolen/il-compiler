@@ -28,10 +28,10 @@ def parser_init():
         action="store",
         dest="in_file",
         nargs='?',
-        const='examples/expresample.bminor',
+        const='examples/json.bminor',
         required=False,
         type=str,
-        default='examples/expresample.bminor'
+        default='examples/json.bminor'
     )
 
     parser.add_argument(
@@ -79,8 +79,15 @@ def main(in_file: str, out_file: str, log_level: int, parser_test: bool):
 
     # Path details
     grammar_path = 'grammar/bminor.tx'
+
     source_code_path = in_file
-    ast_output_path = 'data/json_asts/ast.json'
+
+    ast_output_path = ''
+    if parser_test:  # If parser test is running, output_file describes ast output path
+        ast_output_path = out_file
+    else:
+        ast_output_path = 'data/json_asts/ast.json'
+
     sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
     assembly_output_path = out_file
 

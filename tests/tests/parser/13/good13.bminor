@@ -1,0 +1,1 @@
+cmonths: array [3] char = {'J','F','M'};

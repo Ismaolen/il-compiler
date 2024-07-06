@@ -1,0 +1,8 @@
+if( ( 1 == 1 ) )
+{
+    x: integer = 100;
+}
+else
+{
+	x: integer = 101;
+}
