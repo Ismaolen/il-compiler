@@ -1,2 +1,2 @@
 // doesn't support floating point
-50006.0050;
+double: int = 50006.0050;

@@ -1,3 +1,0 @@
-/* Type of return statement must match return type of function. */
-
-return 'c';

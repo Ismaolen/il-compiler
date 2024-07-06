@@ -1,5 +1,5 @@
 // basic data types
-" the quote is unmatched
+str: string = " the quote is unmatched;
 
 
 

@@ -1,12 +1,23 @@
 //solved if else works
 
-x:integer = 5;
+x: integer = 5;
+
 if( 4 < 5 )
+{
 	if( 10 < 20 )
+	{
 		if( 4 < 5 )
+		{
 			print "helloo\n";
+		}
 		else
+		{
 			print "hello\n";
+		}
+	}
 	else
+	{
 		print "goodbye";
+	}
+}
 

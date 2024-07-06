@@ -4,12 +4,12 @@
 r: integer;
 b: boolean;
 
-	// Parens required
+// Parens required
 r = (x+y)/z;
 r = x+(y+z);
 b = (true||false) && (false||true);
 
-	// Parens not required
+// Parens not required
 r = x+(y/z);
 r = (x+y)+z;
 b = (x+y) < (x+z);

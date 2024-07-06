@@ -1,5 +1,5 @@
 /* Unbalanced parentheses */
 
 
-return (x*(x+5);
+x: integer = ( 3 * ( 3 + 5);
 

@@ -1,4 +1,4 @@
-/* Print statement must separate elemnts with a comma */
+/* Print statement must separate elements with a comma */
 
 
 print x y z;

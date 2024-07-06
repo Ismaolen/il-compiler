@@ -1,4 +1,5 @@
-// test comparotors and boolean logic
+// test comparators and boolean logic
+
 if (a | b)
 {
 	print " a || b is true";

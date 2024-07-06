@@ -1,6 +1,6 @@
 /* Check for invalid type inside of boolean expression. */
 
-y:integer = 10;
+y: integer = 10;
 
 
 if(y > 5 && 'a' || true)

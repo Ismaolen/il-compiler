@@ -1,9 +1,0 @@
-/* Assign an integer expression to local variable. */
-
-x: integer = 5;
-y: integer = 10;
-
-x:integer = y * 10 + 15;
-
-
-

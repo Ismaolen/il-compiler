@@ -12,6 +12,7 @@ y: integer = 10;
 		x: integer = 5;
 		y: integer = 10;
 	}
+
 	y = x + y;
 }
 

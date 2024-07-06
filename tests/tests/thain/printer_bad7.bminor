@@ -1,4 +1,4 @@
 /* No invalid seqeuences of operators */
 
-return x + * 5 * - 7;
+x: integer = 6 + * 5 * - 7;
 

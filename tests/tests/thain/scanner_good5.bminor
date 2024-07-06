@@ -1,6 +1,6 @@
-"This is a string"
-"Notre \n Dame"
-" "
-" string with numbers 3213"
-"String with @@ works in the program"
-""
+str1: string = "This is a string"
+str2: string = "Notre \n Dame";
+str3: string = " ";
+str4: string = " string with numbers 3213";
+str5: string = "String with @@ works in the program";
+str6: string = "";

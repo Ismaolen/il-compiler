@@ -4,6 +4,7 @@ if( 10 < 20 )
 	print "hi";
 else
 	print "hello";
+
 if( 10 < 20 )
 {
 	print "hi";

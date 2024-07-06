@@ -1,10 +1,9 @@
 // produces correct precedence of operations
 
-x:integer = 5;
-y:integer = 4;
-if(true || false && true)
+x: integer = 5;
+
+if( true || false && true)
 {
 	x = 6;
-	
 }
 

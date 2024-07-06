@@ -1,14 +1,14 @@
 // test else without a if to match it
-x:integer;
+x: integer;
 
-if(x < 5)
+if( x < 5 )
 {
-	x++;
+	x = x + 1;
 }
 else
 {
-	x++;
-	x--;
+	x = x + 1;
+	x = x - 1;
 }
 		
 else 

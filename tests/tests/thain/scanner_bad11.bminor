@@ -3,6 +3,5 @@ A string should not contain a literal newline,
 but use backslash-n instead.
 */
 
-"invalid
-
-string"
+str: string = "invalid
+string";
