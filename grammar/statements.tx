@@ -118,3 +118,10 @@ Jump_statements:
 ;
 */
 
+While_Loop:
+    'while' '(' condition=Condition ')'
+    '{'
+    body*=Declarations_or_Assignment
+    '}'
+;
+

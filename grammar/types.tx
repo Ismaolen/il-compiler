@@ -24,6 +24,10 @@ Index:
     integer_index=zero_or_int | variable_index=variable_or_none
 ;
 
+IndexedAccess:
+ array=variable_or_none '[' (index=zero_or_int | variable=variable_or_none) ']'
+;
+
 string_or_empty_string:
 /""/ | STRING
 ;
@@ -93,7 +97,5 @@ Print_Literal:
  int_value=zero_or_int | char_value=char_or_none | str_value=string_or_empty_string | variable=variable_or_none
 ;
 
-IndexedAccess:
- array=variable_or_none '[' index=INT ']'
-;
+
 

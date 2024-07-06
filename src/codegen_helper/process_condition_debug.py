@@ -1,443 +1,9 @@
-from typing import Counter
-
-ast = {
-    "condition": {
-        "left": [
-            {
-                "left": [
-                    {
-                        "left": [
-                            {
-                                "left": [
-                                    {
-                                        "left": [
-                                            {
-                                                "left": [
-                                                    {
-                                                        "value": {
-                                                            "variable": "x"
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            },
-                            {
-                                "left": [
-                                    {
-                                        "left": [
-                                            {
-                                                "left": [
-                                                    {
-                                                        "value": {
-                                                            "int_value": 5
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            }
-                        ],
-                        "operator": [
-                            "=="
-                        ]
-                    },
-                    {
-                        "left": [
-                            {
-                                "left": [
-                                    {
-                                        "left": [
-                                            {
-                                                "left": [
-                                                    {
-                                                        "value": {
-                                                            "variable": "y"
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            },
-                            {
-                                "left": [
-                                    {
-                                        "left": [
-                                            {
-                                                "left": [
-                                                    {
-                                                        "value": {
-                                                            "int_value": 5
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            }
-                        ],
-                        "operator": [
-                            "!="
-                        ]
-                    },
-                    {
-                        "left": [
-                            {
-                                "left": [
-                                    {
-                                        "left": [
-                                            {
-                                                "left": [
-                                                    {
-                                                        "condition": {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "left": [
-                                                                                        {
-                                                                                            "left": [
-                                                                                                {
-                                                                                                    "left": [
-                                                                                                        {
-                                                                                                            "value": {
-                                                                                                                "variable": "boolean_value"
-                                                                                                            }
-                                                                                                        }
-                                                                                                    ]
-                                                                                                }
-                                                                                            ]
-                                                                                        }
-                                                                                    ]
-                                                                                },
-                                                                                {
-                                                                                    "left": [
-                                                                                        {
-                                                                                            "left": [
-                                                                                                {
-                                                                                                    "left": [
-                                                                                                        {
-                                                                                                            "value": {
-                                                                                                                "boolean_value": "true"
-                                                                                                            }
-                                                                                                        }
-                                                                                                    ]
-                                                                                                }
-                                                                                            ]
-                                                                                        }
-                                                                                    ]
-                                                                                }
-                                                                            ],
-                                                                            "operator": [
-                                                                                "=="
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "left": [
-                            {
-                                "left": [
-                                    {
-                                        "left": [
-                                            {
-                                                "left": [
-                                                    {
-                                                        "value": {
-                                                            "array": "a_1_to_5",
-                                                            "index": 2
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        "left": [
-                                            {
-                                                "left": [
-                                                    {
-                                                        "value": {
-                                                            "int_value": 2
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ],
-                                "operator": [
-                                    ">"
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "operator": [
-                    "&&",
-                    "&&",
-                    "&&"
-                ]
-            },
-            {
-                "left": [
-                    {
-                        "left": [
-                            {
-                                "left": [
-                                    {
-                                        "left": [
-                                            {
-                                                "left": [
-                                                    {
-                                                        "condition": {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "left": [
-                                                                                        {
-                                                                                            "left": [
-                                                                                                {
-                                                                                                    "left": [
-                                                                                                        {
-                                                                                                            "value": {
-                                                                                                                "variable": "boolean_value"
-                                                                                                            }
-                                                                                                        }
-                                                                                                    ]
-                                                                                                }
-                                                                                            ]
-                                                                                        }
-                                                                                    ]
-                                                                                },
-                                                                                {
-                                                                                    "left": [
-                                                                                        {
-                                                                                            "left": [
-                                                                                                {
-                                                                                                    "left": [
-                                                                                                        {
-                                                                                                            "value": {
-                                                                                                                "boolean_value": "true"
-                                                                                                            }
-                                                                                                        }
-                                                                                                    ]
-                                                                                                }
-                                                                                            ]
-                                                                                        }
-                                                                                    ]
-                                                                                }
-                                                                            ],
-                                                                            "operator": [
-                                                                                "!="
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ]
-            }
-        ],
-        "operator": [
-            "||"
-        ]
-    }
-}
-
-from dataclasses import dataclass
-
-
-@dataclass
-class Value:
-    variable: str = None
-    int_value: int = None
-    boolean_value: bool = None
-    char_value: str = None
-    str_value: str = None
-    array_name: str = None
-    array_index: int = None
-
-    def __repr__(self):
-        attrs = []
-        if self.variable is not None:
-            attrs.append(f"variable='{self.variable}'")
-        if self.int_value is not None:
-            attrs.append(f"int_value={self.int_value}")
-        if self.boolean_value is not None:
-            attrs.append(f"boolean_value={self.boolean_value}")
-        if self.char_value is not None:
-            attrs.append(f"char_value='{self.char_value}'")
-        if self.str_value is not None:
-            attrs.append(f"str_value='{self.str_value}'")
-        if self.array_name is not None:
-            # index_part = f"{self.array_index}" if self.array_index is not None else ""
-            attrs.append(f"array='{self.array_name}', array_index={self.array_index}")
-        return f"Value({', '.join(attrs)})"
-
-
-@dataclass
-class BinaryOperation:
-    left: any
-    operator: str
-    right: any
-
-
-@dataclass
-class LogicalOperation:
-    left: any
-    operator: str
-    right: any
-
-
-@dataclass
-class UnaryOperation:
-    operator: str
-    operand: any
-
-
-@dataclass
-class ArithmeticOperation:
-    left: any
-    operator: str
-    right: any
-
-
-@dataclass
-class RelationalOperation:
-    left: any
-    operator: str
-    right: any
-
-
-def traverse(node):
-    if 'condition' in node:
-        expression = traverse(node['condition'])
-        # Handhabung von 'logical' Operatoren auf der aktuellen Ebene, nachdem der Unterbaum verarbeitet wurde
-        if 'logical' in node:
-            # TODO Case !boolean is not supported for now
-            return UnaryOperation(operator=node['logical'], operand=expression)
-        return expression
-    if 'value' in node:
-        value_info = node['value']
-        if 'array' in value_info:
-            return Value(array_name=value_info['array'], array_index=value_info.get('index'))
-        else:
-            # Properly unpack with the correct keys
-            return Value(**{k: v for k, v in value_info.items() if v is not None})
-
-    left_expressions = []
-    if 'left' in node:
-        for child in node['left']:
-            result = traverse(child)
-            if result:
-                left_expressions.append(result)
-
-    if 'operator' in node and left_expressions:
-        result_expression = left_expressions[0]
-        for i in range(1, len(left_expressions)):
-            current_operator = node['operator'][i - 1]
-            if current_operator in ['&&', '||']:
-                result_expression = LogicalOperation(
-                    left=result_expression,
-                    operator=current_operator,
-                    right=left_expressions[i]
-                )
-            elif current_operator in ['==', '!=', '<', '<=', '>', '>=']:
-                result_expression = RelationalOperation(
-                    left=result_expression,
-                    operator=current_operator,
-                    right=left_expressions[i]
-                )
-            elif current_operator in ['+', '-', '*', '/', '%']:
-                result_expression = ArithmeticOperation(
-                    left=result_expression,
-                    operator=current_operator,
-                    right=left_expressions[i]
-                )
-        return result_expression
-    elif left_expressions:
-        return left_expressions[0]  # If there's only one expression, return it directly.
-
-    return None  # Return None if there's no relevant structure found.
-
-
-# Beispiel zur Nutzung der verbesserten Funktion
-# structured_data = traverse(ast)
-# print(structured_data)
-
 boolean_value = {
     'true': '1',
     'false': '0'
 }
 
-
-def process_value(expression: Value, indent: str, register: str):
-    print(f"{indent}{expression}")
-    if expression.variable is not None:
-        print(f"{indent} mov {register}, [{expression.variable}]\n")
-    elif expression.int_value is not None:
-        print(f"{indent} mov {register}, {expression.int_value}\n")
-    elif expression.char_value is not None:
-        print(f"{indent} mov {register}, {expression.char_value}\n")
-    elif expression.str_value is not None:
-        print(f"{indent} mov {register}, {expression.str_value}\n")
-    elif expression.boolean_value is not None:
-        print(f"{indent} mov {register}, {boolean_value[expression.boolean_value]}")
-    elif expression.array_index is not None:
-        print(f"{indent} mov {register}, [{expression.array_name} + {expression.array_index} * 8]\n")
-
-
-def process_values(expression: Value, indent: str, register: str) -> str:
-    assembly_code = ""
-    if expression.variable is not None:
-        assembly_code += f"{indent} mov {register}, [{expression.variable}]"
-    elif expression.int_value is not None:
-        assembly_code += f"{indent} mov {register}, {expression.int_value}"
-    elif expression.char_value is not None:
-        assembly_code += f"{indent} mov {register}, {expression.char_value}"
-    elif expression.str_value is not None:
-        assembly_code += f"{indent} mov {register}, {expression.str_value}"
-    elif expression.boolean_value is not None:
-        assembly_code += f"{indent} mov {register}, {boolean_value[expression.boolean_value]}"
-    elif expression.array_index is not None and expression.array_name is not None:
-        assembly_code += f"{indent} mov {register}, [{expression.array_name} + {expression.array_index} * 8]"
-    return assembly_code
-
-
-
+'''
 def process_conditions(expression, label_body="IF_BODY_0", label_end="IF_END_0"):
     label_counter = 0
     assembly_outputs = []
@@ -553,26 +119,11 @@ def process_conditions(expression, label_body="IF_BODY_0", label_end="IF_END_0")
     #print("\n\n\n\n")
     exit(0)
     process_and(expression)
-
+'''
 # process_conditions(structured_data)
 
-'''
-if 'value' in node:
-    value_info = node['value']
-    # Erweitern Sie diese Logik um die Array-Verarbeitung
-    if 'variable' in value_info:
-        return Value(variable=value_info['variable'])
-    elif 'int_value' in value_info:
-        return Value(int_value=value_info['int_value'])
-    elif 'boolean_value' in value_info:
-        return Value(boolean_value=value_info['boolean_value'])
-    elif 'char_value' in value_info:
-        return Value(char_value=value_info['char_value'])
-    elif 'str_value' in value_info:
-        return Value(str_value=value_info['str_value'])
-    elif 'array' in value_info:
-        return Value(array_name=value_info['array'], array_index=value_info.get('index'))
-'''
+
+
 
 
 def process_condition1(expression, label_end="IF_END_0"):
@@ -906,27 +457,59 @@ def process_condition4(expression, label_body="IF_BODY_0", label_end="IF_END_0",
     return "\n".join(assembly_code)
 
 
-# Helper dictionaries for jump commands and comparison codes
-comparison_code = {
-    '==': 'je',
-    '!=': 'jne',
-    '<': 'jl',
-    '>': 'jg',
-    '<=': 'jle',
-    '>=': 'jge'
-}
-comparison_code_revers = {
-    '==': 'jne',
-    '!=': 'je',
-    '<': 'jg',
-    '>': 'jl',
-    '<=': 'jge',
-    '>=': 'jle'
-}
 
+
+# Function which count the number of list in list
+def countList1(lst):
+    """
+    https://www.geeksforgeeks.org/python-program-to-count-number-of-lists-in-a-list-of-lists/
+    :param lst:
+    :return:
+    """
+    return reduce(lambda a, b : a + 1 if isinstance(b, list) else a, lst, 0)
+
+
+
+def get_jump_instruction1(operator, end_label):
+    # Liefert die passende Sprunganweisung basierend auf dem Operator
+    return {
+        '==': f'jne {end_label}',  # Springe, wenn nicht gleich
+        '!=': f'je {end_label}',  # Springe, wenn gleich
+        '<': f'jge {end_label}',  # Springe, wenn nicht kleiner
+        '>': f'jle {end_label}',  # Springe, wenn nicht größer
+        '<=': f'jg {end_label}',  # Springe, wenn größer
+        '>=': f'jl {end_label}',  # Springe, wenn kleiner
+        '&&': f'je {end_label}',  # Springe bei Wahrheit (linker Operand wahr und rechter wird überprüft)
+        '||': f'jne {end_label}'  # Springe, wenn einer der Operanden wahr ist
+    }.get(operator, f'jmp {end_label}')
+
+
+def process_condition1(condition, end_label, assembly_code):
+    # Den Schlüssel und den Wert aus dem Operators-Dictionary holen
+    operator_key, operator_value = next(iter(condition["Operators"].items()))
+
+    assembly_code.append(f'    mov rax, [{condition["value1"]["variable"]}]')
+    assembly_code.append(f'    mov rbx, [{condition["value2"]["variable"]}]')
+    assembly_code.append(f'    cmp rax, rbx')
+
+    # Verarbeiten Sie den Operator dynamisch
+    if operator_value == "==":
+        assembly_code.append(f'    jne {end_label} # Springt, wenn Bedingung NICHT erfüllt ist')
+    elif operator_value == "!=":
+        assembly_code.append(f'    je {end_label} # Springt, wenn Bedingung NICHT erfüllt ist')
+
+    # Erweitern Sie diese Logik um weitere Vergleichsoperatoren
+    # Beispiel für 'größer als'
+    elif operator_value == ">":
+        assembly_code.append(f'    jle {end_label} # Springt, wenn Bedingung NICHT erfüllt ist')
+    elif operator_value == "<":
+        assembly_code.append(f'    jge {end_label} # Springt, wenn Bedingung NICHT erfüllt ist')
 # Example structured data from your description
 # assembly_output = process_condition4(structured_data, "IF_END_0")
 # print(assembly_output)
+
+
+
 
 '''
 elif isinstance(expr, LogicalOperation):
@@ -998,12 +581,5 @@ else_start_0:
     call print_string
 
 else_end_0:
-
-
-
-
-
-
-
 
 '''
