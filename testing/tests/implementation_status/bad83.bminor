@@ -1,0 +1,3 @@
+intarr: array [5] integer = {1,2,3,4,5};
+
+intar[3] = true;

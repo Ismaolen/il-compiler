@@ -1,0 +1,5 @@
+x: integer = 3;
+
+intarr: array [5] integer = {1,2,3,4,5};
+
+intar[x] = x + 9 * 99 - 11;

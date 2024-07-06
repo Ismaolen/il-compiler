@@ -1,0 +1,5 @@
+b: boolean = true;
+
+intarr: array [5] integer = {1,2,3,4,5};
+
+intar[b] = 8;
