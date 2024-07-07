@@ -253,7 +253,34 @@ Throws the following error:
 If-Statement: 'y' doesn't have booelan-type: Type is 'integer' 
 ```
 
-## 12) Check for correctness of the body of if-statements and while-loops
+## 12) Check for correct types in print-statements
+Non-printable variables:
+For example :
+```c
+intarray: array [3] integer = {1,2,3};
+
+print intarray[p], "\n";
+```
+Throws the following error:
+
+```Bash
+Variable 'p' does not exist, thus cannot be used for printing
+```
+
+Wrong indexing of arrays to be printed:
+For example :
+```c
+intarray: array [3] integer = {1,2,3};
+
+print intarray[4];
+```
+Throws the following error:
+
+```Bash
+Printing index of array 'intarray' has invalid index: '4' 
+```
+
+## 13) Check for correctness of the body of if-statements and while-loops
 Those checks involve the same checks as above.
 
 # Testing

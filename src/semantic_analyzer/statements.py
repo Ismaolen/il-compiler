@@ -113,7 +113,7 @@ class StatementsAnalyzer:
         :param condition: The condition to check.
         :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
         """
-        
+
         single_condition = condition['left'][0]
 
         while 'left' in single_condition and single_condition['left'] is not None:
