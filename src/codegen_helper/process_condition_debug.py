@@ -1,3 +1,148 @@
+def process_conditions1(self, expression, label_body="IF_BODY_0", label_end="IF_END_0"):
+    label_counter = 0
+    assembly_outputs = []
+
+    def process_or(expression, depth=0, register='rax', or_label=None):
+        nonlocal label_counter
+        indent = '    ' * depth
+
+        # elif isinstance(expression, BinaryOperation):
+        #    print(f"{indent}BinaryOperation(operator='{expression.operator}')")
+        #    process_or(expression.left, depth + 1, register='rax')
+        #    process_or(expression.right, depth + 1, register='rbx')
+
+        if isinstance(expression, LogicalOperation):
+            or_label_id = ""
+
+            # print(expression)
+            if expression.operator == '||':
+                # print(expression.operator)
+                print(f"{indent}LogicalOperation(operator='{expression.operator}')")
+                label_counter += 1
+                or_label_id = f"or_label_{label_counter}"
+                # print(f"{indent}{or_label_id}'")
+                if isinstance(expression.left, Value):
+                    # process_or(expression.left, depth + 1)
+                    # print(f"{indent * (depth + 1)} {expression.left}")
+                    print(f"{indent * (depth + 1)} label_{label_counter}:")
+                    print(f"{indent * (depth + 1)} movzx rax, byte ptr [{expression.left.variable}]")
+                    print(f"{indent * (depth + 1)} test rax, rax ")
+                    print(
+                        f"{indent * (depth + 1)} jnz {label_body}\t# Springt zur if-body wenn boolean_value Wahr ist")
+                    print(f"{indent * (depth + 1)} jmp label_{label_counter}\t# sonst Springe zu nächsten Or_label")
+                else:
+                    print(f"{indent * (depth + 1)}", expression.left)
+                    print(f"{indent}{expression.left.operator}")
+                    process_or(expression.left, depth + 1, or_label=label_counter)
+
+                if isinstance(expression.right, Value):
+                    # print(f"{indent * (depth + 1)}", expression.right)
+                    # process_or(expression.right, depth + 1)
+                    print(f"{indent * (depth + 1)} label_{label_counter}:")
+                    print(f"{indent * (depth + 1)} movzx rax, byte ptr [{expression.right.variable}]")
+                    print(f"{indent * (depth + 1)} test rax, rax")
+                    print(
+                        f"{indent * (depth + 1)} jnz {label_body}\t# Springt zur if-body wenn boolean_value Wahr ist")
+                    print(f"{indent * (depth + 1)} jmp label_{label_counter}\t# sonst Springe zu nächsten Or")
+                else:
+                    print(f"{indent * (depth + 1)}", expression.right)
+                    print(f"{indent}{expression.right.operator}")
+                    process_or(expression.right, depth + 1, or_label=or_label_id)
+
+                # print(f"{indent}{label_counter}")
+
+        elif isinstance(expression, Value):
+            process_value(expression, indent, register)
+
+        elif isinstance(expression, UnaryOperation):
+
+            print(f"{indent}UnaryOperation(operator='{expression.operator}')")
+            print(f"{indent}label_{label_counter}:")
+
+            # process_or(expression.operand, depth + 1)
+            print(f"{indent * (depth + 1)} movzx rax, byte ptr [{expression.operand.variable}]")
+            print(f"{indent * (depth + 1)} test rax, rax")
+            print(f"{indent * (depth + 1)} jz {label_body} # Springt zur label_body, wenn boolean False ist")
+            print(f"{indent * (depth + 1)} jmp label_{label_counter}")
+            # process_or(expression.operand, depth + 1)
+
+        elif isinstance(expression, ArithmeticOperation):
+            print(f"{indent}ArithmeticOperation(operator='{expression.operator}')")
+            process_or(expression.left, depth + 1, register='rax')
+            process_or(expression.right, depth + 1, register='rbx')
+        elif isinstance(expression, RelationalOperation):
+            print(f"{indent}RelationalOperation(operator='{expression.operator}')")
+            print(f"{indent}label_{label_counter}:")
+            process_or(expression.left, depth + 1, register='rax')
+            process_or(expression.right, depth + 1, register='rbx')
+            print(f"{indent} cmp rax, rbx")
+            print(f"{indent} jne {label_body}")
+            print(f"{indent} jmp label_{label_counter}")
+
+    def process_and(expression, depth=0, register='rax', or_label='default'):
+        # nonlocal or_label_id
+        nonlocal label_counter
+        indent = '    ' * depth
+        if isinstance(expression, Value):
+            process_value(expression, indent, register)
+
+        elif isinstance(expression, BinaryOperation):
+            print(f"{indent}BinaryOperation(operator='{expression.operator}')")
+            process_and(expression.left, depth + 1, register='rax')
+            process_and(expression.right, depth + 1, register='rbx')
+
+        elif isinstance(expression, LogicalOperation):
+            or_label_id = ""
+            # if expression.operator == '||':
+            # print(f"{indent}LogicalOperation(operator='{expression.operator}')")
+            #    label_counter += 1
+            #    or_label_id = f"or_label_{label_counter}"
+            # print(f"{indent}{or_label_id}'")
+            #    process_and(expression.left, depth + 1, or_label=or_label_id)
+            # print(f"{indent}{or_label_id}'")
+            #    process_and(expression.right, depth + 1, or_label=or_label_id)
+            if expression.operator == '||':
+                process_and(expression.left, depth + 1, or_label=or_label_id)
+                process_and(expression.right, depth + 1, or_label=or_label_id)
+            if expression.operator == '&&':
+                print(f"{indent}LogicalOperation(operator='{expression.operator}')")
+                print(f"{indent} jne {or_label}")
+                process_and(expression.left, depth + 1, or_label=or_label_id)
+                print(f"{indent} jne {or_label_id}'")
+                process_and(expression.right, depth + 1, or_label=or_label_id)
+
+            # print_expression(expression.right, depth + 1, or_label=or_label_id)
+            # print(f'{indent}{expression.operator}')
+        elif isinstance(expression, UnaryOperation):
+            print(f"{indent}UnaryOperation(operator='{expression.operator}')")
+            process_and(expression.operand, depth + 1)
+        elif isinstance(expression, ArithmeticOperation):
+            print(f"{indent}ArithmeticOperation(operator='{expression.operator}')")
+            process_and(expression.left, depth + 1)
+            process_and(expression.right, depth + 1)
+        elif isinstance(expression, RelationalOperation):
+            print(f"{indent}RelationalOperation(operator='{expression.operator}')")
+            process_and(expression.left, depth + 1, register='rax')
+            process_and(expression.right, depth + 1, register='rbx')
+            print(f"{indent} cmp rax, rbx")
+            print(f"{indent} jne {or_label}")
+
+    # process_or(expression)
+    process_or(expression)
+    # print("\n\n\n\n")
+    exit(0)
+    process_and(expression)
+
+
+
+
+
+
+
+
+
+
+
 boolean_value = {
     'true': '1',
     'false': '0'

@@ -10,5 +10,5 @@ MulExpr:
 ;
 
 Primary:
-    value=Literal | '(' expression=AddExpr ')'
+    value=IndexedAccess | value=Literal | '(' expression=AddExpr ')'
 ;

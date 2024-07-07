@@ -80,8 +80,8 @@ def traverse(node):
         if 'array' in value_info:
             if value_info.get('index') is not None:
                 return Value(array_name=value_info['array'], array_index=str(value_info.get('index')))
-            elif value_info.get('variable') is not None:
-                return Value(array_name=value_info['array'], array_index=str(value_info.get('variable')))
+            elif value_info.get('variable_index') is not None:
+                return Value(array_name=value_info['array'], array_index=str(value_info.get('variable_index')))
         else:
             # Properly unpack with the correct keys
             return Value(**{k: v for k, v in value_info.items() if v is not None})

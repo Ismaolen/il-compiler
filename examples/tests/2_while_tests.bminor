@@ -1,0 +1,478 @@
+
+//////////////////////////////////////////// Test 1: Grundlegende Inkrementierung /////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "Test 1: Grundlegende Inkrementierung\n";
+x1: integer =0;
+
+while (x1 < 50) {
+    print "\tGehe aus While raus erst wenn x1==50 ist aktuelle x1-wert:\t", x1, "\n";
+    x1 = x1 + 1;
+}
+/*
+Erwartete Ausgabe:
+        Gehe aus While raus erst wenn x==50 ist aktuelle x1-wert:	0
+        ...
+        Gehe aus While raus erst wenn x==50 ist aktuelle x1-wert:	49
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 2: Überprüfung von Randbedingungen //////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 2: Überprüfung von Randbedingungen\n";
+x2: integer = 50;
+
+while (x2 < 50) {
+    print "\tDiese Zeile sollte nicht ausgegeben werden, da x2 bereits 50 ist.\n";
+}
+/*
+Erwartete Ausgabe:
+        Keine Ausgabe. Da x2 bereits 50 ist, sollte die Schleifenbedingung sofort als falsch ausgewertet
+        werden, und es sollte keine Iteration durchgeführt werden.
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 3: Dekrementierung //////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 3: Dekrementierung\n";
+x3: integer =55;
+
+while (x3 > 50) {
+    print "\tZähle runter bis 50, aktueller Wert von x3:\t", x3, "\n";
+    x3 = x3 - 1;
+}
+/*
+Erwartete Ausgabe:
+        Zähle runter bis 50, aktueller Wert von x3:	55
+        ...
+        Zähle runter bis 50, aktueller Wert von x3:	51
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+//////////////////////////////////////////// Test 4: Komplexe Bedingungen ////////////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 4: Komplexe Bedingungen\n";
+x4: integer =0;
+y4: integer =100;
+
+while (x4 < 50 && y4 > 0) {
+    print "\tx4 < 50 und y4 > 0, aktuelle Werte x4:\t", x4, " y4:\t", y4, "\n";
+    x4 = x4 + 5;
+    y4 = y4 - 10;
+}
+/*
+Erwartete Ausgabe:
+    x4 < 50 und y4 > 0, aktuelle Werte x4:	0  y4:	100
+    ...
+    x4 < 50 und y4 > 0, aktuelle Werte x4:	45  y4:	10
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+//////////////////////////////////////////// Test 5: Durchlaufen eines Arrays ////////////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 5: Durchlaufen eines Arrays\n";
+a_1_to_5: array [5] integer = {1, 2, 3, 4, 5};
+index5: integer = 0;
+
+while (index5 < 5) {
+    print "\tElement bei Index ", index5, " ist ", a_1_to_5[index5], "\n";
+    index5 = index5 + 1;
+}
+/*
+Erwartete Ausgabe:
+        Element bei Index 0 ist 1
+        Element bei Index 1 ist 2
+        Element bei Index 2 ist 3
+        Element bei Index 3 ist 4
+        Element bei Index 4 ist 5
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 6: Summe der Elemente in einem Array ////////////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 6: Summe der Elemente in einem Array\n";
+a_1_to_6: array [5] integer = {10, 20, 30, 40, 50};
+index6: integer = 0;
+sum6: integer = 0;
+
+while (index6 < 5) {
+    sum6 = sum6 + a_1_to_6[index6];
+    index6 = index6 + 1;
+}
+print "\tSumme der Elemente: ", sum6, "\n";
+/*
+Erwartete Ausgabe:
+        Summe der Elemente: 150
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+//////////////////////////////////////////// Test 7: Kombinierte Bedingungen ////////////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 7: Kombinierte Bedingungen\n";
+a_1_to_7: array [5] integer = {5, 15, 25, 35, 45};
+x7: integer = 5;
+index7: integer = 0;
+
+while (x7 < 50 && a_1_to_7[index7] < 40) {
+    print "\tx7: ", x7, ", Element: ", a_1_to_7[index7], "\n";
+    x7 = x7 + 10;
+    index7 = index7 + 1;
+}
+/*
+Erwartete Ausgabe:
+    x7: 5, Element: 5
+    x7: 15, Element: 15
+    x7: 25, Element: 25
+    x7: 35, Element: 35
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+//////////////////////////////////////////// Test 8: Komplexe Bedingungen mit Array-Updates ////////////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 7: Kombinierte Bedingungen\n";
+a_1_to_8: array [5] integer = {100, 200, 300, 400, 500};
+x8: integer = 0;
+
+while (x8 < 5) {
+    a_1_to_8[x8] = a_1_to_8[x8] + 100;
+    print "\tAktualisiertes Element bei Index ", x8, " ist ", a_1_to_8[x8], "\n";
+    x8 = x8 + 1;
+}
+x8 = x8 - 1;
+a_1_to_8[0] = a_1_to_8[x8] + 100; // 600 + 100
+print "\tAktualisiertes Element bei Index ", x8, " ist ", a_1_to_8[0], "\n";
+/*
+Erwartete Ausgabe:
+    Aktualisiertes Element bei Index 0 ist 200
+    Aktualisiertes Element bei Index 1 ist 300
+    Aktualisiertes Element bei Index 2 ist 400
+    Aktualisiertes Element bei Index 3 ist 500
+    Aktualisiertes Element bei Index 4 ist 600
+    Aktualisiertes Element bei Index 4 ist 700
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+//////////////////////////////////////////// Test 9: Einfaches If-Else-Statement ////////////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 9: Einfaches If-Else-Statement\n";
+x9: integer = 10;
+if (x9 > 5) {
+    print "\tx9 ist größer als 5.\n";
+} else {
+    print "\tx9 ist nicht größer als 5.\n";
+}
+/*
+Erwartete Ausgabe:
+    x9 ist größer als 5.
+*/
+print "\n--------------------------------------------------------\n";
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//////////////////////////////////////////// Test 10: If-Else mit Array-Werten ////////////////////////////////////////////
+/*
+Später
+print "\nTest 10: If-Else mit Array-Werten\n";
+
+a_1_to_10: array [5] integer = {1, 2, 3, 4, 5};
+
+y10: integer = 3;
+
+if (a_1_to_10[y10 - 1] == 3) {
+    print "\tDas dritte Element ist 3.\n";
+} else {
+    print "\tDas dritte Element ist nicht 3.\n";
+}
+*/
+/*
+Erwartete Ausgabe:
+    Das dritte Element ist 3.
+*/
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 11: Verschachtelte If-Else mit Array-Iteration ////////////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+
+print "\nTest 11: Verschachtelte If-Else mit Array-Iteration\n";
+
+a_1_to_11: array [5] integer = {10, 20, 30, 40, 50};
+x11: integer = 0;
+
+if (22 % 20 - (1+1) == 0) { // True:
+        print "\tElement ", x11, " ist durch 20 teilbar.\n";
+}
+
+
+while (x11 < 5) {
+    if (a_1_to_11[x11] % 20 == 0) {
+        print "\tElement ", x11, " ist durch 20 teilbar.\n";
+    } else {
+        print "\tElement ", x11, " ist nicht durch 20 teilbar.\n";
+    }
+    x11 = x11 + 1;
+}
+
+
+/*
+Erwartete Ausgabe:
+        Element 0 ist durch 20 teilbar.
+        Element 0 ist nicht durch 20 teilbar.
+        Element 1 ist durch 20 teilbar.
+        Element 2 ist nicht durch 20 teilbar.
+        Element 3 ist durch 20 teilbar.
+        Element 4 ist nicht durch 20 teilbar.
+*/
+print "\n--------------------------------------------------------\n";
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 12: Komplexe Bedingungen und Array-Updates /////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 12: Komplexe Bedingungen und Array-Updates\n";
+
+a_1_to_12: array [5] integer = {15, 25, 35, 45, 55};
+
+z12: integer = 0;
+
+while (z12 < 5) {
+    if (a_1_to_12[z12] > 30) {
+        print "\tElement ", z12, " ist größer als 30 und wird um 10 verringert.\n";
+        a_1_to_12[z12] = a_1_to_12[z12] - 10;
+    } else {
+        print "\tElement ", z12, " ist nicht größer als 30 und wird um 10 erhöht.\n";
+        a_1_to_12[z12] = a_1_to_12[z12] + 10;
+    }
+    z12 = z12 + 1;
+}
+
+
+/*
+Erwartete Ausgabe:
+        Element 0 ist nicht größer als 30 und wird um 10 erhöht.
+        Element 1 ist nicht größer als 30 und wird um 10 erhöht.
+        Element 2 ist größer als 30 und wird um 10 verringert.
+        Element 3 ist größer als 30 und wird um 10 verringert.
+        Element 4 ist größer als 30 und wird um 10 verringert.
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 13: Summe der ersten n natürlichen Zahlen ////////////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 13: Summe der ersten n natürlichen Zahlen\n";
+
+n: integer = 10; // Beispielwert für n
+sum: integer = 0;
+counter: integer = 1;
+
+
+while (counter <= n) {
+    sum = sum + counter;
+    counter = counter + 1;
+
+}
+
+
+print "Die Summe der ersten ", n, " natürlichen Zahlen ist: ", sum, "\n";
+
+
+/*
+Erwartete Ausgabe:
+    Die Summe der ersten 10 natürlichen Zahlen ist: 55
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 14: Klassischer Euklidischer Algorithmus (iterativ) ////////////////////////////////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 14: Klassischer Euklidischer Algorithmus (iterativ)\n";
+
+a_classic_iterative: integer = 18;
+b_classic_iterative: integer = 48;
+
+while (a_classic_iterative != b_classic_iterative) {
+    if (a_classic_iterative > b_classic_iterative) {
+        a_classic_iterative = a_classic_iterative - b_classic_iterative;
+    } else {
+        b_classic_iterative = b_classic_iterative - a_classic_iterative;
+    }
+}
+
+print "\tGCD (klassisch, iterativ) von 18 und 48 ist: ", a_classic_iterative, "\n";
+
+
+/*
+Erwartete Ausgabe:
+    GCD (klassisch, iterativ) von 18 und 48 ist: 6
+*/
+print "\n--------------------------------------------------------\n";
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 15: Extended Euklidischer Algorithmus (iterativ) ///////////////////
+print "\n--------------------------------------------------------\n";
+print "\nTest 15: Extended Euklidischer Algorithmus (iterativ)\n";
+
+a_extended_iterative: integer = 18;
+b_extended_iterative: integer = 48;
+
+
+
+temp: integer = b_extended_iterative;
+while (b_extended_iterative != 0) {
+    temp = b_extended_iterative;
+    b_extended_iterative = a_extended_iterative % b_extended_iterative;
+    a_extended_iterative = temp;
+}
+
+print "GCD (extended, iterativ) von 18 und 48 ist: ", a_extended_iterative, "\n";
+
+/*
+Erwartete Ausgabe:
+    GCD (extended, iterativ) von 18 und 48 ist: 6
+
+*/
+print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 16: Klassischer Euklidischer Algorithmus (rekursiv) - Simulation /////////
+/*
+Später
+print "\n--------------------------------------------------------\n";
+print "\nTest 16: Klassischer Euklidischer Algorithmus (rekursiv) - Simulation\n";
+
+a_extended_iterative: integer = 18;
+b_extended_iterative: integer = 48;
+
+// Simulation eines rekursiven Aufrufs
+
+while (a_classic_recursive != b_classic_recursive) {
+    if (a_classic_recursive > b_classic_recursive) {
+        a_classic_recursive = a_classic_recursive - b_classic_recursive;
+    } else {
+        b_classic_recursive = b_classic_recursive - a_classic_recursive;
+    }
+}
+
+print "GCD (klassisch, rekursiv) von 18 und 48 ist: ", a_classic_recursive, "\n";
+print "\n--------------------------------------------------------\n";
+*/
+
+
+/*
+Erwartete Ausgabe:
+GCD (klassisch, rekursiv) von 18 und 48 ist: 6
+*/
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 17: Extended Euklidischer Algorithmus (rekursiv) - Simulation ////////
+/*
+Später
+print "\n--------------------------------------------------------\n";
+print "\nTest 17: Extended Euklidischer Algorithmus (rekursiv) - Simulation\n";
+
+
+a_extended_iterative: integer = 18;
+b_extended_iterative: integer = 48;
+temp: integer = b_extended_recursive;
+// Manuelle Simulation eines rekursiven Aufrufs
+
+while (b_extended_recursive != 0) {
+    temp = b_extended_recursive;
+    b_extended_recursive = a_extended_recursive % b_extended_recursive;
+    a_extended_recursive = temp;
+}
+
+print "GCD (extended, rekursiv) von 18 und 48 ist: ", a_extended_recursive, "\n";
+
+print "\n--------------------------------------------------------\n";
+*/
+/*
+Erwartete Ausgabe:
+    GCD (extended, rekursiv) von 18 und 48 ist: 6
+*/
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 18: Einfacher Primzahltest mit while Schleife ////////////////////////////////////////////
+/*
+print "\n--------------------------------------------------------\n";
+print "\nTest 18: Einfacher Primzahltest mit while Schleife\n";
+// Später
+
+n_test1: integer = 29;
+is_prime: integer = 1; // Start with the assumption that n is a prime
+i_test1: integer = 2;
+
+while (i_test1 * i_test1 <= n_test1) {
+    if (n_test1 % i_test1 == 0) {
+        is_prime = 0;
+        break; //
+    }
+    i_test1 = i_test1 + 1;
+}
+
+print "Die Zahl ", n_test1, " ist ";
+if (is_prime == 1) {
+    print "eine Primzahl.\n";
+} else {
+    print "keine Primzahl.\n";
+}
+*/
+/*
+Erwartete Ausgabe:
+        Die Zahl 29 ist eine Primzahl.
+*/
+print "\n--------------------------------------------------------\n";
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 10: If-Else mit Array-Werten ////////////////////////////////////////////
+print "\nTest 9: Einfaches If-Else-Statement\n";
+
+
+/*
+Erwartete Ausgabe:
+
+*/
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+

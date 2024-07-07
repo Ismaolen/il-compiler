@@ -130,7 +130,11 @@ class Parser:
                     'else_body_curly_braces',
                     'else_body_single_line',
                     'array_assignment_with_arithmetic_operations',
-                    'array_single_value_assignment'}
+                    'array_single_value_assignment',
+                    'Loop_Control_Statements',
+                    'Decision_Making_Control_Statements',
+                    'While_Loop_single_line',
+                    'While_Loop_curly_braces'}
                 and value is None):
             # Es besteht das Problem, dass Werte,
             # die mit 0 initialisiert wurden, auch wieder gelöscht

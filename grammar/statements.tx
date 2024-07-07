@@ -9,7 +9,8 @@ import conditions
 // https://www.ibm.com/docs/en/zos/2.4.0?topic=reference-statements
 // https://www.simplilearn.com/tutorials/c-tutorial/conditional-control-statements-in-c
 Statements:
-    Decision_Making_Control_Statements=Decision_Making_Control_Statements
+    Decision_Making_Control_Statements=Decision_Making_Control_Statements |
+    Loop_Control_Statements=Loop_Control_Statements
     // Conditional_Control_Statements
     // Loop_Control_Statements/Repetition Statements/Iteration statements für ,
     // while, for-loop später https://www.ibm.com/docs/en/zos/2.4.0?topic=statements-iteration
@@ -73,6 +74,39 @@ else_body_curly_braces:
 
 
 
+Loop_Control_Statements:
+    While_Loop_curly_braces=While_Loop_curly_braces |
+    While_Loop_single_line=While_Loop_single_line
+
+;
+
+While_Loop_single_line:
+    'while' '(' condition=Condition ')'
+    body=Declarations_or_Assignment_single_line
+;
+
+While_Loop_curly_braces:
+    'while' '(' condition=Condition ')'
+    '{'
+    body*=Declarations_or_Assignment
+    '}'
+;
+
+
+
+Jump_statements:
+    break_statement
+    // continue_statement
+    // return_statement
+;
+break_statement:
+    'break' ';'
+;
+
+
+
+
+
 
 Declarations_or_Assignment:
     Declarations+=Declarations |
@@ -118,10 +152,5 @@ Jump_statements:
 ;
 */
 
-While_Loop:
-    'while' '(' condition=Condition ')'
-    '{'
-    body*=Declarations_or_Assignment
-    '}'
-;
+
 

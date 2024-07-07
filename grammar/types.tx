@@ -9,7 +9,9 @@ Type:
 // Damit kann direkt festgestellt werden, ob der zugewiesene Wert ein int, boolean,
 // string oder char value ist, ohne dies gesondert prüfen zu müssen.
 Literal:
- int_value=zero_or_int | boolean_value=BOOLEAN | char_value=char_or_none | str_value=string_or_empty_string | variable=variable_or_none
+ int_value=zero_or_int
+ | boolean_value=BOOLEAN
+ | char_value=char_or_none | str_value=string_or_empty_string | variable=variable_or_none
 ;
 
 zero_or_int:
@@ -25,7 +27,7 @@ Index:
 ;
 
 IndexedAccess:
- array=variable_or_none '[' (index=zero_or_int | variable=variable_or_none) ']'
+ array=variable_or_none '[' (index=zero_or_int | variable_index=variable_or_none) ']'
 ;
 
 string_or_empty_string:
@@ -86,10 +88,12 @@ AddOp: '+' | '-';
 MulOp:  '*' | '/' | '%';
 
 RelationalOperator:
-    '<' | '<=' | '>' | '>=';
+    '<=' | '<' | '>' | '>='
+;
 
 EqualityOperator:
-    '==' | '!=';
+    '==' | '!='
+;
 
 
 
