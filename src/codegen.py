@@ -13,6 +13,7 @@ class CodeGenerator:
 
     def __init__(self):
 
+        self.while_end_labels = []
         self.ast = None
         self.assembly_code = []
         self.asciz_variables = []
@@ -114,6 +115,11 @@ class CodeGenerator:
                         elif 'While_Loop_single_line' in statement['While_Loop_single_line']:
                             self.process_while_loop_single_line(
                                 statement['Loop_Control_Statements']['While_Loop_single_line'])
+                    elif 'Jump_statements' in statement:
+                        if 'break_statement' in statement['Jump_statements']:
+                            self.process_jump_break_statement(statement['Jump_statements']['break_statement'])
+
+
 
             if 'Assignments' in item:
                 for assignment in item['Assignments']:
@@ -362,7 +368,7 @@ class CodeGenerator:
                     self.assembly_code.append(f'    mov rsi, [{value["array"]} + {value["index"]} * 8]\n')
                     self.assembly_code.append('    call print_string\n\n')
                 elif array_type == '.integer_array':
-                    print(f"\n\n\n{value}\n\n\n\n")
+
 
                     if "index" in value and str(value["index"]).isdigit():
                         self.assembly_code.append(f'    mov rax, [{value["array"]} + {value["index"]} * 8]\n')
@@ -373,9 +379,14 @@ class CodeGenerator:
                         self.assembly_code.append(f'    mov rsi, [rcx]\n')
                     self.assembly_code.append('    call print_integer\n\n')
                 elif array_type == '.boolean_array':
-                    self.assembly_code.append(
-                        f'    movzx rsi, byte ptr [{value["array"]} + {value["index"]}]'
-                        f'\t\t# Laden des Bytes mit Zero-Extension\n')
+                    if "index" in value and str(value["index"]).isdigit():
+                        self.assembly_code.append(
+                            f'    movzx rsi, byte ptr [{value["array"]} + {value["index"]}]'
+                            f'\t\t# Laden des Bytes mit Zero-Extension\n')
+                    else:
+                        print(f"\n\n\n{value}\n\n\n\n")
+                        self.assembly_code.append(f'    mov rdx, [{value["variable_index"]}]\n\t')
+                        self.assembly_code.append(f'    movzx rsi, byte ptr [{value["array"]} + rdx]\n\t')
                     self.assembly_code.append('    call print_boolean\n\n')
                 else:
                     self.assembly_code.append(f'    mov rsi, [{value["array"]} + {value["index"]} * 8]\n')
@@ -572,6 +583,7 @@ class CodeGenerator:
         while_start_label = f"while_start_{current_if_id}"
         while_body_label = f"while_body_{current_if_id}"
         while_end_label = f"while_end_{current_if_id}"
+        self.while_end_labels.append(while_end_label)
         self.assembly_code.append(f'\n{while_start_label}:\n')
         self.process_statement_condition(while_ast['condition'], while_body_label, while_end_label, current_if_id)
 
@@ -587,6 +599,10 @@ class CodeGenerator:
     def process_while_loop_single_line(self, param):
         pass
 
+    def process_jump_break_statement(self, param):
+        self.assembly_code.append(f"\t# break_statement\n")
+        self.assembly_code.append(f"\tjmp while_end_{self.while_loop_statement_counter - 1}\n")
+        # pass
     def process_statement_condition(self, condition, body_label, end_label, if_id):
         structured_data = traverse(condition)
         assembly_output = self.process_conditions(structured_data, label_true=body_label, label_false=end_label,
@@ -633,3 +649,5 @@ class CodeGenerator:
         self.assembly_code.append('    pop rbx\n')
         self.assembly_code.append('    mov rsp, rbp\n')
         self.assembly_code.append('    pop rbp\n\n')
+
+

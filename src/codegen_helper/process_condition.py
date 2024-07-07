@@ -113,18 +113,25 @@ def process_conditions(self, expr, label_true="IF_BODY_0", label_false="IF_END_0
 
     elif isinstance(expr, UnaryOperation):
         if expr.operator == '!':
+            print(expr.operand)
+            value_code = self.process_values(expr.operand, indent, 'rax')
+
             commands.append(f"\n{indent} # UnaryOperation(operator='{expr.operator}', operand={expr.operand})")
-            commands.append([f"{indent} movzx rax, byte ptr [{expr.operand.variable}]",
+            commands.append([value_code,
+                # [f"{indent} movzx rax, byte ptr [{expr.operand.variable}]",
                              f"{indent} test rax, rax",
                              # f"{indent} jz {label_false}"
                              f"{indent} jnz "
                              ])
             # commands.append(f"{indent}# Springt, wenn boolean-value True ist")
+            # exit(0)
 
     elif isinstance(expr, Value):
         # commands.append(process_values(expr, indent, 'rax'))
-        commands.append(f"\n{indent} # Value(variable='{expr.variable}')")
-        commands.append([f"{indent} movzx rax, byte ptr [{expr.variable}]",
+        value_code = self.process_values(expr, indent, 'rax')
+        commands.append(f"\n{indent} # Value(variable='{expr}')")
+        commands.append([value_code,
+            # [f"{indent} movzx rax, byte ptr [{expr.variable}]",
                          f"{indent} test rax, rax ",
                          f"{indent} jz "
                          ])
