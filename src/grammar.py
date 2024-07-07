@@ -100,7 +100,7 @@ class Parser:
     def ignore_not_initialize_entries(self, key, value):
         # Ignorieren von nicht gesetzten Einträgen für bessere Sichtbarkeit in AST
         if (key in {'expression', 'int_value', 'boolean_value', 'char_value', 'str_value', 'variable',
-                    'value', 'condition', 'variable_size', 'integer_size', 'variable_index', 'integer_index'}
+                    'value', 'condition', 'variable_size', 'integer_size', 'variable_index', 'integer_index', 'index'}
                 and value in {None}):
             # Es besteht das Problem, dass Werte,
             # die mit 0 initialisiert wurden, auch wieder gelöscht

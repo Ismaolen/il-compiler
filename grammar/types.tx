@@ -97,7 +97,7 @@ Print_Literal:
 ;
 
 IndexedAccess:
- array=variable_or_none '[' index=INT ']'
+ array=variable_or_none '[' (index=zero_or_int | variable=variable_or_none) ']'
 ;
 
 

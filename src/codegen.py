@@ -1,6 +1,8 @@
 from logger.logger import print_status
+from src.codegen_helper.process_value import *
+from src.codegen_helper.traverse_condition import *
 from src.data_storage import load_data_from_json
-from src.process_conditions import *
+from src.codegen_helper.process_condition import *
 
 # https://www.tutorialspoint.com/assembly_programmin
 # https://www.tutorialspoint.com/assembly_programming/assembly_strings.htm
@@ -24,13 +26,13 @@ class CodeGenerator:
     # def handel_function_calls(self, function_name):
     # Fügt Funktionen zum aktuellen Kontext hinzu
     # self.function_calls[self.current_context].append(function_name)
-
+    process_values = process_values
     def generate_code(self):
-        self.assembly_code.append('.intel_syntax noprefix')
-        self.assembly_code.append('.section .text')
-        self.assembly_code.append('.globl _start')
-        self.assembly_code.append('.extern printf')
-        self.assembly_code.append('.extern exit')
+        self.assembly_code.append('\n.intel_syntax noprefix\n')
+        self.assembly_code.append('.section .text\n')
+        self.assembly_code.append('.globl _start\n')
+        self.assembly_code.append('.extern printf\n')
+        self.assembly_code.append('.extern exit\n')
         self.add_print_functions('integer', 'buffer')
         self.add_print_functions('boolean', 'buffer')
         self.add_print_functions('string', 'str_buffer')
@@ -39,13 +41,13 @@ class CodeGenerator:
         self.add_pushs()
         self.process_statements(self.ast['Model'])
         self.add_pops()
-        self.assembly_code.append('exit_program:')
-        self.assembly_code.append('    mov rax, 0')
-        self.assembly_code.append('    mov rdi, rax')
-        self.assembly_code.append('    call exit')
-        self.assembly_code.append('    ret')
+        self.assembly_code.append('exit_program:\n')
+        self.assembly_code.append('    mov rax, 0\n')
+        self.assembly_code.append('    mov rdi, rax\n')
+        self.assembly_code.append('    call exit\n')
+        self.assembly_code.append('    ret\n')
         self.declare_variables()
-        return '\n'.join(self.assembly_code)
+        return ''.join(self.assembly_code)
 
     # def append_calls(self):
     # Funktionen, die im Hauptprogramm aufgerufen werden
@@ -54,15 +56,15 @@ class CodeGenerator:
 
     def add_print_functions(self, type, buffer):
         self.assembly_code.append(f'\nprint_{type}:')
-        self.assembly_code.append('    push rbp')
-        self.assembly_code.append('    push rdi')
-        self.assembly_code.append('    push rax')
-        self.assembly_code.append(f'    lea rdi, [{buffer}]')
-        self.assembly_code.append('    mov rax, 0     # Keine Vektorregister verwendet')
-        self.assembly_code.append('    call printf')
-        self.assembly_code.append('    pop rax')
-        self.assembly_code.append('    pop rdi')
-        self.assembly_code.append('    pop rbp')
+        self.assembly_code.append('    push rbp\n')
+        self.assembly_code.append('    push rdi\n')
+        self.assembly_code.append('    push rax\n')
+        self.assembly_code.append(f'    lea rdi, [{buffer}]\n')
+        self.assembly_code.append('    mov rax, 0\t# Keine Vektorregister verwendet\n')
+        self.assembly_code.append('    call printf\n')
+        self.assembly_code.append('    pop rax\n')
+        self.assembly_code.append('    pop rdi\n')
+        self.assembly_code.append('    pop rbp\n')
         self.assembly_code.append('    ret\n')
 
     def process_statements(self, statements):
@@ -106,26 +108,26 @@ class CodeGenerator:
 
     def exit_program(self):
         # self.handel_function_calls('exit_program')
-        self.assembly_code.append('\nexit_program:')
-        self.assembly_code.append('    mov rax, 0')
-        self.assembly_code.append('    mov rdi, rax          # Kopiere eax nach edi für den Exit-Codes')
-        self.assembly_code.append('    call exit')
+        self.assembly_code.append('\nexit_program:\n')
+        self.assembly_code.append('    mov rax, 0\n')
+        self.assembly_code.append('    mov rdi, rax          # Kopiere eax nach edi für den Exit-Codes\n')
+        self.assembly_code.append('    call exit\n')
 
     def declare_variables(self):
-        self.assembly_code.append('\n.section .data')
-        self.assembly_code.append('\tbuffer: .asciz "%d"')
+        self.assembly_code.append('\n\n.section .data\n\n')
+        self.assembly_code.append('\tbuffer: .asciz "%d"\n')
         self.assembly_code.append('\tstr_buffer: .asciz "%s"\n')
 
-        if self.asciz_variables: self.asciz_variables[0] = '\t' + self.asciz_variables[0]
+        if self.asciz_variables: self.asciz_variables[0] = '\n\n\t# .Asciz Variables\n\t' + self.asciz_variables[0]
         self.assembly_code.append('\n\t'.join(self.asciz_variables))
 
-        if self.quad_variables: self.quad_variables[0] = '\n\t' + self.quad_variables[0]
+        if self.quad_variables: self.quad_variables[0] = '\n\n\t# .Quad Variables\n\t' + self.quad_variables[0]
         self.assembly_code.append('\n\t'.join(self.quad_variables))
 
-        if self.byte_variables: self.byte_variables[0] = '\n\t' + self.byte_variables[0]
+        if self.byte_variables: self.byte_variables[0] = '\n\n\t# .Byte Variables\n\t' + self.byte_variables[0]
         self.assembly_code.append('\n\t'.join(self.byte_variables))
 
-        if self.space_variables: self.space_variables[0] = '\n\t' + self.space_variables[0]
+        if self.space_variables: self.space_variables[0] = '\n\t# .Space Variables\n\t' + self.space_variables[0]
         self.assembly_code.append('\n\t'.join(self.space_variables))
 
     def process_variable_declaration_with_arithmetic_operations(self, declaration):
@@ -138,8 +140,8 @@ class CodeGenerator:
 
         # self.call_function_in__start.append(f'{name}_calc')
         # self.handel_function_calls(f'{name}_calc')
-        self.assembly_code.append('\n#Berechnung des Ausdrucks')
-        self.assembly_code.append(f'{name}_calc:')
+        self.assembly_code.append('\n#Berechnung des Ausdrucks\n')
+        self.assembly_code.append(f'{name}_calc:\n')
         self.evaluate_expression(expression)
         if type == 'integer':
             self.assembly_code.append(f'    mov [{name}], rax\n')
@@ -151,14 +153,14 @@ class CodeGenerator:
         # Verarbeitung der weiteren Teile des Ausdrucks gemäß den Operatoren
         if 'ops' in expr and 'rights' in expr:
             for op, right in zip(expr['ops'], expr['rights']):
-                self.assembly_code.append('    push rax')  # Sichert eax auf dem Stack
+                self.assembly_code.append('    push rax\n')  # Sichert eax auf dem Stack
                 self.evaluate_mul_expr(right)
-                self.assembly_code.append('    mov rcx, rax')  # Speichert das Ergebnis von right in ecx
-                self.assembly_code.append('    pop rax')  # Stellt den ursprünglichen eax-Wert wieder her
+                self.assembly_code.append('    mov rcx, rax\n')  # Speichert das Ergebnis von right in ecx
+                self.assembly_code.append('    pop rax\n')  # Stellt den ursprünglichen eax-Wert wieder her
                 if op == '+':
-                    self.assembly_code.append('    add rax, rcx')
+                    self.assembly_code.append('    add rax, rcx\n')
                 elif op == '-':
-                    self.assembly_code.append('    sub rax, rcx')
+                    self.assembly_code.append('    sub rax, rcx\n')
 
     def evaluate_mul_expr(self, expr):
         # Verarbeitung des linken Primärs
@@ -166,12 +168,12 @@ class CodeGenerator:
         # Verarbeitung der weiteren Teile des Ausdrucks gemäß den Multiplikationsoperatoren
         if 'ops' in expr and 'rights' in expr:
             for op, right in zip(expr['ops'], expr['rights']):
-                self.assembly_code.append('    push rax')  # Sichert eax auf dem Stack
+                self.assembly_code.append('    push rax\n')  # Sichert eax auf dem Stack
                 self.evaluate_primary(right)
-                self.assembly_code.append('    mov rbx, rax')  # Speichert das Ergebnis von right in ebx
-                self.assembly_code.append('    pop rax')  # Stellt den ursprünglichen eax-Wert wieder her
+                self.assembly_code.append('    mov rbx, rax\n')  # Speichert das Ergebnis von right in ebx
+                self.assembly_code.append('    pop rax\n')  # Stellt den ursprünglichen eax-Wert wieder her
                 if op == '*':
-                    self.assembly_code.append('    imul rax, rbx')
+                    self.assembly_code.append('    imul rax, rbx\n')
                 elif op == '/':
                     # xor edx,edx/ divfür vorzeichenlose.
                     # cdq/ idiv für vorzeichenbehaftete 32-Bit / 32-Bit => 32-Bit-Division,
@@ -179,16 +181,16 @@ class CodeGenerator:
                     #   mov eax, 1234
                     #   mov ecx, 17
                     self.assembly_code.append(
-                        '    cdq')  # EDX = signbit(EAX)  Erweitert eax zu edx:eax für vorzeichenbehaftete 32-Bit / 32-Bit => 32-Bit-Division
-                    self.assembly_code.append('    idiv rbx')  # idiv  ecx             ; ebx = 1234/17     EDX = 1234%17
+                        '    cdq\n')  # EDX = signbit(EAX)  Erweitert eax zu edx:eax für vorzeichenbehaftete 32-Bit / 32-Bit => 32-Bit-Division
+                    self.assembly_code.append('    idiv rbx\n')  # idiv  ecx             ; ebx = 1234/17     EDX = 1234%17
 
     def evaluate_primary(self, primary):
         if 'value' in primary:
             value = primary['value']
             if 'int_value' in value:
-                self.assembly_code.append(f'    mov rax, {value["int_value"]}')
+                self.assembly_code.append(f'    mov rax, {value["int_value"]}\n')
             elif 'variable' in value:
-                self.assembly_code.append(f'    mov rax, [{value["variable"]}]')
+                self.assembly_code.append(f'    mov rax, [{value["variable"]}]\n')
         elif 'expression' in primary:
             self.evaluate_expression(primary['expression'])
 
@@ -222,9 +224,21 @@ class CodeGenerator:
     def process_array_declaration(self, decl):
         name = decl['name']
         values = decl['values']
+
         if decl['type'] == 'integer':
-            self.quad_variables.append \
-                (f'# .integer_array\n\t{name}: .quad ' + ', '.join(str(v['int_value']) for v in values))
+            unique_variables = []
+            for index, value in enumerate(values):
+                if 'int_value' in value:
+                    var_name = f"value{name}_{index + 1}"
+                    self.quad_variables.append(f"{var_name}: .quad {value['int_value']}")
+                    unique_variables.append(var_name)
+                elif 'variable' in value:
+                    unique_variables.append(value['variable'])
+            self.quad_variables.append(f"# .integer_array\n\t{name}: .quad " + ', '.join(unique_variables))
+        #    self.quad_variables.append(
+        #        f'# .integer_array\n\t{name}: .quad ' + ', '.join(
+        #            str(v['int_value']) if 'int_value' in v else str(v['variable']) for v in values
+        #        ))
         elif decl['type'] == 'string':
             # Erstellt Einzelzeilen für jeden String und sammelt die Labels für das Pointer-Array
             # """
@@ -258,53 +272,47 @@ class CodeGenerator:
         self.print_function_counter += 1
         for index, value in enumerate(values):
             if 'str_value' in value:
-                self.assembly_code.append(f'\n    # Print str_value: {value["str_value"]}')
+                self.assembly_code.append(f'    # Print str_value: {value["str_value"]}\n')
                 label_name = f'str_{self.print_function_counter}_{index}'
                 self.asciz_variables.append(f'{label_name}: .asciz "{value["str_value"]}"')
-                self.assembly_code.append(f'    lea rsi, [{label_name}]')
-                # self.assembly_code.append('    mov rax, 0')
-                self.assembly_code.append('    call print_string\n')
+                self.assembly_code.append(f'    lea rsi, [{label_name}]\n')
+                self.assembly_code.append('    call print_string\n\n')
             elif 'variable' in value:
                 var_type = self.get_variable_type(value["variable"])
                 if var_type == '.asciz':
-                    self.assembly_code.append(f'    # Print variable: {value["variable"]}')
+                    self.assembly_code.append(f'    # Print variable: {value["variable"]}\n')
                     self.assembly_code.append(
-                        f'    lea rsi, [{value["variable"]}]\t\t# Lade die Adresse des Strings in RSI')
-                    # self.assembly_code.append('    lea rdi, [str_buffer]')
-                    # self.assembly_code.append('    mov rax, 0')
-                    self.assembly_code.append('    call print_string\n')
+                        f'    lea rsi, [{value["variable"]}]\t\t# Lade die Adresse des Strings in RSI\n')
+                    self.assembly_code.append('    call print_string\n\n')
                 elif var_type == '.byte':
-                    self.assembly_code.append(f'    # Print variable: {value["variable"]}')
+                    self.assembly_code.append(f'    # Print variable: {value["variable"]}\n')
                     self.assembly_code.append(
-                        f'    movzx rsi, byte ptr [{value["variable"]}]\t\t# Lade die Adresse des Strings in RSI')
-                    # self.assembly_code.append('    lea rdi, [buffer]')
-                    # self.assembly_code.append('    mov rax, 0')
-                    self.assembly_code.append('    call print_boolean\n')
+                        f'    movzx rsi, byte ptr [{value["variable"]}]\t\t'
+                        f'# Lade die Adresse des Strings in RSI\n')
+                    self.assembly_code.append('    call print_boolean\n\n')
                 else:
-                    self.assembly_code.append(f'    # Print variable_value: {value["variable"]}')
-                    self.assembly_code.append(f'    mov rsi, [{value["variable"]}]')
-                    # self.assembly_code.append('    lea rdi, [buffer]')
-                    # self.assembly_code.append('    mov rax, 0')
-                    self.assembly_code.append('    call print_integer\n')
-            elif 'array' in value:  # TODO
-                print(value)
+                    self.assembly_code.append(f'    # Print variable_value: {value["variable"]}\n')
+                    self.assembly_code.append(f'    mov rsi, [{value["variable"]}]\n')
+                    self.assembly_code.append('    call print_integer\n\n')
+            elif 'array' in value:
+                # print(value)
                 array_type = self.get_array_type(value.get('array'))
                 if array_type == '.string_array':
-                    self.assembly_code.append(f'    mov rsi, [{value["array"]} + {value["index"]} * 4]')
-                    self.assembly_code.append('    lea rdi, [str_buffer]')
+                    self.assembly_code.append(f'    mov rsi, [{value["array"]} + {value["index"]} * 8]\n')
+                    self.assembly_code.append('    call print_string\n\n')
                 elif array_type == '.integer_array':
-                    self.assembly_code.append(f'    mov rsi, [{value["array"]} + {value["index"]} * 4]')
-                    self.assembly_code.append('    lea rdi, [buffer]')
+                    self.assembly_code.append(f'    mov rax, [{value["array"]} + {value["index"]} * 8]\n')
+                    self.assembly_code.append(f'    mov rsi, [rax]\n')
+                    self.assembly_code.append('    call print_integer\n\n')
                 elif array_type == '.boolean_array':
-                    # movzx esi, byte ptr [boolean_array+3]  # Korrektes Laden des Bytes mit Zero-Extension
                     self.assembly_code.append(
-                        f'    movzx esi, byte ptr [{value["array"]} + {value["index"]}]\t\t# Korrektes Laden des Bytes mit Zero-Extension')
-                    self.assembly_code.append('    lea rdi, [buffer]')
+                        f'    movzx rsi, byte ptr [{value["array"]} + {value["index"]}]'
+                        f'\t\t# Laden des Bytes mit Zero-Extension\n')
+                    self.assembly_code.append('    call print_boolean\n\n')
                 else:
-                    self.assembly_code.append(f'    mov rsi, [{value["array"]} + {value["index"]} * 4]')
-                    self.assembly_code.append('    lea rdi, [buffer]')
-                self.assembly_code.append('    mov rax, 0')
-                self.assembly_code.append('    call printf')
+                    self.assembly_code.append(f'    mov rsi, [{value["array"]} + {value["index"]} * 8]\n')
+                    self.assembly_code.append('    call print_string\n\n')
+
 
     def get_array_type(self, variable_name):  # TODO to handel specific types of variables
 
@@ -354,235 +362,237 @@ class CodeGenerator:
         # self.handel_function_calls(function_name)
         # self.assembly_code.append(f'\n{function_name}:')
         if 'int_value' in value:
-            self.assembly_code.append(f'    mov rax, {value["int_value"]}')
-            self.assembly_code.append(f'    mov [{variable}], rax')
+            self.assembly_code.append(f'    mov rax, {value["int_value"]}\n')
+            self.assembly_code.append(f'    mov [{variable}], rax\n')
         elif 'str_value' in value:
             label_name = f'str_assign_{self.print_function_counter}'
-            self.asciz_variables.append(f'{label_name}: .asciz "{value["str_value"]}"')
-            self.assembly_code.append(f'    lea rsi, [{label_name}]')
-            self.assembly_code.append(f'    lea rdi, [{variable}]')
+            self.asciz_variables.append(f'{label_name}: .asciz "{value["str_value"]}"\n')
+            self.assembly_code.append(f'    lea rsi, [{label_name}]\n')
+            self.assembly_code.append(f'    lea rdi, [{variable}]\n')
             self.assembly_code.append(f'    call strcpy')
         elif 'char_value' in value:
-            self.assembly_code.append(f'    mov rax, {value["char_value"]}')
-            self.assembly_code.append(f'    mov [{variable}], rax')
+            self.assembly_code.append(f'    mov rax, {value["char_value"]}\n')
+            self.assembly_code.append(f'    mov [{variable}], rax\n')
         elif 'boolean_value' in value:
-            self.assembly_code.append(f'    mov rax, {1 if value["boolean_value"] == "true" else 0}')
-            self.assembly_code.append(f'    mov [{variable}], rax')
+            self.assembly_code.append(f'    mov rax, {1 if value["boolean_value"] == "true" else 0}\n')
+            self.assembly_code.append(f'    mov [{variable}], rax\n')
         # self.assembly_code.append('    ret')
 
     def process_arithmetic_assignment(self, assignment):
         variable = assignment['variable']
         expression = assignment['expression']
-        # self.process_arithmetic_assignment_counter += 1
-        # self.handel_function_calls(f'{variable}_arithmetic_assignment_{self.process_arithmetic_assignment_counter}')
-        # self.assembly_code.append(f'\n{variable}_arithmetic_assignment_{self.process_arithmetic_assignment_counter}:')
-        # self.assembly_code.append(f'    mov eax, [{expression["left"]["left"]["value"]["variable"]}]')
         self.evaluate_expression(expression)
-        self.assembly_code.append(f'    mov [{variable}], rax')
-        # self.assembly_code.append('    ret')
+        self.assembly_code.append(f'    mov [{variable}], rax\n')
 
     def process_simple_if_statement(self, statement):
-        self.assembly_code.append('# Simple If Statement')
+        self.assembly_code.append('\n# Simple If Statement')
         current_if_id = self.if_statement_counter
         self.if_statement_counter += 1  # Zähler hier erhöhen
 
         if_body = statement.get('if_body_single_line') or statement.get('if_body_curly_braces')
-        self.process_if_body(if_body, current_if_id, is_simple=True)
+        self.process_simple_if_body(if_body, current_if_id)
 
     def process_if_else_statement(self, statement):
-        self.assembly_code.append('# If Else Statement')
+        self.assembly_code.append('\n# If Else Statement')
         current_if_id = self.if_statement_counter
         self.if_statement_counter += 1  # Zähler hier erhöhen
 
         if_body = statement.get('if_body_single_line') or statement.get('if_body_curly_braces')
-        self.process_if_body(if_body, current_if_id, is_if=True)
+        self.process_if_else_body(if_body, current_if_id, is_if_body=True)
 
         else_body = statement.get('else_body_single_line') or statement.get('else_body_curly_braces')
         if else_body:
-            self.process_if_body(else_body, current_if_id, is_else=True)
+            self.process_if_else_body(else_body, current_if_id, is_else_body=True)
 
-    def process_if_body(self, body, if_id, is_if=False, is_else=False, is_simple=False):
-        if is_if:
-            start_label = f'if_start_{if_id}'
-            end_label = f'else_start_{if_id}'
-            end_else_label = f'else_end_{if_id}'
-        elif is_else:
-            start_label = f'{"else" if is_else else "if"}_start_{if_id}'
-            end_label = f'{"else" if is_else else "if"}_end_{if_id}'
-        elif is_simple:
-            start_label = f'{"else" if is_else else "if"}_start_{if_id}'
-            end_label = f'{"else" if is_else else "if"}_end_{if_id}'
 
-        self.assembly_code.append(f'{start_label}:')
-        if is_if or is_simple:
-            self.process_condition(body['condition'], end_label, f'if_body_{if_id}')
+    def process_simple_if_body(self, body, if_id):
+        start_label = f'if_start_{if_id}'
+        body_label = f'if_body_{if_id}'
+        end_label = f'if_end_{if_id}'
 
+        self.assembly_code.append(f'\n{start_label}:\n')
+        self.process_condition(body['condition'], body_label, end_label, if_id)
+
+        self.assembly_code.append(f'\n{body_label}:\n')
         # Inhalt des Blocks verarbeiten
         for content in body.get('body', []):
-            self.assembly_code.append(f'if_body_{if_id}:')
             self.process_statements([content])
-            self.assembly_code.append(f'    jmp {end_label}')
+        self.assembly_code.append(f'\n{end_label}:\n')
+
+    def process_if_else_body(self, body, if_id, is_if_body=False, is_else_body=False):
+        '''
+            if_start
+                condition
+                erfüllt springe if_body
+                nicht erfüllt springe else_start
+            if_body:
+                oisfjeofij
+                fjoisejfio
+                oifjseoi
+                ofisjefioj
+                oifsjef
+                springe else_end
+            else_start
+                fosiejfoi
+                oifsje
+            else_end
+        '''
+        start_label, body_label, end_label, end_else_label = "", "", "", ""
+        if is_if_body:
+            start_label = f'if_start_{if_id}'
+            body_label = f'if_body_{if_id}'
+            end_label = f'else_start_{if_id}'
+            end_else_label = f'else_end_{if_id}'
+        elif is_else_body:
+            start_label = f'else_start_{if_id}'
+            end_label = f'else_end_{if_id}'
+
+        self.assembly_code.append(f'\n{start_label}:\n')
+        if is_if_body:
+            self.process_condition(body['condition'], body_label, end_label, if_id)
+
+        if is_if_body:
+            self.assembly_code.append(f'\n{body_label}:\n')
+        # Inhalt des Blocks verarbeiten
+        for content in body.get('body', []):
+            self.process_statements([content])
+
+        if is_if_body:
+            self.assembly_code.append(f'    jmp {end_else_label}\n')
+        #elif is_else_body:
+        #        self.assembly_code.append(f'    jmp {end_label}')  # Springe zum Ende, um das Else zu überspringen
+
+        if is_else_body:
+            self.assembly_code.append(f'\n{end_label}:\n')
 
 
-
-        if not is_else and not is_simple:
-            if end_else_label:
-                self.assembly_code.append(f'    jmp {end_else_label}')  # Springe zum Ende, um das Else zu überspringen
-            else:
-                self.assembly_code.append(f'    jmp {end_else_label}')  # Springe zum Ende, um das Else zu überspringen
-        if not is_if:
-            self.assembly_code.append(f'{end_label}:')
-
-
-    def process_condition(self, condition, end_label, if_body=f'if_body_0'):
-        # Beispiel zur Nutzung der verbesserten Funktion
+    def process_condition(self, condition, body_label, end_label, if_id):
         structured_data = traverse(condition)
         # print(structured_data)
-        # self.process_conditions(structured_data, label_body=if_body, label_end=end_label)
-        print(structured_data)
-        assembly_output = self.generate_assembly(structured_data, label_true=if_body, label_false=end_label)
-        print('\n'.join(assembly_output))
-        exit(0)
-        assembly_output = process_condition4(structured_data, end_label, if_body)
-        self.assembly_code.append(assembly_output)
+        # print(structured_data)
+        assembly_output = self.process_conditions(structured_data, label_true=body_label, label_false=end_label, if_id=if_id)
+        formatted_assembly_condition = self.process_assembly_output(assembly_output, body_label, end_label)
+        self.assembly_code = self.assembly_code + formatted_assembly_condition
 
-    def generate_assembly(self, expr, label_true="IF_BODY_0", label_false="IF_END_0", depth=0, is_ands_left=False):
+    def process_assembly_output(self, assembly_condition,body_label, end_label):
+        # print(countList(assembly_output))
+        label_pose_list = countList(assembly_condition)
+        print(label_pose_list)
+        first_or_label = get_and_increment_first_or_label(label_pose_list)
+        # print(first_or_label)
+        for i in label_pose_list:
+            # print(i[0], i[1], i[2], i[3])
+            if i[2].startswith("OR_TRUE_") and i[3] is None:
+                assembly_condition[i[0]][i[1] - 1] = assembly_condition[i[0]][i[1] - 1] + " " + i[2] + "\n"
+            elif i[2].startswith("OR_TRUE_") and i[3] == "last_block_in_or":
+                assembly_condition[i[0]][i[1] - 1] = commands_revers[assembly_condition[i[0]][i[1] - 1].strip()] + " " + body_label
+                # print(assembly_output[i[0]][i[1]-1])
+            elif i[2] == "no_or_label_more" and i[3] is None:
+                assembly_condition[i[0]][i[1] - 1] = assembly_condition[i[0]][i[1] - 1] + " " + end_label + "\n"
+            elif i[2] == "no_or_label_more" and i[3] == "last_block":
+                assembly_condition[i[0]][i[1] - 1] = commands_revers[assembly_condition[i[0]][i[1] - 1].strip()] + " " + body_label
+                assembly_condition[i[0]].append(f"jmp {end_label}")
+
+        if first_or_label is not None:
+            assembly_condition.insert(0, first_or_label)
+        #else:
+        #    assembly_condition.insert(0, "OR_TRUE:")
+
+        formatted_assembly_condition = []
+        # print(assembly_condition)
+        for item in assembly_condition:
+            # print(item)
+            if isinstance(item, list):
+                for line in item:
+                    formatted_assembly_condition.append("\t" + line.strip(' ') + "\n")
+                    # print(line)
+
+            elif (item.strip()).startswith("OR_TRUE"):
+                formatted_assembly_condition.append("\n" + item.strip() + "\n")
+            else:
+                formatted_assembly_condition.append("\t" + item.strip() + "\n")
+                # print(item)
+        return formatted_assembly_condition
+
+
+
+
+
+    def process_conditions(self, expr, label_true="IF_BODY_0", label_false="IF_END_0", depth=0, if_id=0):
         commands = []
         indent = "    " * depth
 
         if isinstance(expr, LogicalOperation):
             if expr.operator == '||':
-                commands.append(f"{indent} # {expr.operator}")
-                next_label = f"OR_TRUE_{depth + 1}"
+                # commands.append(f"{indent} # {expr.operator}")
+                next_label = f"OR_TRUE_{depth + 1}_{if_id}"
                 # Nur für den rechten Teil der OR-Operation wird ein neues Label gesetzt
 
-                commands += self.generate_assembly(expr.left, label_true, next_label, depth + 1)
-                commands.append(f"{indent} # {expr.operator}, label_false={label_false}, label_true={label_true}, {next_label}")
-                commands += [f"{indent}{next_label}:"]  # Setze neues Label für den rechten Ausdruck
-                # commands += [f"{indent}{next_label}:"]  # Setze neues Label für den rechten Ausdruck
-                commands.append(f"{indent} # {expr.operator}")
-                commands += self.generate_assembly(expr.right, label_true, label_false, depth + 1)
+                commands += self.process_conditions(expr.left, label_true, next_label, depth + 1)
+                # commands.append(f"{indent} # {expr.operator}, label_false={label_false}, label_true={label_true}, {next_label}")
+                commands.append(f"{indent}{next_label}:")  # Setze neues Label für den rechten Ausdruck
+
+                commands += self.process_conditions(expr.right, label_true, label_false, depth + 1)
+                # commands.append(f"{indent} # {expr.operator}")
             elif expr.operator == '&&':
                 # commands.append(f"{indent} # {expr.operator}, label_false={label_false}, label_true={label_true}")
                 # Keine neuen Labels zwischen AND-Verknüpfungen, da beide Bedingungen wahr sein müssen
-                commands += self.generate_assembly(expr.left, label_true, label_false, depth + 1, is_ands_left=True)
-                commands.append(f"{indent} # {expr.operator}, label_false={label_false}, label_true={label_true}")
-                commands += self.generate_assembly(expr.right, label_true, label_false, depth + 1, is_ands_left=False)
+                commands += self.process_conditions(expr.left, label_true, label_false, depth + 1)
+                # commands.append(f"{indent} # {expr.operator}, label_false={label_false}, label_true={label_true}")
+                commands += self.process_conditions(expr.right, label_true, label_false, depth + 1, )
+                # commands.append(f"{indent} # {expr.operator}, label_false={label_false}, label_true={label_true}")
 
         elif isinstance(expr, RelationalOperation):
-            commands.append(f"\n{indent} # RelationalOperation(operator='{expr.operator}')")
-            left_value_code = process_values(expr.left, indent, 'rax')
-            right_value_code = process_values(expr.right, indent, 'rbx')
+            # commands.append(f"\n{indent} # RelationalOperation(operator='{expr.operator}')")
+            left_value_code = self.process_values(expr.left, indent, 'rax')
+            right_value_code = self.process_values(expr.right, indent, 'rbx')
 
             # Füge die generierten Codes für linke und rechte Werte hinzu
+            commands.append(f"\n{indent} # RelationalOperation(operator='{expr.operator}')")
             commands.append(f"{indent} # left={expr.left}")
-            commands.append(left_value_code)
             commands.append(f"{indent} # left={expr.right}")
-            commands.append(right_value_code)
-
-            # Füge den Vergleich und die Sprunglogik hinzu
-            commands.append(f"{indent} cmp rax, rbx")
-            if is_ands_left:
-                commands.append(f"{indent} HABLANSADABA")
-                commands.append(f"{indent} {comparison_code_revers[expr.operator]} {label_false}")
-                # commands.append(f"{indent} jmp {label_true}")
-            else:
-                commands.append(f"{indent} {comparison_code[expr.operator]} {label_true}")
-                # commands.append(f"{indent} jmp {label_false}")
+            commands.append([left_value_code,
+                             right_value_code,
+                             f"{indent} cmp rax, rbx",
+                             f"{indent} {comparison_code_revers[expr.operator]}",
+                             #f"{indent} {comparison_code_revers[expr.operator]} {label_false} {label_true}",
+                             ])
+            # commands.append(f"{indent} jmp {label_true}")
+            # commands.append(f"{indent} jmp {label_false}")
 
 
         elif isinstance(expr, UnaryOperation):
             if expr.operator == '!':
                 commands.append(f"\n{indent} # UnaryOperation(operator='{expr.operator}', operand={expr.operand})")
-                commands.append(f"{indent} movzx rax, byte ptr [{expr.operand.variable}]")
-                commands.append(f"{indent} test rax, rax")
-                if is_ands_left:
-                    commands.append(f"{indent} HABLANSADABA")
-                    commands.append(f"{indent} jz {label_false}\t# Springt zur {label_false}, wenn boolean False ist")
-                else:
-                    commands.append(f"{indent} jz {label_true}\t# Springt zur label_body, wenn boolean False ist")
-                # commands.append(f"{indent} jmp {label_false}")
+                commands.append([f"{indent} movzx rax, byte ptr [{expr.operand.variable}]",
+                                 f"{indent} test rax, rax",
+                                 # f"{indent} jz {label_false}"
+                                 f"{indent} jnz "
+                                 ])
+                # commands.append(f"{indent}# Springt, wenn boolean-value True ist")
 
         elif isinstance(expr, Value):
             # commands.append(process_values(expr, indent, 'rax'))
             commands.append(f"\n{indent} # Value(variable='{expr.variable}')")
-            commands.append(f"{indent} movzx rax, byte ptr [{expr.variable}]")
-            commands.append(f"{indent} test rax, rax ")
-            if is_ands_left:
-                commands.append(f"{indent} HABLANSADABA")
-                commands.append(f"{indent} jz {label_false}\t# Springt zur {label_false} wenn boolean_value falsch ist")
-                # commands.append(f"{indent} jmp {label_false}\t# sonst Springe zu nächsten Or_label")
-            else:
-                commands.append(f"{indent} jnz {label_true}\t# Springt zur {label_true} wenn boolean_value Wahr ist")
-                # commands.append(f"{indent} jmp {label_false}\t# sonst Springe zu nächsten {label_false}")
-
+            commands.append([f"{indent} movzx rax, byte ptr [{expr.variable}]",
+                             f"{indent} test rax, rax ",
+                             f"{indent} jz "
+                             ])
+            # commands.append(f"{indent}# Springt zur {label_false} wenn boolean_value falsch ist")
+            # commands.append(f"{indent} jmp {label_false}\t# sonst Springe zu nächsten Or_label")
         return commands
 
-    def generate_assembly1(self, expr, current_label, label_true="IF_BODY_0", label_false="IF_END_0", depth=0):
-        commands = []
-        indent = "    " * depth
 
-        if isinstance(expr, LogicalOperation):
-            if expr.operator == '||':
-                commands.append(f"{indent} # {expr.operator}")
-                new_label = f"OR_TRUE_{depth + 1}"
-                # Nur für den rechten Teil der OR-Operation wird ein neues Label gesetzt
-                commands += self.generate_assembly(expr.left, current_label, label_true, new_label, depth + 1)
-                commands += [f"{indent}{new_label}:"]  # Setze neues Label für den rechten Ausdruck
-                commands.append(f"{indent} # {expr.operator}")
-                commands += self.generate_assembly(expr.right, new_label, label_true, label_false, depth + 1)
-            elif expr.operator == '&&':
-                commands.append(f"{indent} # {expr.operator}, current_label={current_label}, label_false={label_false}, label_true={label_true}")
-                # Keine neuen Labels zwischen AND-Verknüpfungen, da beide Bedingungen wahr sein müssen
-                commands += self.generate_assembly(expr.left, current_label, current_label, label_false, depth + 1)
-                commands.append(f"{indent} # {expr.operator}, current_label={current_label}, label_false={label_false}, label_true={label_true}")
-                commands += self.generate_assembly(expr.right, current_label, label_true, label_false, depth + 1)
 
-        elif isinstance(expr, RelationalOperation):
-            commands.append(f"\n{indent} # RelationalOperation(operator='{expr.operator}')")
-            left_value_code = process_values(expr.left, indent, 'rax')
-            right_value_code = process_values(expr.right, indent, 'rbx')
-
-            # Füge die generierten Codes für linke und rechte Werte hinzu
-            commands.append(f"{indent} # left={expr.left}")
-            commands.append(left_value_code)
-            commands.append(f"{indent} # left={expr.right}")
-            commands.append(right_value_code)
-
-            # Füge den Vergleich und die Sprunglogik hinzu
-            commands.append(f"{indent} cmp rax, rbx")
-            commands.append(f"{indent} {comparison_code[expr.operator]} {label_true}")
-            commands.append(f"{indent} jmp {label_false}")
-
-        elif isinstance(expr, UnaryOperation):
-            if expr.operator == '!':
-                commands.append(f"\n{indent} # UnaryOperation(operator='{expr.operator}', operand={expr.operand})")
-                commands.append(f"{indent} movzx rax, byte ptr [{expr.operand.variable}]")
-                commands.append(f"{indent} test rax, rax")
-                commands.append(f"{indent} jz {label_true}\t# Springt zur label_body, wenn boolean False ist")
-                commands.append(f"{indent} jmp {label_false}")
-
-        elif isinstance(expr, Value):
-            # commands.append(process_values(expr, indent, 'rax'))
-            commands.append(f"\n{indent} # Value(variable='{expr.variable}')")
-            commands.append(f"{indent} movzx rax, byte ptr [{expr.variable}]")
-            commands.append(f"{indent} test rax, rax ")
-            commands.append(f"{indent} jnz {label_true}\t# Springt zur if-body wenn boolean_value Wahr ist")
-            commands.append(f"{indent} jmp {label_false}\t# sonst Springe zu nächsten Or_label")
-
-        return commands
-
-    def process_conditions(self, expression, label_body="IF_BODY_0", label_end="IF_END_0"):
+    def process_conditions1(self, expression, label_body="IF_BODY_0", label_end="IF_END_0"):
         label_counter = 0
         assembly_outputs = []
-
 
         def process_or(expression, depth=0, register='rax', or_label=None):
             nonlocal label_counter
             indent = '    ' * depth
 
-
-            #elif isinstance(expression, BinaryOperation):
+            # elif isinstance(expression, BinaryOperation):
             #    print(f"{indent}BinaryOperation(operator='{expression.operator}')")
             #    process_or(expression.left, depth + 1, register='rax')
             #    process_or(expression.right, depth + 1, register='rbx')
@@ -590,7 +600,7 @@ class CodeGenerator:
             if isinstance(expression, LogicalOperation):
                 or_label_id = ""
 
-                #print(expression)
+                # print(expression)
                 if expression.operator == '||':
                     # print(expression.operator)
                     print(f"{indent}LogicalOperation(operator='{expression.operator}')")
@@ -603,7 +613,8 @@ class CodeGenerator:
                         print(f"{indent * (depth + 1)} label_{label_counter}:")
                         print(f"{indent * (depth + 1)} movzx rax, byte ptr [{expression.left.variable}]")
                         print(f"{indent * (depth + 1)} test rax, rax ")
-                        print(f"{indent * (depth + 1)} jnz {label_body}\t# Springt zur if-body wenn boolean_value Wahr ist")
+                        print(
+                            f"{indent * (depth + 1)} jnz {label_body}\t# Springt zur if-body wenn boolean_value Wahr ist")
                         print(f"{indent * (depth + 1)} jmp label_{label_counter}\t# sonst Springe zu nächsten Or_label")
                     else:
                         print(f"{indent * (depth + 1)}", expression.left)
@@ -616,7 +627,8 @@ class CodeGenerator:
                         print(f"{indent * (depth + 1)} label_{label_counter}:")
                         print(f"{indent * (depth + 1)} movzx rax, byte ptr [{expression.right.variable}]")
                         print(f"{indent * (depth + 1)} test rax, rax")
-                        print(f"{indent * (depth + 1)} jnz {label_body}\t# Springt zur if-body wenn boolean_value Wahr ist")
+                        print(
+                            f"{indent * (depth + 1)} jnz {label_body}\t# Springt zur if-body wenn boolean_value Wahr ist")
                         print(f"{indent * (depth + 1)} jmp label_{label_counter}\t# sonst Springe zu nächsten Or")
                     else:
                         print(f"{indent * (depth + 1)}", expression.right)
@@ -667,7 +679,7 @@ class CodeGenerator:
 
             elif isinstance(expression, LogicalOperation):
                 or_label_id = ""
-                #if expression.operator == '||':
+                # if expression.operator == '||':
                 # print(f"{indent}LogicalOperation(operator='{expression.operator}')")
                 #    label_counter += 1
                 #    or_label_id = f"or_label_{label_counter}"
@@ -684,7 +696,6 @@ class CodeGenerator:
                     process_and(expression.left, depth + 1, or_label=or_label_id)
                     print(f"{indent} jne {or_label_id}'")
                     process_and(expression.right, depth + 1, or_label=or_label_id)
-
 
                 # print_expression(expression.right, depth + 1, or_label=or_label_id)
                 # print(f'{indent}{expression.operator}')
@@ -704,7 +715,7 @@ class CodeGenerator:
 
         # process_or(expression)
         process_or(expression)
-        #print("\n\n\n\n")
+        # print("\n\n\n\n")
         exit(0)
         process_and(expression)
 
@@ -719,337 +730,6 @@ class CodeGenerator:
 
 
 
-
-
-
-
-    def process_condition33(self, condition: dict, end_label):
-        # print(condition)
-        # condition = condition.get('condition')
-        # print(condition.get('left'))
-        # for i in condition:
-        # print(condition.items())
-        self.deep_search(condition, 0)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    def deep_search1(self, condition, register, indent=0):
-        indent_space = '_ ' * indent  # Erzeuge die entsprechende Anzahl von Einrückungen
-        if isinstance(condition, dict):
-            #if(self.has_right_node(condition)):
-            #    print("Ja, ich habe eine right knoten")
-            #else:
-            #    print("Nein, ich habe keine right knoten")
-            for key, value in condition.items():
-                if isinstance(value, dict):
-
-                    print(f"{indent_space} {key.capitalize()}:")
-                    # if key.capitalize() == 'Left'
-
-                    self.deep_search1(value, 'rax', indent + 1)
-                elif isinstance(value, list):
-                    if key == 'operator':
-                        print(f"{indent_space} {key.capitalize()}: {', '.join(value)}")
-                        print(f"    {self.get_jump_instruction2(', '.join(value))} end_label")
-
-                    else:
-                        print(f"{indent_space} {key.capitalize()}:")
-                    for item in value:
-                        self.deep_search1(item, 'rax', indent + 1)
-                else:
-                    if key == 'variable':
-                        print(f"{indent_space} {key.capitalize()}: {value}")
-                        print(f'    mov rax, [{value}]')
-                        # self.assembly_code.append(f'    mov rax, [{}]')
-                    elif key == 'int_value':
-                        print(f"{indent_space} {key.capitalize()}: {value}")
-                        print(f'    mov rax, {value}')
-
-        elif isinstance(condition, list):
-            for item in condition:
-                self.deep_search1(item, 'rax', indent)
-
-
-    def get_jump_instruction2(self, operator):
-        instructions = {
-            '==': 'jne',
-            '!=': 'je',
-            '<': 'jge',
-            '>': 'jle',
-            '<=': 'jg',
-            '>=': 'jl',
-            '&&': 'je',
-            '||': 'jne'
-        }
-        return instructions.get(operator, 'jmp')
-
-
-
-
-
-
-
-
-
-
-    def process_condition1(self, condition, end_label="if_end_0", depth=0):
-        indent = '    ' * depth
-        print(f"{indent}Starting condition processing at depth {depth}.")
-
-        if 'left' in condition:
-            print(f"{indent}Processing left part of condition...")
-            self.process_condition(condition['left'], end_label, depth + 1)
-
-        if 'value' in condition:
-            if 'variable' in condition['value']:
-                print(f"{indent}Loading variable '{condition['value']['variable']}' into rax.")
-                self.assembly_code.append(f"    mov rax, [{condition['value']['variable']}]")
-            elif 'int_value' in condition['value']:
-                print(f"{indent}Loading integer value '{condition['value']['int_value']}' into rax.")
-                self.assembly_code.append(f"    mov rax, {condition['value']['int_value']}")
-
-        if 'rights' in condition:
-            if 'value' in condition['rights'][0]:
-                if 'variable' in condition['rights'][0]['value']:
-                    right_var = condition['rights'][0]['value']['variable']
-                    print(f"{indent}Loading right value '{right_var}' into rbx for comparison.")
-                    self.assembly_code.append(f"    mov rbx, [{right_var}]")
-                elif 'int_value' in condition['rights'][0]['value']:
-                    right_int = condition['rights'][0]['value']['int_value']
-                    print(f"{indent}Loading integer value '{right_int}' into rbx for comparison.")
-                    self.assembly_code.append(f"    mov rbx, {right_int}")
-                self.assembly_code.append(f"    cmp rax, rbx")
-
-        if 'operator' in condition:
-            operator = condition['operator'][0]
-            print(f"{indent}Operator '{operator}' detected, setting up control flow.")
-            if operator == '==':
-                self.assembly_code.append(f"    je {end_label}")
-            elif operator == '!=':
-                self.assembly_code.append(f"    jne {end_label}")
-            elif operator == '&&':
-                self.assembly_code.append(f"    test rax, rax")
-                self.assembly_code.append(f"    je {end_label}")
-            elif operator == '||':
-                next_label = f"label_{self.if_statement_counter}"
-                self.if_statement_counter += 1
-                self.assembly_code.append(f"    test rax, rax")
-                self.assembly_code.append(f"    jne {next_label}")
-                self.assembly_code.append(f"{next_label}:")
-
-        print(f"{indent}Ending condition processing at depth {depth}.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-    def has_right_node(self, node):
-        """
-        Überprüft rekursiv, ob ein Knoten im AST eine "rights" Node hat.
-
-        Args:
-        node (dict): Der zu überprüfende Knoten im AST.
-
-        Returns:
-        bool: True, wenn der Knoten eine "rights" Node enthält, sonst False.
-        """
-        if 'rights' in node:
-            return True  # Direkte Überprüfung, ob "rights" im aktuellen Knoten existiert
-        for key, value in node.items():
-            if isinstance(value, dict):
-                # Rekursiver Aufruf für verschachtelte Dictionaries
-                if self.has_right_node(value):
-                    return True
-            elif isinstance(value, list):
-                # Durchlaufe jedes Element der Liste, wenn es Dictionaries enthalten könnte
-                for item in value:
-                    if isinstance(item, dict) and self.has_right_node(item):
-                        return True
-        return False  # Keine "rights" Node gefunden
-
-    def deep_search3(self, condition, indent=0):
-        indent_space = '_ ' * indent  # Erzeuge die entsprechende Anzahl von Einrückungen
-        if isinstance(condition, dict):
-            for key, value in condition.items():
-                if isinstance(value, dict):
-                    print(f"{indent_space} {key.capitalize()}:")
-                    self.deep_search(value, indent + 1)
-                elif isinstance(value, list):
-                    if key == 'operator':
-                        print(f"{indent_space} {key.capitalize()}: {value}")
-                    else:
-                        print(f"{indent_space} {key.capitalize()}:")
-                    for item in value:
-                        self.deep_search(item, indent + 1)
-                else:
-                    if key == 'variable' or key == 'int_value':
-                        print(f"{indent_space} {key.capitalize()}: {value}")
-                    # elif key == 'operator':
-                    #    print(f"{indent_space}    Operators: {', '.join(value)}")
-        elif isinstance(condition, list):
-            for item in condition:
-                self.deep_search(item, indent)
-
-    def deep_search2(self, condition, end_label, indent=0):
-        if isinstance(condition, dict):
-            # Überprüfe jede Eigenschaft im Dictionary
-            for key, value in condition.items():
-                if key in ['left', 'right']:  # Für 'left' und 'right' spezielle Einrückung vornehmen
-                    print('    ' * indent + key.capitalize() + ':')
-                    # Erhöhe die Einrückung für die untergeordneten Elemente
-                    self.deep_search(value, end_label, indent + 1)
-                elif key == 'operator':  # Direkte Ausgabe der Operatoren auf der aktuellen Ebene
-                    print('    ' * indent + f"Operators: {', '.join(value)}")
-                else:
-                    # Für Werte direkt unter 'left' oder 'right'
-                    if key == 'value':
-                        if 'variable' in value:
-                            print('    ' * (indent + 1) + f"Variable: {value['variable']}")
-                        elif 'int_value' in value:
-                            print('    ' * (indent + 1) + f"Int_value: {value['int_value']}")
-                    if isinstance(value, (dict, list)):  # Falls der Wert ein weiteres Dictionary oder Liste ist
-                        self.deep_search(value, end_label, indent + 1)
-        elif isinstance(condition, list):
-            # Behandle Listen, die mehr Bedingungen oder Operatoren enthalten können
-            for item in condition:
-                self.deep_search(item, end_label, indent)
-
-    def deep_search1(self, condition, end_label):
-        if isinstance(condition, dict):
-            # Überprüfe jede Eigenschaft im Dictionary
-            for key, value in condition.items():
-                if key == 'operator':  # Prüfe, ob der aktuelle Schlüssel 'operator' ist
-                    print(f"Operators: {', '.join(value)}")  # Gebe alle Operatoren aus
-                # Rekursiver Aufruf, falls es ein verschachteltes Dictionary oder eine Liste ist
-                if isinstance(value, dict):
-                    self.deep_search(value, end_label)
-                elif isinstance(value, list):
-                    # Behandle Listen, die mehr Bedingungen oder Operatoren enthalten können
-                    for item in value:
-                        self.deep_search(item, end_label)
-                else:
-                    # Prüfe spezielle Schlüssel und gib relevante Daten aus
-                    if key == 'variable' or key == 'int_value':
-                        print(f"{key.capitalize()}: {value}")
-
-    def get_jump_instruction1(self, operator, end_label):
-        # Liefert die passende Sprunganweisung basierend auf dem Operator
-        return {
-            '==': f'jne {end_label}',  # Springe, wenn nicht gleich
-            '!=': f'je {end_label}',  # Springe, wenn gleich
-            '<': f'jge {end_label}',  # Springe, wenn nicht kleiner
-            '>': f'jle {end_label}',  # Springe, wenn nicht größer
-            '<=': f'jg {end_label}',  # Springe, wenn größer
-            '>=': f'jl {end_label}',  # Springe, wenn kleiner
-            '&&': f'je {end_label}',  # Springe bei Wahrheit (linker Operand wahr und rechter wird überprüft)
-            '||': f'jne {end_label}'  # Springe, wenn einer der Operanden wahr ist
-        }.get(operator, f'jmp {end_label}')
-
-    '''
-    def process_condition(self, condition, end_label):
-        # Tiefes Durchsuchen, um auf den innersten Teil der Bedingung zu reagieren
-        if 'logical' in condition:
-            self.process_unary_expression(condition, end_label)
-        elif 'ops' in condition and 'left' in condition:
-            self.process_logical_expression(condition, end_label)
-        elif 'value' in condition:
-            self.process_primary_expression(condition, end_label)
-        else:
-            # Für jede andere mögliche Struktur rekursiv durchgehen
-            self.deep_search(condition, end_label)
-
-    def deep_search(self, condition, end_label):
-        if isinstance(condition, dict):
-            for key, value in condition.items():
-                if isinstance(value, dict):
-                    # Rekursiver Aufruf für jedes Dictionary
-                    self.process_condition(value, end_label)
-                elif isinstance(value, list):
-                    # Liste könnte weitere Bedingungen oder Ausdrücke enthalten
-                    for item in value:
-                        if isinstance(item, dict):
-                            self.deep_search(item, end_label)
-
-    def process_unary_expression(self, expression, end_label):
-        inner_condition = expression['condition']
-        self.process_condition(inner_condition, end_label)
-        if expression['logical'] == '!':
-            self.assembly_code.append('    xor rax, 1  # Logical NOT')
-            self.assembly_code.append(f'    test rax, rax')
-            self.assembly_code.append(f'    je {end_label}')
-        elif expression['logical'] == '-':
-            self.assembly_code.append('    neg rax  # Unary minus')
-
-    def process_logical_expression(self, expression, end_label):
-        left_condition = expression['left']
-        self.process_condition(left_condition, end_label)
-        for op, right in zip(expression.get('ops', []), expression.get('rights', [])):
-            if op == '&&':
-                self.assembly_code.append(f'    jne {end_label}')
-            elif op == '||':
-                continue_label = f"continue_{len(self.assembly_code)}"
-                self.assembly_code.append(f'    je {continue_label}')
-                self.process_condition(right, end_label)
-                self.assembly_code.append(f'{continue_label}:')
-
-    def process_primary_expression(self, expression, end_label):
-        if 'variable' in expression['value']:
-            self.assembly_code.append(f'    mov rax, [{expression["value"]["variable"]}]')
-        elif 'int_value' in expression['value']:
-            self.assembly_code.append(f'    mov rax, {expression["value"]["int_value"]}')
-        self.assembly_code.append(f'    cmp rax, 0')
-        self.assembly_code.append(f'    je {end_label}')
-    '''
-
-    def process_condition1(self, condition, end_label):
-        # Den Schlüssel und den Wert aus dem Operators-Dictionary holen
-        operator_key, operator_value = next(iter(condition["Operators"].items()))
-
-        self.assembly_code.append(f'    mov rax, [{condition["value1"]["variable"]}]')
-        self.assembly_code.append(f'    mov rbx, [{condition["value2"]["variable"]}]')
-        self.assembly_code.append(f'    cmp rax, rbx')
-
-        # Verarbeiten Sie den Operator dynamisch
-        if operator_value == "==":
-            self.assembly_code.append(f'    jne {end_label} # Springt, wenn Bedingung NICHT erfüllt ist')
-        elif operator_value == "!=":
-            self.assembly_code.append(f'    je {end_label} # Springt, wenn Bedingung NICHT erfüllt ist')
-
-        # Erweitern Sie diese Logik um weitere Vergleichsoperatoren
-        # Beispiel für 'größer als'
-        elif operator_value == ">":
-            self.assembly_code.append(f'    jle {end_label} # Springt, wenn Bedingung NICHT erfüllt ist')
-        elif operator_value == "<":
-            self.assembly_code.append(f'    jge {end_label} # Springt, wenn Bedingung NICHT erfüllt ist')
-
     def save_assembly_code(self, code, output_file):
         # Open the output file in write mode.
         with open(output_file, 'w+') as file:
@@ -1063,29 +743,29 @@ class CodeGenerator:
         print("Semantically checked AST loaded for code generation.")
 
     def add_pushs(self):
-        self.assembly_code.append('    push rbp')
-        self.assembly_code.append('    mov rbp, rsp')
-        self.assembly_code.append('    sub rsp, 16   # Stack auf 16-Byte-Grenze ausrichten')
-        self.assembly_code.append('    push rbx')
-        self.assembly_code.append('    push r11')
-        self.assembly_code.append('    push r12')
-        self.assembly_code.append('    push r13')
-        self.assembly_code.append('    push r14')
-        self.assembly_code.append('    push r15')
-        self.assembly_code.append('    push rax')
-        self.assembly_code.append('    push rcx')
-        self.assembly_code.append('    push rdi')
+        self.assembly_code.append('    push rbp\n')
+        self.assembly_code.append('    mov rbp, rsp\n')
+        self.assembly_code.append('    sub rsp, 16   # Stack auf 16-Byte-Grenze ausrichten\n')
+        self.assembly_code.append('    push rbx\n')
+        self.assembly_code.append('    push r11\n')
+        self.assembly_code.append('    push r12\n')
+        self.assembly_code.append('    push r13\n')
+        self.assembly_code.append('    push r14\n')
+        self.assembly_code.append('    push r15\n')
+        self.assembly_code.append('    push rax\n')
+        self.assembly_code.append('    push rcx\n')
+        self.assembly_code.append('    push rdi\n\n')
 
     def add_pops(self):
-        self.assembly_code.append('\nepilog:')
-        self.assembly_code.append('    pop rdi')
-        self.assembly_code.append('    pop rcx')
-        self.assembly_code.append('    pop rax')
-        self.assembly_code.append('    pop r15')
-        self.assembly_code.append('    pop r14')
-        self.assembly_code.append('    pop r13')
-        self.assembly_code.append('    pop r12')
-        self.assembly_code.append('    pop r11')
-        self.assembly_code.append('    pop rbx')
-        self.assembly_code.append('    mov rsp, rbp')
-        self.assembly_code.append('    pop rbp\n')
+        self.assembly_code.append('\n\nepilog:\n')
+        self.assembly_code.append('    pop rdi\n')
+        self.assembly_code.append('    pop rcx\n')
+        self.assembly_code.append('    pop rax\n')
+        self.assembly_code.append('    pop r15\n')
+        self.assembly_code.append('    pop r14\n')
+        self.assembly_code.append('    pop r13\n')
+        self.assembly_code.append('    pop r12\n')
+        self.assembly_code.append('    pop r11\n')
+        self.assembly_code.append('    pop rbx\n')
+        self.assembly_code.append('    mov rsp, rbp\n')
+        self.assembly_code.append('    pop rbp\n\n')

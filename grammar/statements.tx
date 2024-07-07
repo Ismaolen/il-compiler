@@ -70,6 +70,15 @@ else_body_curly_braces:
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
+While_Loop:
+    'while' '(' condition=Condition ')'
+    '{'
+    body*=Declarations_or_Assignment
+    '}'
+;
+
+///////////////////////////////////////////////////////////////////////////////////////
+
 Declarations_or_Assignment:
     Declarations+=Declarations |
     Assignments+=Assignment |
