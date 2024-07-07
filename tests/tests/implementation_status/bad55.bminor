@@ -2,7 +2,7 @@ b: boolean;
 
 c: char = 'q';
 
-if( c == "hallo" )
+if( c == "q" )
 {
     j: integer = 100;
     b = false;

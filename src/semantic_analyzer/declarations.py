@@ -10,14 +10,18 @@ class DeclarationsAnalyzer:
 
         self.initialized_variables = {}
         self.uninitialized_variables = {}
+        self.initialized_arrays = {}
+        self.uninitialized_arrays = {}
         self.depth = 0
 
-    def analyze(self, declarations, initialized_variables={}, uninitialized_variables={}, depth=0):
+    def analyze(self, declarations, initialized_variables, uninitialized_variables, initialized_arrays, uninitialized_arrays, depth=0):
         """
         Performs semantic analysis on the declarations to ensure variable declarations and uses are valid.
         :param declarations: Declaration node.
         :param initialized_variables: Initialized variables to be used in assignments.
         :param uninitialized_variables: Uninitialized variables to be assigned in assignments.
+        :param initialized_arrays: Initialized arrays to be used in printing.
+        :param uninitialized_arrays: Uninitialized arrays to be assigned in printing.
         :param depth: Depth of the node.
         """
 
@@ -25,13 +29,15 @@ class DeclarationsAnalyzer:
 
         self.initialized_variables = initialized_variables
         self.uninitialized_variables = uninitialized_variables
+        self.initialized_arrays = initialized_arrays
+        self.uninitialized_arrays = uninitialized_arrays
         self.depth = depth
 
         self.get_defined_variables(declarations)
 
         print_status("Semantic analysis on declarations completed.", True)
 
-        return [self.initialized_variables, self.uninitialized_variables]
+        return [self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays]
 
     def get_defined_variables(self, node):
         """
@@ -40,16 +46,14 @@ class DeclarationsAnalyzer:
         """
 
         for declaration in node:
-            if ('variable_declaration_without_initialization' in declaration and
-                    declaration['variable_declaration_without_initialization'] is not None):
+            if 'variable_declaration_without_initialization' in declaration and declaration['variable_declaration_without_initialization'] is not None:
 
                 variable = declaration['variable_declaration_without_initialization']
                 var_name = variable['name']  # Get the variable name from the declaration.
                 var_type = variable['type']  # Get the variable type from the declaration.
                 self.push_back_uninitialized_variable(var_name, self.depth, var_type)
                 continue
-            elif ('variable_declaration_with_single_value_initialization' in declaration and
-                    declaration['variable_declaration_with_single_value_initialization'] is not None):
+            elif 'variable_declaration_with_single_value_initialization' in declaration and declaration['variable_declaration_with_single_value_initialization'] is not None:
 
                 variable = declaration['variable_declaration_with_single_value_initialization']
                 self.check_decl_types(variable)  # Check if variable declaration has correct type.
@@ -57,8 +61,7 @@ class DeclarationsAnalyzer:
                 var_type = variable['type']  # Get the variable type from the declaration.
                 self.push_back_initialized_variable(var_name, self.depth, var_type)
                 continue
-            elif ('variable_declaration_with_arithmetic_operations' in declaration and
-                    declaration['variable_declaration_with_arithmetic_operations'] is not None):
+            elif 'variable_declaration_with_arithmetic_operations' in declaration and declaration['variable_declaration_with_arithmetic_operations'] is not None:
 
                 expression = declaration['variable_declaration_with_arithmetic_operations']
                 var_name = expression['name']  # Get the variable name from the declaration.
@@ -66,17 +69,15 @@ class DeclarationsAnalyzer:
                 self.push_back_initialized_variable(var_name, self.depth, var_type)
                 self.check_arithmetic_types(var_name, expression['expression'])  # Check if variable declaration operation has correct type.
                 continue
-            elif ('array_declaration_without_initialization' in declaration and
-                    declaration['array_declaration_without_initialization'] is not None):
+            elif 'array_declaration_without_initialization' in declaration and declaration['array_declaration_without_initialization'] is not None:
 
                 array_analyzer = ArrayAnalyzer()
-                array_analyzer.analyze(declaration, self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that array declarations are correct.
+                [self.initialized_arrays, self.uninitialized_arrays] = array_analyzer.analyze(declaration, self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that array declarations are correct.
                 continue
-            elif ('array_declaration_with_initialization' in declaration and
-                    declaration['array_declaration_with_initialization'] is not None):
+            elif 'array_declaration_with_initialization' in declaration and declaration['array_declaration_with_initialization'] is not None:
 
                 array_analyzer = ArrayAnalyzer()
-                array_analyzer.analyze(declaration, self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that array declarations are correct.
+                [self.initialized_arrays, self.uninitialized_arrays] = array_analyzer.analyze(declaration, self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that array declarations are correct.
                 continue
 
     def push_back_initialized_variable(self, var_name, dep, var_type):

@@ -1,0 +1,21 @@
+intarr: array [5] integer = {1,2,3,4,5};
+cmonths: array [3] char = {'J','F','M'};
+smonths: array [3] string = {"January","February","March"};
+cha: char = 'g';
+
+print "Hello", "\n";
+print "Character: ", cha, "\n";
+print intarr[1], ", ", intarr[2], "\n";
+print "The month after February is: ", smonths[2], "\n";
+
+
+
+x: integer = 3;
+y: integer = 1;
+intarr2: array [x] integer = {1,2,3};
+
+print p;
+
+//print p; //p does not exist
+//print intarr2[p], ", ", intarr2[x], "\n"; //p does not exist
+//print intarr2[-1], ", ", intarr2[0], "\n";  //Wrong indexes

@@ -3,4 +3,4 @@ str: string = "hello";
 
 intarr: array [x] string = {"1","2","3","4","5"};
 
-intar[3] = str;
+intarr[3] = str;

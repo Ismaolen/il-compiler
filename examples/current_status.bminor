@@ -21,9 +21,9 @@ z = 5;
 o: integer = 5;
 p: integer = 5;
 w: integer = 5;
-u = y * x / w + p - o * z;
-u = (y * x) / ((w + p - o) * z);
-u = 555 - (y * x) / ((w + p - o) * z) + 444 - 222 + 544 - 888 * 333 / 333 / 2 * 67;
+//u = y * x / w + p - o * z;
+//u = (y * x) / ((w + p - o) * z);
+//u = 555 - (y * x) / ((w + p - o) * z) + 444 - 222 + 544 - 888 * 333 / 333 / 2 * 67;
 
 // Character variable with value or without initialization
 c: char;

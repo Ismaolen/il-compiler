@@ -10,14 +10,18 @@ class AssignmentsAnalyzer:
 
         self.initialized_variables = {}
         self.uninitialized_variables = {}
+        self.initialized_arrays = {}
+        self.uninitialized_arrays = {}
         self.depth = 0
 
-    def analyze(self, assignments, initialized_variables, uninitialized_variables, depth=0):
+    def analyze(self, assignments, initialized_variables, uninitialized_variables, initialized_arrays, uninitialized_arrays, depth=0):
         """
         Performs semantic analysis on the assignments to ensure variable declarations and uses are valid.
         :param assignments: Declaration node.
         :param initialized_variables: Initialized variables to be used in assignments.
         :param uninitialized_variables: Uninitialized variables to be assigned in assignments.
+        :param initialized_arrays: Initialized arrays to be used in printing.
+        :param uninitialized_arrays: Uninitialized arrays to be assigned in printing.
         :param depth: Depth of the node.
         """
 
@@ -25,13 +29,15 @@ class AssignmentsAnalyzer:
 
         self.initialized_variables = initialized_variables
         self.uninitialized_variables = uninitialized_variables
+        self.initialized_arrays = initialized_arrays
+        self.uninitialized_arrays = uninitialized_arrays
         self.depth = depth
 
         self.check_assign_types(assignments)
 
         print_status("Semantic analysis on assignments completed.", True)
 
-        return [self.initialized_variables, self.uninitialized_variables]
+        return [self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays]
 
     def check_assign_types(self, node):
         """
@@ -48,15 +54,15 @@ class AssignmentsAnalyzer:
                 continue
             elif 'array_single_value_assignment' in assignment and assignment is not None:
                 array_analyzer = ArrayAnalyzer()
-                array_analyzer.check_array_assign(assignment['array_single_value_assignment'], self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that singular array assignments are correct.
+                [self.initialized_arrays, self.uninitialized_arrays] = array_analyzer.check_array_assign(assignment['array_single_value_assignment'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that singular array assignments are correct.
                 continue
             elif 'array_assignment_with_arithmetic_operations' in assignment and assignment is not None:
                 array_analyzer = ArrayAnalyzer()
-                array_analyzer.check_array_arithmetic_assign(assignment['array_assignment_with_arithmetic_operations'], self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that arithmetic assignments are correct.
+                [self.initialized_arrays, self.uninitialized_arrays] = array_analyzer.check_array_arithmetic_assign(assignment['array_assignment_with_arithmetic_operations'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that arithmetic assignments are correct.
                 continue
 
         array_analyzer = ArrayAnalyzer()
-        array_analyzer.remove_unscoped_arrays(self.depth)  # Remove scoped arrays
+        [self.initialized_arrays, self.uninitialized_arrays] = array_analyzer.remove_unscoped_arrays(self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Remove scoped arrays
 
     def push_back_initialized_variable(self, var_name, dep, var_type):
         """

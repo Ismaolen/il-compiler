@@ -1,1 +1,1 @@
-months: array [3] string = {"J","F","M"};
+months: array [3] string = {"J","F",M};

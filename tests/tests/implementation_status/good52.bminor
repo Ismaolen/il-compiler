@@ -1,6 +1,6 @@
 b: boolean = true;
 
-if( 10 == b )
+if( true == b )
 {
     j: integer = 100;
     b = false;

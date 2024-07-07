@@ -3,6 +3,7 @@ from src.semantic_analyzer.declarations import DeclarationsAnalyzer
 from src.semantic_analyzer.assignments import AssignmentsAnalyzer
 from src.semantic_analyzer.statements import StatementsAnalyzer
 from src.semantic_analyzer.zero_division import ZeroDivisionAnalyzer
+from src.semantic_analyzer.prints import PrintAnalyzer
 from src.data_storage import load_data_from_json, save_data_in_json_format
 
 
@@ -58,6 +59,8 @@ class SemanticAnalyzer:
         self.ast = None
         self.initialized_variables = {}
         self.uninitialized_variables = {}
+        self.initialized_arrays = {}
+        self.uninitialized_arrays = {}
 
     def load_ast(self, input_file):
         """
@@ -84,15 +87,19 @@ class SemanticAnalyzer:
         for block in self.ast['Model']:
             if 'Declarations' in block and block['Declarations'] is not None:
                 declarations_analyzer = DeclarationsAnalyzer()
-                [self.initialized_variables, self.uninitialized_variables] = declarations_analyzer.analyze(block['Declarations'])  # Initialize a dictionary to track defined variables.
+                [self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays] = declarations_analyzer.analyze(block['Declarations'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays)  # Initialize a dictionary to track defined variables.
                 continue
             elif 'Assignments' in block and block['Assignments'] is not None:
                 assignments_analyzer = AssignmentsAnalyzer()
-                [self.initialized_variables, self.uninitialized_variables] = assignments_analyzer.analyze(block['Assignments'], self.initialized_variables, self.uninitialized_variables)  # Make sure that assignments are correct.
+                [self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays] = assignments_analyzer.analyze(block['Assignments'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays)  # Make sure that assignments are correct.
                 continue
             elif 'Statements' in block and block['Statements'] is not None:
                 statements_analyzer = StatementsAnalyzer()
-                [self.initialized_variables, self.uninitialized_variables] = statements_analyzer.analyze(block['Statements'], self.initialized_variables, self.uninitialized_variables)  # Make sure that statements are correct.
+                [self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays] = statements_analyzer.analyze(block['Statements'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays)  # Make sure that statements are correct.
+                continue
+            elif 'PrintStatements' in block and block['PrintStatements'] is not None:
+                print_analyzer = PrintAnalyzer()
+                print_analyzer.analyze(block['PrintStatements'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays)  # Make sure that print statements are correct.
                 continue
 
         zero_division_analyzer = ZeroDivisionAnalyzer()
@@ -106,7 +113,7 @@ class SemanticAnalyzer:
         :param output_file: Path to the output file.
         """
         if self.ast is None:
-            print_status("AST Availibility", Exception("No AST available to save."))
+            print_status("AST Availability", Exception("No AST available to save."))
         # Convert the AST to a savable format and save it
         save_data_in_json_format(self.ast, output_file)
         print_status(f"Semantically checked AST saved in {output_file}", True)

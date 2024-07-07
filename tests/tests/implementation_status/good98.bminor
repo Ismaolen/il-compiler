@@ -2,4 +2,4 @@ x: integer = 3;
 
 intarr: array [5] boolean = {true,false,true,false,true};
 
-intar[x] = false;
+intarr[x] = false;

@@ -51,9 +51,11 @@ def run_test_dir(test_path, assembly_path, test_type, print_error):
         output_filename = assembly_path / Path(filename)
 
         if print_error:
-            result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename), "--ll", "2"])
+            result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename), "--ll", "1"], capture_output=True, text=True)
+            print("stderr:", result.stderr)
         else:
-            result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename)], capture_output=True, text=True)
+            #result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename)], capture_output=True, text=True)
+            result = subprocess.run(["python", "./main.py", "--in", str(test_file), "--out", str(output_filename)], capture_output=True, text=True)
 
         if result.returncode == 0:
             if test_type == "good":
@@ -106,7 +108,7 @@ def run_test_parser(print_error):
                     input_file = folder_path / Path(file_name)
 
             if print_error:
-                result = subprocess.run(["python", "./main.py", "--in", str(input_file) , "--out", str(output_file), "--ll", "2", "--pt", "1"])
+                result = subprocess.run(["python", "./main.py", "--in", str(input_file) , "--out", str(output_file), "--ll", "1", "--pt", "1"])
             else:
                 result = subprocess.run(["python", "./main.py", "--in", str(input_file) , "--out", str(output_file), "--pt", "1"], capture_output=True, text=True)
 

@@ -35,8 +35,7 @@ class ZeroDivisionAnalyzer:
         """
 
         for declaration in node:
-            if ('variable_declaration_with_arithmetic_operations' in declaration and
-                  declaration['variable_declaration_with_arithmetic_operations'] is not None):
+            if 'variable_declaration_with_arithmetic_operations' in declaration and declaration['variable_declaration_with_arithmetic_operations'] is not None:
                 expression = declaration['variable_declaration_with_arithmetic_operations']
                 self.check_expression(expression['name'], expression['expression'])  # Check if variable declaration operation has correct type.
                 continue

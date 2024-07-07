@@ -28,10 +28,10 @@ def parser_init():
         action="store",
         dest="in_file",
         nargs='?',
-        const='examples/json.bminor',
+        const='examples/expresample.bminor',
         required=False,
         type=str,
-        default='examples/json.bminor'
+        default='examples/expresample.bminor'
     )
 
     parser.add_argument(

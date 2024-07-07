@@ -9,14 +9,18 @@ class ArrayAnalyzer:
 
         self.initialized_variables = {}
         self.uninitialized_variables = {}
+        self.initialized_arrays = {}
+        self.uninitialized_arrays = {}
         self.depth = 0
 
-    def analyze(self, array_declaration, initialized_variables, uninitialized_variables, depth=0):
+    def analyze(self, array_declaration, initialized_variables, uninitialized_variables, initialized_arrays, uninitialized_arrays, depth=0):
         """
         Performs semantic analysis on arrays to ensure declarations and uses are valid.
         :param array_declaration: Array operation to analyze.
         :param initialized_variables: Initialized variables to be used in assignments.
         :param uninitialized_variables: Uninitialized variables to be assigned in assignments.
+        :param initialized_arrays: Initialized arrays to be used in printing.
+        :param uninitialized_arrays: Uninitialized arrays to be assigned in printing.
         :param depth: Depth of the node.
         """
 
@@ -24,11 +28,15 @@ class ArrayAnalyzer:
 
         self.initialized_variables = initialized_variables
         self.uninitialized_variables = uninitialized_variables
+        self.initialized_arrays = initialized_arrays
+        self.uninitialized_arrays = uninitialized_arrays
         self.depth = depth
 
         self.check(array_declaration)
 
         print_status("Semantic analysis on arrays completed.", True)
+
+        return [self.initialized_arrays, self.uninitialized_arrays]
 
     def check(self, declaration):
         """
@@ -43,7 +51,7 @@ class ArrayAnalyzer:
             array_name = array['name']  # Get the array name from the declaration.
             array_type = array['type']  # Get the array type from the declaration.
             array_size = array['size']  # Get the array size from the declaration.
-            self.check_size(array_name, array_type, array_size)  # Check if array size is valid.
+            self.check_size(array_name, array_size)  # Check if array size is valid.
             self.push_back_uninitialized_array(array_name, self.depth, array_type, array_size)
         elif ('array_declaration_with_initialization' in declaration and
               declaration['array_declaration_with_initialization'] is not None):
@@ -52,15 +60,14 @@ class ArrayAnalyzer:
             array_name = array['name']  # Get the array name from the declaration.
             array_type = array['type']  # Get the array type from the declaration.
             array_size = array['size']  # Get the array size from the declaration.
-            self.check_size(array_name, array_type, array_size)  # Check if array size is valid.
+            self.check_size(array_name, array_size)  # Check if array size is valid.
             self.check_decl_types(array)  # Check if array declaration has correct type.
             self.push_back_initialized_array(array_name, self.depth, array_type, array_size)
 
-    def check_size(self, array_name, array_type, array_size):
+    def check_size(self, array_name, array_size):
         """
         Check the array operation.
         :param array_name: Array name.
-        :param array_type: Array type.
         :param array_size: Array size.
         """
 
@@ -73,7 +80,7 @@ class ArrayAnalyzer:
             variable = array_size['variable_size']
             variable_type = self.get_variable_type(variable, 1)
 
-            if variable_type != array_type:
+            if variable_type != 'integer':
                 print_status("Size type", Exception(f"'{array_name}' has wrong type of size: '{variable}' is type '{variable_type}' and not '{array_type}' "))
 
     def push_back_initialized_array(self, array_name, dep, array_type, array_size):
@@ -85,11 +92,11 @@ class ArrayAnalyzer:
         :param array_size: Array size.
         """
 
-        if (ArrayAnalyzer, dep) in ArrayAnalyzer.initialized_arrays:
+        if (array_name, dep) in self.initialized_arrays:
             # Check if the variable has already been defined, which is not allowed.
             print_status("Array redefinition", Exception(f"Array '{array_name}' is redefined."))
         # Add the variable to the dictionary of defined variables.
-        ArrayAnalyzer.initialized_arrays[(array_name, dep)] = (array_type, array_size)
+        self.initialized_arrays[(array_name, dep)] = (array_type, array_size)
 
     def push_back_uninitialized_array(self, array_name, dep, array_type, array_size):
         """
@@ -100,11 +107,11 @@ class ArrayAnalyzer:
         :param array_size: Array size.
         """
 
-        if (array_name, dep) in ArrayAnalyzer.uninitialized_arrays:
+        if (array_name, dep) in self.uninitialized_arrays:
             # Check if the variable has already been defined, which is not allowed.
             print_status("Array redefinition", Exception(f"Array '{array_name}' is redefined."))
         # Add the variable to the dictionary of defined variables.
-        ArrayAnalyzer.uninitialized_arrays[(array_name, dep)] = (array_type, array_size)
+        self.uninitialized_arrays[(array_name, dep)] = (array_type, array_size)
 
     def check_decl_types(self, array):
         """
@@ -191,28 +198,40 @@ class ArrayAnalyzer:
 
         return [value, value_type]
 
-    def remove_unscoped_arrays(self, depth):
+    def remove_unscoped_arrays(self, initialized_arrays, uninitialized_arrays, depth):
         """
         Pops none global arrays, after a scope is closed.
+        :param initialized_arrays: Initialized arrays to be used in printing.
+        :param uninitialized_arrays: Uninitialized arrays to be assigned in printing.
         :param depth: Depth of the node.
         """
 
-        if ArrayAnalyzer.initialized_arrays:
-            ArrayAnalyzer.initialized_arrays = {key: value for key, value in ArrayAnalyzer.initialized_arrays.items() if key[1] <= depth - 1}
-        if ArrayAnalyzer.uninitialized_arrays:
-            ArrayAnalyzer.uninitialized_arrays = {key: value for key, value in ArrayAnalyzer.uninitialized_arrays.items() if key[1] <= depth - 1}\
+        self.initialized_arrays = initialized_arrays
+        self.uninitialized_arrays = uninitialized_arrays
+        self.depth = depth
 
-    def check_array_assign(self, assignment, initialized_variables, uninitialized_variables, depth):
+        if self.initialized_arrays:
+            self.initialized_arrays = {key: value for key, value in self.initialized_arrays.items() if key[1] <= depth - 1}
+        if self.uninitialized_arrays:
+            self.uninitialized_arrays = {key: value for key, value in self.uninitialized_arrays.items() if key[1] <= depth - 1}
+
+        return [self.initialized_arrays, self.uninitialized_arrays]
+
+    def check_array_assign(self, assignment, initialized_variables, uninitialized_variables, initialized_arrays, uninitialized_arrays, depth=0):
         """
         Check array assignment to a single value
         :param assignment: Assignment to check.
         :param initialized_variables: Initialized variables to be used in assignments.
         :param uninitialized_variables: Uninitialized variables to be assigned in assignments.
+        :param initialized_arrays: Initialized arrays to be used in printing.
+        :param uninitialized_arrays: Uninitialized arrays to be assigned in printing.
         :param depth: Depth of the node.
         """
 
         self.initialized_variables = initialized_variables
         self.uninitialized_variables = uninitialized_variables
+        self.initialized_arrays = initialized_arrays
+        self.uninitialized_arrays = uninitialized_arrays
         self.depth = depth
 
         self.check_array_assign_index(assignment)  # Check if index is valid
@@ -238,23 +257,31 @@ class ArrayAnalyzer:
                 print_status("Assign type", Exception(
                     f"'{array_name}' has wrong type of assignment value: '{assignment_variable_value}' is type '{assignment_variable_type}' and not '{array_type}' "))
 
-    def check_array_arithmetic_assign(self, assignment, initialized_variables, uninitialized_variables, depth):
+        return [self.initialized_arrays, self.uninitialized_arrays]
+
+    def check_array_arithmetic_assign(self, assignment, initialized_variables, uninitialized_variables, initialized_arrays, uninitialized_arrays, depth=0):
         """
         Check array assignment to an arithmetic expression
         :param assignment: Assignment to check.
         :param initialized_variables: Initialized variables to be used in assignments.
         :param uninitialized_variables: Uninitialized variables to be assigned in assignments.
+        :param initialized_arrays: Initialized arrays to be used in printing.
+        :param uninitialized_arrays: Uninitialized arrays to be assigned in printing.
         :param depth: Depth of the node.
         """
 
         self.initialized_variables = initialized_variables
         self.uninitialized_variables = uninitialized_variables
+        self.initialized_arrays = initialized_arrays
+        self.uninitialized_arrays = uninitialized_arrays
         self.depth = depth
 
         self.check_array_assign_index(assignment)  # Check if index is valid
 
         array_name = assignment['array']
         self.check_arithmetic_types(array_name, assignment['expression'])  # Test the arithmetic expression.
+
+        return [self.initialized_arrays, self.uninitialized_arrays]
 
     def check_arithmetic_types(self, array_name, node):
         """
@@ -365,15 +392,12 @@ class ArrayAnalyzer:
         var_type = 'none'  # Variable type to be returned.
 
         for dep in range(self.depth, -1, -1):
-            if (array_name, dep) in ArrayAnalyzer.uninitialized_arrays:
-                var_type = ArrayAnalyzer.uninitialized_arrays[(array_name, dep)]
+            if (array_name, dep) in self.uninitialized_arrays:
+                var_type = self.uninitialized_arrays[(array_name, dep)]
                 return var_type
-            elif (array_name, dep) in ArrayAnalyzer.initialized_arrays:
-                var_type = ArrayAnalyzer.initialized_arrays[(array_name, dep)]
+            elif (array_name, dep) in self.initialized_arrays:
+                var_type = self.initialized_arrays[(array_name, dep)]
                 return var_type
 
         print_status("Undefined", Exception(f"Array '{array_name}' does not exist, thus cannot be used to assign a value to"))  # throw error if array does not exist
 
-
-ArrayAnalyzer.initialized_arrays = {}
-ArrayAnalyzer.uninitialized_arrays = {}

@@ -2,6 +2,7 @@ from logger.logger import print_status
 from src.semantic_analyzer.declarations import DeclarationsAnalyzer
 from src.semantic_analyzer.assignments import AssignmentsAnalyzer
 from src.semantic_analyzer.arrays import ArrayAnalyzer
+from src.semantic_analyzer.prints import PrintAnalyzer
 
 
 class StatementsAnalyzer:
@@ -11,14 +12,18 @@ class StatementsAnalyzer:
         """
         self.initialized_variables = {}
         self.uninitialized_variables = {}
+        self.initialized_arrays = {}
+        self.uninitialized_arrays = {}
         self.depth = 0
 
-    def analyze(self, statements, initialized_variables, uninitialized_variables, depth=0):
+    def analyze(self, statements, initialized_variables, uninitialized_variables, initialized_arrays, uninitialized_arrays, depth=0):
         """
         Performs semantic analysis on the statements to ensure variable declarations and uses are valid.
         :param statements: Statements node.
         :param initialized_variables: Initialized variables to be used in assignments.
         :param uninitialized_variables: Uninitialized variables to be assigned in assignments.
+        :param initialized_arrays: Initialized arrays to be used in printing.
+        :param uninitialized_arrays: Uninitialized arrays to be assigned in printing.
         :param depth: Depth of the node.
         """
 
@@ -26,6 +31,8 @@ class StatementsAnalyzer:
 
         self.initialized_variables = initialized_variables
         self.uninitialized_variables = uninitialized_variables
+        self.initialized_arrays = initialized_arrays
+        self.uninitialized_arrays = uninitialized_arrays
         self.depth = depth + 1
 
         for control_statement in statements:
@@ -53,17 +60,17 @@ class StatementsAnalyzer:
                         self.delete_scoped_data()
                     continue
 
-                #elif 'while_loop' in decision_statement and decision_statement['while_loop'] is not None:
-                    #while_loop = decision_statement['while_loop']
+            elif 'While_Loop' in control_statement and control_statement['While_Loop'] is not None:
+                while_loop = control_statement['While_Loop']
 
-                    #self.check_types(decision_statement['while_loop']['condition'], 1)  # Check the types of the while_loop statement.
-                    #self.check_statement_body(decision_statement['while_loop']['body'])  # Check the body of the while_loop statement.
-                    #self.delete_scoped_data()
-                    #continue
+                self.check_condition(while_loop['condition'], 1)  # Check the types of the while loop.
+                self.check_statement_body(while_loop['body'])  # Check the body of the while loop.
+                self.delete_scoped_data()
+                continue
 
         print_status("Semantic analysis on statements completed.", True)
 
-        return [self.initialized_variables, self.uninitialized_variables]
+        return [self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays]
 
     def delete_scoped_data(self):
         """
@@ -73,7 +80,7 @@ class StatementsAnalyzer:
         self.initialized_variables = {key: value for key, value in self.initialized_variables.items() if key[1] <= self.depth - 1}  # Remove scoped initialized variables
         self.uninitialized_variables = {key: value for key, value in self.uninitialized_variables.items() if key[1] <= self.depth - 1}  # Remove scoped uninitialized variables
         array_analyzer = ArrayAnalyzer()
-        array_analyzer.remove_unscoped_arrays(self.depth)  # Remove scoped arrays
+        [self.initialized_arrays, self.uninitialized_arrays] = array_analyzer.remove_unscoped_arrays(self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Remove scoped arrays
 
     def check_statement_body(self, body):
         """
@@ -84,16 +91,20 @@ class StatementsAnalyzer:
         for block in body:
             if 'Declarations' in block and block['Declarations'] is not None:
                 declarations_analyzer = DeclarationsAnalyzer()
-                [self.initialized_variables, self.uninitialized_variables] = declarations_analyzer.analyze(block['Declarations'], self.initialized_variables, self.uninitialized_variables, self.depth)  # Initialize a dictionary to track defined variables.
+                [self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays] = declarations_analyzer.analyze(block['Declarations'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Initialize a dictionary to track defined variables.
                 # Combine scope variables and global variables, so that both can be used in further assignments and statements
                 continue
             elif 'Assignments' in block and block['Assignments'] is not None:
                 assignments_analyzer = AssignmentsAnalyzer()
-                [self.initialized_variables, self.uninitialized_variables] = assignments_analyzer.analyze(block['Assignments'], self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that assignments are correct.
+                [self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays] = assignments_analyzer.analyze(block['Assignments'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that assignments are correct.
                 continue
             elif 'Statements' in block and block['Statements'] is not None:
                 statements_analyzer = StatementsAnalyzer()
-                [self.initialized_variables, self.uninitialized_variables] = statements_analyzer.analyze(block['Statements'], self.initialized_variables, self.uninitialized_variables, self.depth)  # Make sure that assignments are correct.
+                [self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays] = statements_analyzer.analyze(block['Statements'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that assignments are correct.
+                continue
+            elif 'PrintStatements' in block and block['PrintStatements'] is not None:
+                print_analyzer = PrintAnalyzer()
+                print_analyzer.analyze(block['PrintStatements'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that print statements are correct.
                 continue
 
     def check_condition(self, condition, statement_type):
@@ -102,7 +113,7 @@ class StatementsAnalyzer:
         :param condition: The condition to check.
         :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
         """
-
+        
         single_condition = condition['left'][0]
 
         while 'left' in single_condition and single_condition['left'] is not None:

@@ -11,8 +11,8 @@ import conditions
 // https://www.simplilearn.com/tutorials/c-tutorial/conditional-control-statements-in-c
 
 Statements:
-    Decision_Making_Control_Statements=Decision_Making_Control_Statements
-    //while_loop = While_Loop
+    Decision_Making_Control_Statements=Decision_Making_Control_Statements |
+    While_loop = While_Loop
 ;
 
 Decision_Making_Control_Statements:

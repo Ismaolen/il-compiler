@@ -1,7 +1,7 @@
 b: boolean;
 s: string = "hello";
 
-if( s > "hello" )
+if( s == 'hello' )
 {
     j: integer = 100;
     b = false;

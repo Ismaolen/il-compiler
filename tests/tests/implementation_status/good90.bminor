@@ -1,4 +1,4 @@
-s: string = 'great';
+s: string = "great";
 i: integer = 100;
 
 
