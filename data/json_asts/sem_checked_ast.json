@@ -3,80 +3,20 @@
         {
             "Declarations": [
                 {
-                    "array_declaration_with_initialization": {
-                        "name": "intarr",
-                        "art": "array",
-                        "size": {
-                            "integer_size": 5
-                        },
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "a",
                         "type": "integer",
-                        "values": [
-                            {
-                                "int_value": 1
-                            },
-                            {
-                                "int_value": 2
-                            },
-                            {
-                                "int_value": 3
-                            },
-                            {
-                                "int_value": 4
-                            },
-                            {
-                                "int_value": 5
-                            }
-                        ]
-                    }
-                },
-                {
-                    "array_declaration_with_initialization": {
-                        "name": "cmonths",
-                        "art": "array",
-                        "size": {
-                            "integer_size": 3
-                        },
-                        "type": "char",
-                        "values": [
-                            {
-                                "char_value": "'J'"
-                            },
-                            {
-                                "char_value": "'F'"
-                            },
-                            {
-                                "char_value": "'M'"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "array_declaration_with_initialization": {
-                        "name": "smonths",
-                        "art": "array",
-                        "size": {
-                            "integer_size": 3
-                        },
-                        "type": "string",
-                        "values": [
-                            {
-                                "str_value": "January"
-                            },
-                            {
-                                "str_value": "February"
-                            },
-                            {
-                                "str_value": "March"
-                            }
-                        ]
+                        "value": {
+                            "int_value": 100
+                        }
                     }
                 },
                 {
                     "variable_declaration_with_single_value_initialization": {
-                        "name": "cha",
-                        "type": "char",
+                        "name": "b",
+                        "type": "integer",
                         "value": {
-                            "char_value": "'g'"
+                            "int_value": 50
                         }
                     }
                 }
@@ -87,97 +27,196 @@
                 {
                     "values": [
                         {
-                            "str_value": "Hello"
-                        },
-                        {
-                            "str_value": "\\n"
+                            "variable": "a"
                         }
                     ]
                 },
                 {
                     "values": [
                         {
-                            "str_value": "Character: "
-                        },
-                        {
-                            "variable": "cha"
-                        },
-                        {
-                            "str_value": "\\n"
-                        }
-                    ]
-                },
-                {
-                    "values": [
-                        {
-                            "array": "intarr",
-                            "index": 1
-                        },
-                        {
-                            "str_value": ", "
-                        },
-                        {
-                            "array": "intarr",
-                            "index": 2
-                        },
-                        {
-                            "str_value": "\\n"
-                        }
-                    ]
-                },
-                {
-                    "values": [
-                        {
-                            "str_value": "The month after February is: "
-                        },
-                        {
-                            "array": "smonths",
-                            "index": 2
-                        },
-                        {
-                            "str_value": "\\n"
+                            "variable": "b"
                         }
                     ]
                 }
             ]
         },
         {
-            "Declarations": [
+            "Statements": [
                 {
-                    "variable_declaration_with_single_value_initialization": {
-                        "name": "x",
-                        "type": "integer",
-                        "value": {
-                            "int_value": 3
-                        }
-                    }
-                },
-                {
-                    "variable_declaration_with_single_value_initialization": {
-                        "name": "y",
-                        "type": "integer",
-                        "value": {
-                            "int_value": 1
-                        }
-                    }
-                },
-                {
-                    "array_declaration_with_initialization": {
-                        "name": "intarr2",
-                        "art": "array",
-                        "size": {
-                            "variable_size": "x"
+                    "Decision_Making_Control_Statements": "None",
+                    "While_Loop": {
+                        "condition": {
+                            "left": [
+                                {
+                                    "left": [
+                                        {
+                                            "left": [
+                                                {
+                                                    "left": [
+                                                        {
+                                                            "left": [
+                                                                {
+                                                                    "left": [
+                                                                        {
+                                                                            "value": {
+                                                                                "variable": "a"
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "left": [
+                                                        {
+                                                            "left": [
+                                                                {
+                                                                    "left": [
+                                                                        {
+                                                                            "value": {
+                                                                                "variable": "b"
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "operator": [
+                                                "!="
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
                         },
-                        "type": "integer",
-                        "values": [
+                        "body": [
                             {
-                                "int_value": 1
-                            },
-                            {
-                                "int_value": 2
-                            },
-                            {
-                                "int_value": 3
+                                "Statements": [
+                                    {
+                                        "Decision_Making_Control_Statements": {
+                                            "If_else_statement": {
+                                                "if_body_curly_braces": {
+                                                    "condition": {
+                                                        "left": [
+                                                            {
+                                                                "left": [
+                                                                    {
+                                                                        "left": [
+                                                                            {
+                                                                                "left": [
+                                                                                    {
+                                                                                        "left": [
+                                                                                            {
+                                                                                                "left": [
+                                                                                                    {
+                                                                                                        "value": {
+                                                                                                            "variable": "a"
+                                                                                                        }
+                                                                                                    }
+                                                                                                ]
+                                                                                            }
+                                                                                        ]
+                                                                                    },
+                                                                                    {
+                                                                                        "left": [
+                                                                                            {
+                                                                                                "left": [
+                                                                                                    {
+                                                                                                        "value": {
+                                                                                                            "variable": "b"
+                                                                                                        }
+                                                                                                    }
+                                                                                                ]
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                ],
+                                                                                "operator": [
+                                                                                    ">"
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    "body": [
+                                                        {
+                                                            "Assignments": [
+                                                                {
+                                                                    "assignment_with_arithmetic_operations": {
+                                                                        "variable": "a",
+                                                                        "expression": {
+                                                                            "left": {
+                                                                                "left": {
+                                                                                    "value": {
+                                                                                        "variable": "a"
+                                                                                    }
+                                                                                }
+                                                                            },
+                                                                            "ops": [
+                                                                                "-"
+                                                                            ],
+                                                                            "rights": [
+                                                                                {
+                                                                                    "left": {
+                                                                                        "value": {
+                                                                                            "variable": "b"
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                "else_body_curly_braces": {
+                                                    "body": [
+                                                        {
+                                                            "Assignments": [
+                                                                {
+                                                                    "assignment_with_arithmetic_operations": {
+                                                                        "variable": "b",
+                                                                        "expression": {
+                                                                            "left": {
+                                                                                "left": {
+                                                                                    "value": {
+                                                                                        "variable": "b"
+                                                                                    }
+                                                                                }
+                                                                            },
+                                                                            "ops": [
+                                                                                "-"
+                                                                            ],
+                                                                            "rights": [
+                                                                                {
+                                                                                    "left": {
+                                                                                        "value": {
+                                                                                            "variable": "a"
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
                             }
                         ]
                     }
@@ -189,8 +228,7 @@
                 {
                     "values": [
                         {
-                            "array": "intarr2",
-                            "index": 4
+                            "variable": "a"
                         }
                     ]
                 }

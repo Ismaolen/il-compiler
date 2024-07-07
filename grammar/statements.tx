@@ -12,7 +12,7 @@ import conditions
 
 Statements:
     Decision_Making_Control_Statements=Decision_Making_Control_Statements |
-    While_loop = While_Loop
+    While_Loop = While_Loop
 ;
 
 Decision_Making_Control_Statements:

@@ -129,6 +129,7 @@ class Parser:
                     'else_body_curly_braces',
                     'else_body_single_line',
                     'else_body_single_line',
+                    'While_Loop',
                     'array_assignment_with_arithmetic_operations',
                     'array_single_value_assignment'}
                 and value is None):
