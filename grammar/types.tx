@@ -4,17 +4,30 @@ Type:
     'integer' | 'boolean' | 'char' | 'string' | 'array'
 ;
 
-///////////////////////////////////////////////////////////////////////////////////////
 
 // Literal mit spezifischen Einträgen im Zweig für die verschiedenen Typen, besser geeignet für die syntaktische Analyse.
 // Damit kann direkt festgestellt werden, ob der zugewiesene Wert ein int, boolean,
 // string oder char value ist, ohne dies gesondert prüfen zu müssen.
 Literal:
- int_value=zero_or_int | boolean_value=BOOLEAN | char_value=char_or_none | str_value=string_or_empty_string | variable=variable_or_none
+ int_value=zero_or_int
+ | boolean_value=BOOLEAN
+ | char_value=char_or_none | str_value=string_or_empty_string | variable=variable_or_none
 ;
 
 zero_or_int:
 /0/ | INT
+;
+
+Size:
+    integer_size=zero_or_int | variable_size=variable_or_none
+;
+
+Index:
+    integer_index=zero_or_int | variable_index=variable_or_none
+;
+
+IndexedAccess:
+ array=variable_or_none '[' (index=zero_or_int | variable_index=variable_or_none) ']'
 ;
 
 string_or_empty_string:
@@ -29,17 +42,6 @@ char_or_none:
 CHAR | /''/
 ;
 
-///////////////////////////////////////////////////////////////////////////////////////
-
-Size:
-    integer_size=zero_or_int | variable_size=variable_or_none
-;
-
-Index:
-    integer_index=zero_or_int | variable_index=variable_or_none
-;
-
-///////////////////////////////////////////////////////////////////////////////////////
 
 ID:
   // /^(?!if$)[a-zA-Z_][a-zA-Z0-9_]*$/ // ids without if
@@ -71,7 +73,6 @@ Comment:
   | /\/\*[\s\S]*?\*\//  // Matches multi-line comments enclosed in /* and */
 ;
 
-///////////////////////////////////////////////////////////////////////////////////////
 
 ConditionLiteral:
     INT | STRING | CHAR;
@@ -79,51 +80,22 @@ ConditionLiteral:
 VariableReference:
     name=ID;
 
-///////////////////////////////////////////////////////////////////////////////////////
+
 
 AddOp: '+' | '-';
 MulOp:  '*' | '/' | '%';
 
 RelationalOperator:
-    '<=' |  '>=' | '<' | '>';
+    '<=' |  '>=' | '<' | '>'
+;
 
 EqualityOperator:
-    '==' | '!=';
+    '==' | '!='
+;
 
-///////////////////////////////////////////////////////////////////////////////////////
+
 
 Print_Literal:
  int_value=zero_or_int | char_value=char_or_none | str_value=string_or_empty_string | variable=variable_or_none
 ;
 
-IndexedAccess:
- array=variable_or_none '[' (index=zero_or_int | variable=variable_or_none) ']'
-;
-
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-Default_value:
-    "null"
-;
-
-Default_values:
-    "null"
-;
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-/*
-Operators:
-    Comparison_Operators |
-    Logical_Operators
-;
-
-Comparison_Operators:
-    '<' | '>' | '<=' | '>=' | '==' | '!='
-;
-
-Logical_Operators:
-    '&&' | '||'
-;
-*/

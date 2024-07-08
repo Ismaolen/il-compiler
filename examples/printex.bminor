@@ -1,4 +1,4 @@
-/*intarr: array [5] integer = {1,2,3,4,5};
+intarr: array [5] integer = {1,2,3,4,5};
 cmonths: array [3] char = {'J','F','M'};
 smonths: array [3] string = {"January","February","March"};
 cha: char = 'g';
@@ -7,11 +7,14 @@ print "Hello", "\n";
 print "Character: ", cha, "\n";
 print intarr[1], ", ", intarr[2], "\n";
 print "The month after February is: ", smonths[2], "\n";
-*/
+
 
 
 x: integer = 3;
 y: integer = 1;
+
+x = intarr[2];
+
 intarr2: array [x] integer = {1,2,3};
 intarr3: array [3] integer = {1,2,3};
 

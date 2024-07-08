@@ -351,16 +351,16 @@ class ArrayAnalyzer:
         array_name = assignment['array']
         array = self.get_array(array_name,self.depth)
 
-        if 'variable_index' in assignment['index'] and assignment['index']['variable_index'] is not None:
-            assignment_variable = assignment['index']['variable_index']
+        if 'variable_index' in assignment and assignment['variable_index'] is not None:
+            assignment_variable = assignment['variable_index']
             assignment_variable_type = self.get_variable_type(assignment_variable, 1)
 
             if assignment_variable_type != 'integer':
                 print_status("Array assignment index", Exception(
                     f"Assignment of index for array '{array_name}' is invalid: '{assignment_variable}' is type  '{assignment_variable_type}' "))
 
-        elif 'integer_index' in assignment['index'] and assignment['index']['integer_index'] is not None:
-            assignment_index = assignment['index']['integer_index']
+        elif 'integer_index' in assignment and assignment['integer_index'] is not None:
+            assignment_index = assignment['integer_index']
             array_size = array[1]
 
             if isinstance(array_size, dict) and 'integer_size' in array_size and array_size['integer_size'] is not None:

@@ -7,10 +7,15 @@ import declarations
 import statements
 import assignment
 import print_statement
-
 Model:
+     // declarations*=Declarations |
     Model*=Models
 ;
+
+
+
+
+
 
 ////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////// Statements ////////////////////////////////////////////////
@@ -20,6 +25,9 @@ Models:
     Declarations+=Declarations |
     Assignments+=Assignment |
     PrintStatements+=PrintStatement
+
+
+
 
 
     // Plus + für eine Liste mit 1 oder mehr Elementen,

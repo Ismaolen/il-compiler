@@ -63,8 +63,8 @@ class StatementsAnalyzer:
             elif 'Loop_Control_Statements' in control_statement and control_statement['Loop_Control_Statements'] is not None:
                 loop_statement = control_statement['Loop_Control_Statements']
 
-                if 'While_Loop' in loop_statement and loop_statement['While_Loop'] is not None:
-                    while_loop = loop_statement['While_Loop']
+                if 'While_Loop_curly_braces' in loop_statement and loop_statement['While_Loop_curly_braces'] is not None:
+                    while_loop = loop_statement['While_Loop_curly_braces']
 
                     self.check_condition(while_loop['condition'], 1)  # Check the types of the while loop.
                     self.check_statement_body(while_loop['body'])  # Check the body of the while loop.
