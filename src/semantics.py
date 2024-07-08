@@ -102,8 +102,8 @@ class SemanticAnalyzer:
                 print_analyzer.analyze(block['PrintStatements'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays)  # Make sure that print statements are correct.
                 continue
 
-        zero_division_analyzer = ZeroDivisionAnalyzer()
-        zero_division_analyzer.analyze(self.ast)
+        #zero_division_analyzer = ZeroDivisionAnalyzer()
+        #zero_division_analyzer.analyze(self.ast)
 
         print_status("Semantic analysis completed.", True)
 

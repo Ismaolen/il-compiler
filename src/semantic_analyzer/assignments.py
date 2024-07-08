@@ -160,47 +160,35 @@ class AssignmentsAnalyzer:
 
         var_name = node['variable']  # Get the variable name from the declaration.
         var_type = self.get_variable_type(var_name, 0)
+        expression = node['expression']
 
-        self.check_arithmetic_types(var_name, node['expression'])  # Test the arithmetic expression.
+        values = self.extract_values(expression)  # Get the arithmetic values and variables.
 
-    def check_arithmetic_types(self, var_name, node):
+        for value in values:
+            if 'variable' in value and value['variable'] is not None:  # Check the variables
+                self.check_arithmetic_variable_assignment_types(var_name, value)  # Check if variable assignment has correct type.
+            else:  # Check the values
+                self.check_arithmetic_value_assignment_types(var_name, value)  # Check if value assignment has correct type.
+
+    def extract_values(self, node):
         """
-        Checks arithmetic assignment types in the AST node.
-        :param var_name: The variable to check type against.
+        Get all the values from an arithmetic assignment
         :param node: The AST node to check.
         """
+        values = []
 
-        if 'left' in node and node['left'] is not None:  # if it is not a left in the rights
-            if 'rights' in node and node['rights'] is not None:  # if it is the base left with rights
-                left_val = node['left']['left']['value']  # Get the left value
-                right_node = node['rights']  # Get the right node
-            else:  # if it is the base left without rights
-                left_val = node['left']['left']['value']  # Get the left value
-                right_node = node['left']['rights']  # Get the right node
-        else:  # if it is a left in the rights
-            left_val = node[0]['left']['value']  # Get the left value
-            right_node = node[0]['rights']  # Get the right node
+        def recursive_extract(d):
+            if isinstance(d, dict):
+                for key, value in d.items():
+                    if key == 'value':
+                        values.append(value)
+                    recursive_extract(value)
+            elif isinstance(d, list):
+                for item in d:
+                    recursive_extract(item)
 
-        if 'variable' in left_val and left_val['variable'] is not None:  # Check the left
-            self.check_arithmetic_variable_assignment_types(var_name, left_val)  # Check if variable assignment has correct type.
-        else:
-            self.check_arithmetic_value_assignment_types(var_name, left_val)  # Check if value assignment has correct type.
-        for right in right_node:  # Check the rights
-            if 'rights' in right and right is not None:  # If other right exist, we need to go deeper
-                self.check_arithmetic_types(var_name, right_node)
-            elif 'left' in right and right is not None:  # If no right but left exist, we hit the bottom
-                right_val = right['left']['value']
-                if 'variable' in right_val and right_val['variable'] is not None:
-                    self.check_arithmetic_variable_assignment_types(var_name, right_val)  # Check if variable assignment has correct type.
-                else:
-                    self.check_arithmetic_value_assignment_types(var_name, right_val)  # Check if value assignment has correct type.
-            else:  # If no other right is in the right node, we hit the bottom
-                right_val = right['value']  # Get the right value
-
-                if 'variable' in right_val and right_val['variable'] is not None:
-                    self.check_arithmetic_variable_assignment_types(var_name, right_val)  # Check if variable assignment has correct type.
-                else:
-                    self.check_arithmetic_value_assignment_types(var_name, right_val)  # Check if value assignment has correct type.
+        recursive_extract(node)
+        return values
 
     def check_arithmetic_value_assignment_types(self, var_name, assign_val):
         """

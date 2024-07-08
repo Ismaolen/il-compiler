@@ -84,6 +84,12 @@ class ZeroDivisionAnalyzer:
 
                     continue
 
+            elif 'While_Loop' in control_statement and control_statement['While_Loop'] is not None:
+                while_loop = control_statement['While_Loop']
+                self.check_statement_body(while_loop['body'])  # Check the body of the while loop.
+
+                continue
+
     def check_statement_body(self, body):
         """
         Checks value assignment of a variable.

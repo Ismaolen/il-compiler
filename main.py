@@ -28,10 +28,12 @@ def parser_init():
         action="store",
         dest="in_file",
         nargs='?',
-        const='examples/printex.bminor',
+        const='tests/tests/implementation_status/good49.bminor',
+        #const='examples/aritexamp.bminor',
         required=False,
         type=str,
-        default='examples/printex.bminor'
+        default='tests/tests/implementation_status/good49.bminor'
+        #default = 'examples/aritexamp.bminor'
     )
 
     parser.add_argument(
