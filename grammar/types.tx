@@ -27,7 +27,7 @@ Index:
 ;
 
 IndexedAccess:
- array=variable_or_none '[' (index=zero_or_int | variable_index=variable_or_none) ']'
+ array=variable_or_none '[' (integer_index=zero_or_int | variable_index=variable_or_none) ']'
 ;
 
 string_or_empty_string:

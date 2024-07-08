@@ -47,18 +47,18 @@ class PrintAnalyzer:
                 if 'array' in value and value['array'] is not None:
                     array = self.get_array(value['array'], self.depth)
                     array_name = value['array']
-                    if 'variable' in value and value['variable'] is not None:
-                        index_type = self.get_variable_type(value['variable'],1)  # Get the value and its type to be checked for every value.
+                    if 'variable_index' in value and value['variable_index'] is not None:
+                        index_type = self.get_variable_type(value['variable_index'],1)  # Get the value and its type to be checked for every value.
                         if index_type != 'integer':
                             print_status("Index type", Exception(
-                                f"'{array_name}' has wrong index for printing: '{value['variable']}' is type '{index_type}' and not 'integer' "))
+                                f"'{array_name}' has wrong index for printing: '{value['variable_index']}' is type '{index_type}' and not 'integer' "))
                     else:
-                        print_index = int(value['index'])
+                        print_index = int(value['integer_index'])
                         array_size = array[1]
                         if isinstance(array_size, dict) and 'integer_size' in array_size and array_size['integer_size'] is not None:
                             array_int_size = array_size['integer_size']
-                            if print_index <= 0 or print_index > array_int_size:
-                                print_status("Wrong array index", Exception(f"Printing index of array '{array_name}' has invalid index: '{int(value['index'])}' "))
+                            if print_index < 0 or print_index > array_int_size:
+                                print_status("Wrong array index", Exception(f"Printing index of array '{array_name}' has invalid index: '{int(value['integer_index'])}' "))
 
                 elif 'variable' in value and value['variable'] is not None:
                     value_type = self.get_variable_type(value["variable"], 1)  # Get the value and its type to be checked for every value.

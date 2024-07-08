@@ -61,9 +61,6 @@ class AssignmentsAnalyzer:
                 [self.initialized_arrays, self.uninitialized_arrays] = array_analyzer.check_array_arithmetic_assign(assignment['array_assignment_with_arithmetic_operations'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that arithmetic assignments are correct.
                 continue
 
-        array_analyzer = ArrayAnalyzer()
-        [self.initialized_arrays, self.uninitialized_arrays] = array_analyzer.remove_unscoped_arrays(self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Remove scoped arrays
-
     def push_back_initialized_variable(self, var_name, dep, var_type):
         """
         Push back initialised variable into variable list.

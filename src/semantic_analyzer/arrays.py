@@ -81,6 +81,25 @@ class ArrayAnalyzer:
             if variable_type != 'integer':
                 print_status("Size type", Exception(f"'{array_name}' has wrong type of size: '{variable}' is type '{variable_type}' and not 'integer' "))
 
+    def check_index(self, array_name, array_index):
+        """
+        Check the array index.
+        :param array_name: Array name.
+        :param array_size: Array size.
+        """
+
+        if 'integer_index' in array_index and array_index['integer_index'] is not None:
+            size = array_index['integer_index']
+
+            if int(size) < 0:
+                print_status("Wrong array size", Exception(f"'{array_name}' has invalid size: '{size}' "))
+        elif 'variable_index' in array_index and array_index['variable_index'] is not None:
+            variable = array_index['variable_index']
+            variable_type = self.get_variable_type(variable, 1)
+
+            if variable_type != 'integer':
+                print_status("Size type", Exception(f"'{array_name}' has wrong type of index: '{variable}' is type '{variable_type}' and not 'integer' "))
+
     def push_back_initialized_array(self, array_name, dep, array_type, array_size):
         """
         Push back initialised Array into Array list.
@@ -284,6 +303,8 @@ class ArrayAnalyzer:
         for value in values:
             if 'variable' in value and value['variable'] is not None:  # Check the variables
                 self.check_arithmetic_variable_assignment_types(array_name, value)  # Check if variable assignment has correct type.
+            elif 'array' in value and value['array'] is not None:  # Check the variables
+                self.check_arithmetic_array_assignment_types(array_name, value)  # Check if variable assignment has correct type.
             else:  # Check the values
                 self.check_arithmetic_value_assignment_types(array_name, value)  # Check if value assignment has correct type.
 
@@ -325,9 +346,29 @@ class ArrayAnalyzer:
             print_status("Assign type", Exception(
                 f"'Array {array_name}' has wrong type of assignment: '{new_value}' is not '{array_type}' "))  # throw error if types do not match
 
-    def check_arithmetic_variable_assignment_types(self, array_name, assign_var):
+    def check_arithmetic_array_assignment_types (self, array_name, assign_arr):
         """
         Checks variable assignment of a variable.
+        :param array_name: The array name to check type against.
+        :param assign_arr: The array to check its type.
+        """
+
+        array = self.get_array(array_name, self.depth)
+        array_type = array[0]
+
+        assign_array_name = assign_arr['array']  # Get the variable name of the assigned variable.
+        assign_array = self.get_array(assign_array_name, self.depth)
+        assign_array_type = assign_array[0]
+
+        self.check_index(assign_array_name, assign_arr)
+
+        if assign_array_type != array_type:
+            print_status("Assign var type", Exception(
+                f"'Array {array_name}' has wrong type of assignment : Assigned array '{assign_array_name}' is not '{array_type}', it is '{assign_array_type}' "))  # throw error if types do not match
+
+    def check_arithmetic_variable_assignment_types(self, array_name, assign_var):
+        """
+        Checks array assignment of an array.
         :param array_name: The array name to check type against.
         :param assign_var: The variable to check its type.
         """
@@ -341,6 +382,7 @@ class ArrayAnalyzer:
         if new_var_type != array_type:
             print_status("Assign var type", Exception(
                 f"'Array {array_name}' has wrong type of assignment : '{new_var_name}' is not '{array_type}', it is '{new_var_type}' "))  # throw error if types do not match
+
 
     def check_array_assign_index(self, assignment):
         """
@@ -365,7 +407,7 @@ class ArrayAnalyzer:
 
             if isinstance(array_size, dict) and 'integer_size' in array_size and array_size['integer_size'] is not None:
                 array_int_size = array_size['integer_size']
-                if assignment_index <= 0 or assignment_index > array_int_size:
+                if assignment_index < 0 or assignment_index > array_int_size:
                     print_status("Array assignment index", Exception(
                         f"Assignment of index '{assignment_index}' is invalid: Array '{array_name}' only has size of '{array_int_size}' "))
 
