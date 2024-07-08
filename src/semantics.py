@@ -2,7 +2,6 @@ from logger.logger import print_status
 from src.semantic_analyzer.declarations import DeclarationsAnalyzer
 from src.semantic_analyzer.assignments import AssignmentsAnalyzer
 from src.semantic_analyzer.statements import StatementsAnalyzer
-from src.semantic_analyzer.zero_division import ZeroDivisionAnalyzer
 from src.semantic_analyzer.prints import PrintAnalyzer
 from src.data_storage import load_data_from_json, save_data_in_json_format
 
@@ -101,9 +100,6 @@ class SemanticAnalyzer:
                 print_analyzer = PrintAnalyzer()
                 print_analyzer.analyze(block['PrintStatements'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays)  # Make sure that print statements are correct.
                 continue
-
-        #zero_division_analyzer = ZeroDivisionAnalyzer()
-        #zero_division_analyzer.analyze(self.ast)
 
         print_status("Semantic analysis completed.", True)
 

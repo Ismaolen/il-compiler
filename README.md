@@ -161,18 +161,7 @@ Throws the following error:
 Cannot assign 'z' to a variable, 'z' has not been initialised yet
 ```
 
-## 7) Check for division by zero (0)
-For example :
-```c
-res: integer = 5 / 0;  
-```
-Throws the following error:
-
-```Bash
-'res' has an assignment error: Division by zero
-```
-
-## 8) Check for correct array declarations, so that the type fits the assign value types
+## 7) Check for correct array declarations, so that the type fits the assign value types
 For example :
 ```c
 intarray: array [5] integer = {1,2,"hi",4,5};
@@ -183,7 +172,7 @@ Throws the following error:
 'intarray' has wrong type of declaration value: 'hi' is type 'string' and not 'integer' 
 ```
 
-## 9) Check correct array size
+## 8) Check correct array size
 For example :
 ```c
 intarray: array [5] integer = {1,2,3,4}; 
@@ -205,7 +194,7 @@ Throws the following error:
 'intarray' has invalid size: '0' 
 ```
 
-## 10) Check for correct array assignments
+## 9) Check for correct array assignments
 For example :
 ```c
 b: boolean = true;
@@ -219,7 +208,7 @@ Throws the following error:
 'intarray' has wrong type of assignment value: 'b' is type 'boolean' and not 'integer'
 ```
 
-## 11) Check for correct types of the condition of if-statements and while-loops
+## 10) Check for correct types of the condition of if-statements and while-loops
 Conditions with multiple expressions:
 For example :
 ```c
@@ -253,7 +242,7 @@ Throws the following error:
 If-Statement: 'y' doesn't have booelan-type: Type is 'integer' 
 ```
 
-## 12) Check for correct types in print-statements
+## 11) Check for correct types in print-statements
 Non-printable variables:
 For example :
 ```c
@@ -280,7 +269,7 @@ Throws the following error:
 Printing index of array 'intarray' has invalid index: '4' 
 ```
 
-## 13) Check for correctness of the body of if-statements and while-loops
+## 12) Check for correctness of the body of if-statements and while-loops
 Those checks involve the same checks as above.
 
 # Testing

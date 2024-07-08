@@ -10,4 +10,4 @@ u = 5 * 6 -8 + y * x / w + p - o * z;
 
 intarr: array [x] integer = {1,2,3};
 
-intarr[2] = 5 * 6 -8 + y * x / w + p - o * z / 0;
+intarr[2] = 5 * 6 -8 + y * x / w + p - o * z;
