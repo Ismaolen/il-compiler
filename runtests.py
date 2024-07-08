@@ -50,6 +50,8 @@ def run_test_dir(test_path, assembly_path, test_type, print_error):
         filename = test_file.stem + ".s"
         output_filename = assembly_path / Path(filename)
 
+        test_link = f"https://gitlab.rz.htw-berlin.de/s0580078/il-compiler/-/blob/feature/leo/tests/{test_file}?ref_type=heads"
+
         if print_error:
             result = subprocess.run(["python", "./main.py", "--in", str(test_file) , "--out", str(output_filename), "--ll", "1"], capture_output=True, text=True)
             print("stderr:", result.stderr)
@@ -59,17 +61,17 @@ def run_test_dir(test_path, assembly_path, test_type, print_error):
 
         if result.returncode == 0:
             if test_type == "good":
-                print(f"{GREEN}{test_file} successful! (CORRECT){RESET}")
+                print(f"{GREEN}{test_file} successful! (CORRECT){RESET}  >>  \033[1;34m{test_link}\033[0m")
                 success_count = success_count + 1
             else:
-                print(f"{RED}{test_file} successful! (INCORRECT){RESET}")
+                print(f"{RED}{test_file} successful! (INCORRECT){RESET}  >>  \033[1;34m{test_link}\033[0m")
                 fail_count = fail_count + 1
         else:
             if test_type == "good":
-                print(f"{RED}{test_file} failed! (INCORRECT){RESET}")
+                print(f"{RED}{test_file} failed! (INCORRECT){RESET}  >>  \033[1;34m{test_link}\033[0m")
                 fail_count = fail_count + 1
             else:
-                print(f"{GREEN}{test_file} failed! (CORRECT){RESET}")
+                print(f"{GREEN}{test_file} failed! (CORRECT){RESET}  >>  \033[1;34m{test_link}\033[0m")
                 success_count = success_count + 1
 
     print("\n")
@@ -107,6 +109,8 @@ def run_test_parser(print_error):
                 if file_name.endswith('.bminor'):
                     input_file = folder_path / Path(file_name)
 
+            test_link = f"https://gitlab.rz.htw-berlin.de/s0580078/il-compiler/-/blob/feature/leo/tests/{input_file}?ref_type=heads"
+
             if print_error:
                 result = subprocess.run(["python", "./main.py", "--in", str(input_file) , "--out", str(output_file), "--ll", "1", "--pt", "1"])
             else:
@@ -119,10 +123,10 @@ def run_test_parser(print_error):
             result = json_input == json_output
             
             if result:
-                print(f"{GREEN}{input_file} successful! (CORRECT){RESET}")
+                print(f"{GREEN}{input_file} successful! (CORRECT){RESET}  >>  \033[1;34m{test_link}\033[0m")
                 success_count = success_count + 1
             else:
-                print(f"{RED}{input_file} failed! (INCORRECT){RESET}")
+                print(f"{RED}{input_file} failed! (INCORRECT){RESET}  >>  \033[1;34m{test_link}\033[0m")
                 fail_count = fail_count + 1
 
     print("\n")
@@ -130,7 +134,18 @@ def run_test_parser(print_error):
     print("\n")
 
 
+def link(uri, label=None):
+    if label is None:
+        label = uri
+    parameters = ''
+
+    # OSC 8 ; params ; URI ST <name> OSC 8 ;; ST
+    escape_mask = '\033]8;{};{}\033\\{}\033]8;;\033\\'
+
+    return escape_mask.format(parameters, uri, label)
+
 def main(print_error: bool):
+
 
     print("\n ---------->>THAIN TESTS<<---------- \n")
     test_path = 'tests/tests/thain'
@@ -151,7 +166,7 @@ def main(print_error: bool):
     test_path = 'tests/tests/complex'
     assembly_path = 'tests/data/assembly/complex'
     run_test_dir(test_path, assembly_path, "good", print_error)
-    
+
 
 if __name__ == '__main__':
     args = vars(parser_init().parse_args())
