@@ -1,0 +1,46 @@
+print "\n---------------------------------------------------------------------------------------";
+
+print "\033[1m\033[34m", "\n\t\tTest 11: Verschachtelte If-Else mit Array-Iteration\n", "\n\033[0m";
+
+a_1_to_11: array [5] integer = {10, 20, 30, 40, 50};
+x11: integer = 0;
+expected_divisibility: array [5] boolean = {false, true, false, true, false};  // Erwartete Teilbarkeit durch 20 für jedes Element
+
+while (x11 < 5)
+{
+    if (a_1_to_11[x11] % 20 == 0)
+    {
+        if (expected_divisibility[x11])
+        {
+            print "\033[1m\033[32m", "\tTest erfolgreich: Element ", a_1_to_11[x11], " mit Index ", x11, " ist durch 20 teilbar.\n\033[0m";
+        }
+        else
+        {
+            print "\033[1m\033[31m", "\Test fehlgeschlagen: Element ", a_1_to_11[x11], " mit Index ", x11, " sollte nicht durch 20 teilbar sein.\n\033[0m";
+        }
+    }
+    else
+    {
+        if (!(expected_divisibility[x11]))
+        {
+            print "\033[1m\033[32m", "\tTest erfolgreich: Element ", a_1_to_11[x11], " mit Index ", x11, " ist nicht durch 20 teilbar.\n\033[0m";
+        }
+        else
+        {
+            print "\033[1m\033[31m", "\Test fehlgeschlagen: Element ", a_1_to_11[x11], " mit Index ", x11, " sollte durch 20 teilbar sein.\n\033[0m";
+        }
+    }
+
+    x11 = x11 + 1;
+}
+
+
+
+/*
+Erwartete Ausgabe:
+        Element 0 ist nicht durch 20 teilbar.
+        Element 1 ist durch 20 teilbar.
+        Element 2 ist nicht durch 20 teilbar.
+        Element 3 ist durch 20 teilbar.
+        Element 4 ist nicht durch 20 teilbar.
+*/

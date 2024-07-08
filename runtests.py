@@ -147,9 +147,9 @@ def main(print_error: bool):
     run_test_dir(test_path, assembly_path, "good", print_error)
     run_test_dir(test_path, assembly_path, "bad", print_error)
 
-    print("\n ---------->>ALGORITHM TESTS<<---------- \n")
-    test_path = 'tests/tests/algorithms'
-    assembly_path = 'tests/data/assembly/algorithms'
+    print("\n ---------->>COMPLEX TESTS<<---------- \n")
+    test_path = 'tests/tests/complex'
+    assembly_path = 'tests/data/assembly/complex'
     run_test_dir(test_path, assembly_path, "good", print_error)
     
 

@@ -28,10 +28,10 @@ def parser_init():
         action="store",
         dest="in_file",
         nargs='?',
-        const='tests/tests/parser/20/good20.bminor',
+        const='tests/tests/implementation_status/bad100.bminor',
         required=False,
         type=str,
-        default = 'tests/tests/parser/20/good20.bminor'
+        default = 'tests/tests/implementation_status/bad100.bminor'
     )
 
     parser.add_argument(

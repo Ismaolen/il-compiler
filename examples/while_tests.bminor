@@ -195,7 +195,7 @@ Erwartete Ausgabe:
 
 //////////////////////////////////////////// Test 8: Komplexe Bedingungen mit Array-Updates ////////////////////////////////////////////
 print "\n---------------------------------------------------------------------------------------";
-print "\033[1m\033[34m", "\n\t\tTest 7: Kombinierte Bedingungen\n", "\n\033[0m";
+print "\033[1m\033[34m", "\n\t\tTest 7: Komplexe Bedingungen mit Array-Updates\n", "\n\033[0m";
 a_1_to_8: array [5] integer = {100, 200, 300, 400, 500};
 x8: integer = 0;
 expected_last_element: integer = 600; // Erwarteter Wert nach dem ersten Durchlauf

@@ -1,0 +1,33 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 7: Kombinierte Bedingungen\n", "\033[0m";
+a_1_to_7: array [5] integer = {5, 15, 25, 35, 45};
+x7: integer = 5;
+index7: integer = 0;
+expected_index7: integer = 4;  // Erwarteter letzter gültiger Index, bevor die Schleife bricht
+expected_x7: integer = 45;  // Erwarteter Wert von x7 nach dem Verlassen der Schleife
+
+while (x7 < 50 && a_1_to_7[index7] < 40)
+{
+    print "\tx7: ", x7, ", Element: ", a_1_to_7[index7], "\n";
+    x7 = x7 + 10;
+    index7 = index7 + 1;
+}
+
+// Überprüfung nach dem Verlassen der Schleife
+if (x7 == expected_x7 && index7 == expected_index7)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: x7 und index7 erreichten die erwarteten Werte: x7=", x7, ", index7=", index7, "\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwartete Werte x7=", expected_x7, ", index7=", expected_index7, ", erreicht waren: x7=", x7, ", index7=", index7, "\n\033[0m";
+}
+
+
+/*
+Erwartete Ausgabe:
+    x7: 5, Element: 5
+    x7: 15, Element: 15
+    x7: 25, Element: 25
+    x7: 35, Element: 35
+*/

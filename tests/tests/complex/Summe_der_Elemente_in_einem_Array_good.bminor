@@ -1,0 +1,28 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 6: Summe der Elemente in einem Array\n", "\n\033[0m";
+a_1_to_6: array [5] integer = {10, 20, 30, 40, 50};
+index6: integer = 0;
+sum6: integer = 0;
+expected_sum6: integer = 150;  // Erwartete Summe der Elemente im Array
+
+while (index6 < 5)
+{
+    sum6 = sum6 + a_1_to_6[index6];
+    index6 = index6 + 1;
+}
+
+// Überprüfe, ob die berechnete Summe der erwarteten Summe entspricht
+if (sum6 == expected_sum6)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: Summe der Elemente: ", sum6, "\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Summe der Elemente sollte ", expected_sum6, " sein, ist aber ", sum6, "\n\033[0m";
+}
+
+
+/*
+Erwartete Ausgabe:
+        Summe der Elemente: 150
+*/

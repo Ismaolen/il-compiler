@@ -1,0 +1,31 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 13: Summe der ersten n natürlichen Zahlen\n", "\n\033[0m";
+
+n: integer = 10; // Beispielwert für n
+sum: integer = 0;
+counter: integer = 1;
+expected_sum: integer = n * (n + 1) / 2; // Erwarteter Wert basierend auf der Formel für die Summe der ersten n natürlichen Zahlen
+
+while (counter <= n)
+{
+    sum = sum + counter;
+    counter = counter + 1;
+}
+
+print "\tDie Summe der ersten ", n, " natürlichen Zahlen ist: ", sum, "\n";
+
+// Überprüfen, ob die berechnete Summe der erwarteten entspricht
+if (sum == expected_sum)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: Die berechnete Summe ist korrekt.\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwartete Summe war ", expected_sum, ", erreicht wurde ", sum, "\n\033[0m";
+}
+
+
+/*
+Erwartete Ausgabe:
+    Die Summe der ersten 10 natürlichen Zahlen ist: 55
+*/

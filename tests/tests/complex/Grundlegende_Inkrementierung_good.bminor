@@ -1,0 +1,25 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 1: Grundlegende Inkrementierung\n", "\n\033[0m";
+x1: integer =0;
+
+while (x1 < 50)
+{
+    if (x1 < 50)
+    {
+        print "\033[1m\033[32m", "\tTest erfolgreich: Gehe aus While raus erst wenn x1==50 ist aktuelle x1-wert:\t", x1, "\n\033[0m";
+    }
+    else
+    {
+        print "\033[1m\033[31m", "\tTest fehlgeschlagen: Gehe aus While raus erst wenn x1==50 ist aktuelle x1-wert:\t", x1, "\n\033[0m";
+    }
+
+    x1 = x1 + 1;
+}
+
+
+/*
+Erwartete Ausgabe:
+        Gehe aus While raus erst wenn x==50 ist aktuelle x1-wert:	0
+        ...
+        Gehe aus While raus erst wenn x==50 ist aktuelle x1-wert:	49
+*/

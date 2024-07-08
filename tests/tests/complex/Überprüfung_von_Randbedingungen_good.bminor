@@ -1,0 +1,17 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 2: Überprüfung von Randbedingungen\n", "\n\033[0m";
+x2: integer = 50;
+
+while (x2 < 50)
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Diese Zeile sollte nicht ausgegeben werden, da x2 bereits 50 ist.", "\n\033[0m";
+}
+
+print "\033[1m\033[32m", "\tTest erfolgreich: Keine Ausgabe. Da x2 bereits:", x2, " ist", "\n\033[0m";
+
+
+/*
+Erwartete Ausgabe:
+        Keine Ausgabe. Da x2 bereits 50 ist, sollte die Schleifenbedingung sofort als falsch ausgewertet
+        werden, und es sollte keine Iteration durchgeführt werden.
+*/

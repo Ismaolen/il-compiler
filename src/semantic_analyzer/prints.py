@@ -100,8 +100,8 @@ class PrintAnalyzer:
 
         for dep in range(self.depth, -1, -1):
             if (array_name, dep) in self.uninitialized_arrays:
-                var_type = self.uninitialized_arrays[(array_name, dep)]
-                return var_type
+                print_status("Uninitialized", Exception(
+                    f"Cannot print values from the array '{array_name}', '{array_name}' has not been initialised yet"))  # throw error if array has not been defined yet
             elif (array_name, dep) in self.initialized_arrays:
                 var_type = self.initialized_arrays[(array_name, dep)]
                 return var_type

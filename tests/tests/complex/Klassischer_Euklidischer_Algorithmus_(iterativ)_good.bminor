@@ -1,0 +1,36 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 14: Klassischer Euklidischer Algorithmus (iterativ)\n", "\n\033[0m";
+
+a_classic_iterative: integer = 18;
+b_classic_iterative: integer = 48;
+expected_gcd: integer = 6;  // Der größte gemeinsame Teiler von 18 und 48 ist 6
+
+while (a_classic_iterative != b_classic_iterative)
+{
+    if (a_classic_iterative > b_classic_iterative)
+    {
+        a_classic_iterative = a_classic_iterative - b_classic_iterative;
+    }
+    else
+    {
+        b_classic_iterative = b_classic_iterative - a_classic_iterative;
+    }
+}
+
+print "\tGCD (klassisch, iterativ) von 18 und 48 ist: ", a_classic_iterative, "\n";
+
+// Überprüfung, ob das Ergebnis des Euklidischen Algorithmus korrekt ist
+if (a_classic_iterative == expected_gcd)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: Der GCD ist korrekt und beträgt ", a_classic_iterative, "\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwarteter GCD war ", expected_gcd, ", erreicht wurde ", a_classic_iterative, "\n\033[0m";
+}
+
+
+/*
+Erwartete Ausgabe:
+    GCD (klassisch, iterativ) von 18 und 48 ist: 6
+*/
