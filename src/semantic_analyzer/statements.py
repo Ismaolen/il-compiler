@@ -60,13 +60,16 @@ class StatementsAnalyzer:
                         self.delete_scoped_data()
                     continue
 
-            elif 'While_Loop' in control_statement and control_statement['While_Loop'] is not None:
-                while_loop = control_statement['While_Loop']
+            elif 'Loop_Control_Statements' in control_statement and control_statement['Loop_Control_Statements'] is not None:
+                loop_statement = control_statement['Loop_Control_Statements']
 
-                self.check_condition(while_loop['condition'], 1)  # Check the types of the while loop.
-                self.check_statement_body(while_loop['body'])  # Check the body of the while loop.
-                self.delete_scoped_data()
-                continue
+                if 'While_Loop' in loop_statement and loop_statement['While_Loop'] is not None:
+                    while_loop = loop_statement['While_Loop']
+
+                    self.check_condition(while_loop['condition'], 1)  # Check the types of the while loop.
+                    self.check_statement_body(while_loop['body'])  # Check the body of the while loop.
+                    self.delete_scoped_data()
+                    continue
 
         print_status("Semantic analysis on statements completed.", True)
 

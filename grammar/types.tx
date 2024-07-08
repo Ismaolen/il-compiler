@@ -85,7 +85,7 @@ AddOp: '+' | '-';
 MulOp:  '*' | '/' | '%';
 
 RelationalOperator:
-    '<' | '<=' | '>' | '>=';
+    '<=' |  '>=' | '<' | '>';
 
 EqualityOperator:
     '==' | '!=';

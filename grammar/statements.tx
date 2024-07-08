@@ -12,24 +12,17 @@ import conditions
 
 Statements:
     Decision_Making_Control_Statements=Decision_Making_Control_Statements |
-    While_Loop = While_Loop
+    Loop_Control_Statements=Loop_Control_Statements
+
 ;
 
 Decision_Making_Control_Statements:
     If_else_statement=If_else_statement | Simple_if_statement=Simple_if_statement
-
-    // Nested_if-else_statements
-    // else_if_ladder_statements
 ;
 
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-/*While_Loop:
-    'while' '(' condition=Arithmetic_Condition ')' '{'
-    body*=Declarations_or_Assignment
-    '}'
-;*/
+Decision_Making_Control_Statements:
+    While_Loop=While_Loop
+;
 
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
