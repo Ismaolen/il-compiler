@@ -28,10 +28,10 @@ def parser_init():
         action="store",
         dest="in_file",
         nargs='?',
-        const='tests/tests/complex/Komplexe_Bedingungen_mit_Array-Updates_good.bminor',
+        const='tests/tests/implementation_status/good85.bminor',
         required=False,
         type=str,
-        default = 'tests/tests/complex/Komplexe_Bedingungen_mit_Array-Updates_good.bminor'
+        default = 'tests/tests/implementation_status/good85.bminor'
     )
 
     parser.add_argument(
@@ -103,7 +103,6 @@ def main(in_file: str, out_file: str, log_level: int, parser_test: bool):
 
     data = load_data_from_json(ast_output_path)
     print_status(data, True)
-
 
     # Carrying out the semantic analysis
     semantic_analyzer = SemanticAnalyzer()

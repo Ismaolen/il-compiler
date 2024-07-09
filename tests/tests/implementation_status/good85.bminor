@@ -1,8 +1,8 @@
-b: boolean;
+b: boolean = true;
 i: integer = 100;
 
 
-while(b == true)
+while(b)
 {
     i = i + 1 * 600;
 

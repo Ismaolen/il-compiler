@@ -53,7 +53,7 @@ class PrintAnalyzer:
                             print_status("Index type", Exception(
                                 f"'{array_name}' has wrong index for printing: '{value['variable_index']}' is type '{index_type}' and not 'integer' "))
                     else:
-                        print_index = int(value['integer_index'])
+                        print_index = int(value['index'])
                         array_size = array[1]
                         if isinstance(array_size, dict) and 'integer_size' in array_size and array_size['integer_size'] is not None:
                             array_int_size = array_size['integer_size']

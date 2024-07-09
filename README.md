@@ -214,8 +214,9 @@ For example :
 ```c
 x: integer = 5;
 y: integer = 10;
+b: boolean = true;
 
-if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == "g" ) )
+if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == b ) )
 {
     intval: integer = 100;
 }
@@ -223,7 +224,7 @@ if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == "g" ) )
 Throws the following error:
 
 ```Bash
-If-Statement: 'x' and 'g' don't have the same type: 'integer' and 'string' 
+If-Statement relational operation: 'x' and 'b' don't have the same type: 'integer' and 'boolean' 
 ```
 
 And conditions with a single value or variable:
@@ -239,7 +240,7 @@ if( y )
 Throws the following error:
 
 ```Bash
-If-Statement: 'y' doesn't have booelan-type: Type is 'integer' 
+If-Statement logical operation: 'y' doesn't have booelan-type: Type is 'integer' 
 ```
 
 ## 11) Check for correct types in print-statements

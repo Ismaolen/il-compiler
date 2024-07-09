@@ -3,6 +3,7 @@ from src.semantic_analyzer.declarations import DeclarationsAnalyzer
 from src.semantic_analyzer.assignments import AssignmentsAnalyzer
 from src.semantic_analyzer.arrays import ArrayAnalyzer
 from src.semantic_analyzer.prints import PrintAnalyzer
+from src.codegen_helper.traverse_condition import *
 
 
 class StatementsAnalyzer:
@@ -110,6 +111,131 @@ class StatementsAnalyzer:
                 print_analyzer.analyze(block['PrintStatements'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that print statements are correct.
                 continue
 
+    class Value:
+        def __init__(self, variable=None, int_value=None, str_value=None, char_value=None, boolean_value=None):
+            self.variable = variable
+            self.int_value = int_value
+            self.str_value = str_value
+            self.char_value = char_value
+            self.boolean_value = boolean_value
+
+    class RelationalOperation:
+        def __init__(self, left, operator, right):
+            self.left = left
+            self.operator = operator
+            self.right = right
+
+    class LogicalOperation:
+        def __init__(self, left, operator, right):
+            self.left = left
+            self.operator = operator
+            self.right = right
+    '''     
+    class Value:
+        def __init__(self, variable=None, int_value=None):
+            self.variable = variable
+            self.int_value = int_value
+
+    class RelationalOperation:
+        def __init__(self, left, operator, right):
+            self.left = left
+            self.operator = operator
+            self.right = right
+
+    class LogicalOperation:
+        def __init__(self, left, operator, right):
+            self.left = left
+            self.operator = operator
+            self.right = right
+    '''
+
+    '''
+    # Function to extract relational operations and standalone logical values
+    def extract_operations(self, node):
+        relational_operations = []
+        logical_operation_pairs = []
+        single_values = []
+
+        def recursive_extract(node):
+            if isinstance(node, RelationalOperation):
+                left_value = (('variable', node.left.variable) if node.left.variable is not None else (
+                'int_value', node.left.int_value))
+                right_value = (('variable', node.right.variable) if node.right.variable is not None else (
+                'int_value', node.right.int_value))
+                relational_operations.append((left_value, right_value))
+            elif isinstance(node, LogicalOperation):
+                left_value = None
+                right_value = None
+
+                if not isinstance(node.left, (RelationalOperation, LogicalOperation)):
+                    left_value = (('variable', node.left.variable) if node.left.variable is not None else (
+                    'int_value', node.left.int_value))
+                else:
+                    recursive_extract(node.left)
+
+                if not isinstance(node.right, (RelationalOperation, LogicalOperation)):
+                    right_value = (('variable', node.right.variable) if node.right.variable is not None else (
+                    'int_value', node.right.int_value))
+                else:
+                    recursive_extract(node.right)
+
+                if left_value and right_value:
+                    logical_operation_pairs.append((left_value, right_value))
+            elif isinstance(node, Value):
+                value = (('variable', node.variable) if node.variable is not None else ('int_value', node.int_value))
+                single_values.append(value)
+
+        recursive_extract(node)
+        return relational_operations, logical_operation_pairs, single_values
+        '''
+
+    def extract_operations(self, node):
+        relational_operations = []
+        logical_operation_pairs = []
+        single_values = []
+
+        def extract_value(value):
+            if value.variable is not None:
+                return 'variable', value.variable
+            elif value.int_value is not None:
+                return 'int_value', value.int_value
+            elif value.str_value is not None:
+                return 'str_value', value.str_value
+            elif value.char_value is not None:
+                return 'char_value', value.char_value
+            elif value.boolean_value is not None:
+                return 'boolean_value', value.boolean_value
+            else:
+                return None
+
+        def recursive_extract(node):
+            if isinstance(node, RelationalOperation):
+                left_value = extract_value(node.left)
+                right_value = extract_value(node.right)
+                relational_operations.append((left_value, right_value))
+            elif isinstance(node, LogicalOperation):
+                left_value = None
+                right_value = None
+
+                if not isinstance(node.left, (RelationalOperation, LogicalOperation)):
+                    left_value = extract_value(node.left)
+                else:
+                    recursive_extract(node.left)
+
+                if not isinstance(node.right, (RelationalOperation, LogicalOperation)):
+                    right_value = extract_value(node.right)
+                else:
+                    recursive_extract(node.right)
+
+                if left_value and right_value:
+                    logical_operation_pairs.append((left_value, right_value))
+            elif isinstance(node, Value):
+                value = extract_value(node)
+                single_values.append(value)
+
+        recursive_extract(node)
+        return relational_operations, logical_operation_pairs, single_values
+
     def check_condition(self, condition, statement_type):
         """
         Checks types in the AST node. We don't need to check || and && conditions.
@@ -117,40 +243,31 @@ class StatementsAnalyzer:
         :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
         """
 
-        single_condition = condition['left'][0]
+        structured_data = traverse(condition)
+        print(structured_data)
 
-        while 'left' in single_condition and single_condition['left'] is not None:
-            single_condition = single_condition['left'][0]
+        # Extract operations from all structures
+        relational_operations, logical_operations, single_values = self.extract_operations(structured_data)
 
-            if 'condition' in single_condition and single_condition['condition'] is not None:  # Condition has an || or && operation
-                condition_list = []
-                condition_list.extend(self.find_conditions_recursive(condition))  # Find all ==, !=, <, ... conditions
+        print("Relational Operations:", relational_operations)
+        print("Logical Operation Values:", logical_operations)
+        print("Single Values:", single_values)
 
-                for condition in condition_list:
-                    left_condition = condition['left'][0]['left'][0]['left'][0]
-                    left = self.get_condition_value(left_condition)
+        for value in single_values:
 
-                    right_condition = condition['left'][0]['left'][0]['left'][1]
-                    right = self.get_condition_value(right_condition)
+            self.check_logical_type(value, statement_type)  # Check wether type of the value is boolean
 
-                    self.check_condition_types(left, right, statement_type)
-                break
+        for operation in relational_operations:
+            left = operation[0]
+            right = operation[1]
 
-            elif 'operator' in single_condition and single_condition['operator'] is not None:  # Condition has no || or && operation
-                left_condition = single_condition['left'][0]
-                left = self.get_condition_value(left_condition)  # Get left condition
+            self.check_relational_types(left, right, statement_type)  # Check the type of the two values
 
-                right_condition = single_condition['left'][1]
-                right = self.get_condition_value(right_condition)  # Get right condition
+        for operation in logical_operations:
+            left = operation[0]
+            right = operation[1]
 
-                self.check_condition_types(left, right, statement_type)  # Check the types of left and right
-                break
-
-            elif 'value' in single_condition and single_condition['value'] is not None:  # If no condition, but single value (if(true))
-                single_var = single_condition['value']
-
-                self.check_condition_types(single_var, None, statement_type)  # Check the type of the single value
-                break
+            self.check_logical_types(left, right, statement_type)  # Check wether type of the two values is boolean
 
     def find_conditions_recursive(self, data):
         """
@@ -187,9 +304,9 @@ class StatementsAnalyzer:
 
                 return value
 
-    def check_condition_types(self, left, right, statement_type):
+    def check_relational_types(self, left, right, statement_type):
         """
-        Get a value and its type from a key.
+        Check the types of a relational expression.
         :param left: Left value and type.
         :param right: Right value and type.
         :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
@@ -197,36 +314,87 @@ class StatementsAnalyzer:
 
         var1, var2, var1_type, var2_type = 'None'
 
-        if 'variable' in left and left['variable'] is not None:
-            var1 = left['variable']  # Get the first variable.
+        if 'variable' in left and left[0] is not None:
+            var1 = left[1]  # Get the first variable.
             var1_type = self.get_variable_type(var1)  # Get the first variable type.
         else:
-            [var1, var1_type] = self.get_value_and_type(left)  # Get the first value and type.
+            [var1, var1_type] = self.get_value_and_type_condition(left)  # Get the first value and type.
 
-        if right is not None:
-            if 'variable' in right and right['variable'] is not None:
-                var2 = right['variable']  # Get the first variable.
-                var2_type = self.get_variable_type(var2)  # Get the first variable type.
-            else:
-                [var2, var2_type] = self.get_value_and_type(right)  # Get the first value and type.
-
-        if right is None:
-            if var1_type != 'boolean':  # If single value is no boolean
-                if statement_type == 0:
-                    print_status("If type", Exception(
-                        f"If-Statement: '{var1}' doesn't have booelan-type: Type is '{var1_type}' "))
-                elif statement_type == 1:
-                    print_status("If type", Exception(
-                        f"While-Loop: '{var1}' doesn't have booelan-type: Type is '{var1_type}' "))
-            return
+        if 'variable' in right and right[0]is not None:
+            var2 = right[1]  # Get the first variable.
+            var2_type = self.get_variable_type(var2)  # Get the first variable type.
+        else:
+            [var2, var2_type] = self.get_value_and_type_condition(right)  # Get the first value and type.
 
         if var1_type != var2_type:
             if statement_type == 0:
                 print_status("If type", Exception(
-                    f"If-Statement: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
+                    f"If-Statement relational operation: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
             elif statement_type == 1:
                 print_status("If type", Exception(
-                    f"While-Loop: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
+                    f"While-Loop relational operation: '{var1}' and '{var2}' don't have the same type: '{var1_type}' and '{var2_type}' "))
+
+    def check_logical_type(self, value, statement_type):
+        """
+        Check the type of a value.
+        :param value: Value and type.
+        :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
+        """
+
+        var1 = 'None'
+        var1_type = 'None'
+
+        if 'variable' in value and value[0] is not None:
+            var1 = value[1]  # Get the first variable.
+            var1_type = self.get_variable_type(var1)  # Get the first variable type.
+        else:
+            [var1, var1_type] = self.get_value_and_type_condition(value)  # Get the first value and type.
+
+        if var1_type != 'boolean':  # If single value is no boolean
+            if statement_type == 0:
+                print_status("If type", Exception(
+                    f"If-Statement logical operation: '{var1}' doesn't have booelan-type: Type is '{var1_type}' "))
+            elif statement_type == 1:
+                print_status("If type", Exception(
+                    f"While-Loop logical operation: '{var1}' doesn't have booelan-type: Type is '{var1_type}' "))
+
+    def check_logical_types(self, left, right, statement_type):
+        """
+        Check the types of a logical expression.
+        :param left: Left value and type.
+        :param right: Right value and type.
+        :param statement_type: The type in which the condition shall be checked. 0: if-statement, 1: while-statement
+        """
+
+        var1, var2, var1_type, var2_type = 'None'
+
+        if 'variable' in left and left[0] is not None:
+            var1 = left[1]  # Get the first variable.
+            var1_type = self.get_variable_type(var1)  # Get the first variable type.
+        else:
+            [var1, var1_type] = self.get_value_and_type_condition(left)  # Get the first value and type.
+
+        if 'variable' in right and right[0] is not None:
+            var2 = right[1]  # Get the first variable.
+            var2_type = self.get_variable_type(var2)  # Get the first variable type.
+        else:
+            [var2, var2_type] = self.get_value_and_type_condition(right)  # Get the first value and type.
+
+        if var1_type != 'boolean':  # If single value is no boolean
+            if statement_type == 0:
+                print_status("If type", Exception(
+                    f"If-Statement logical operation: '{var1}' doesn't have booelan-type: Type is '{var1_type}' "))
+            elif statement_type == 1:
+                print_status("If type", Exception(
+                    f"While-Loop logical operation: '{var1}' doesn't have booelan-type: Type is '{var1_type}' "))
+
+        if var2_type != 'boolean':  # If single value is no boolean
+            if statement_type == 0:
+                print_status("If type", Exception(
+                    f"If-Statement logical operation: '{var2}' doesn't have booelan-type: Type is '{var2_type}' "))
+            elif statement_type == 1:
+                print_status("If type", Exception(
+                    f"While-Loop logical operation: '{var2}' doesn't have booelan-type: Type is '{var2_type}' "))
 
     def get_variable_type(self, var_name):
         """
@@ -270,5 +438,32 @@ class StatementsAnalyzer:
         elif 'str_value' in value_key and value_key['str_value'] is not None:
             value_type = 'string'  # Get the type
             value = value_key['str_value']  # Get the value
+
+        return [value, value_type]
+
+
+    def get_value_and_type_condition(self, value_key):
+        """
+        Get a value and its type from a key.
+        :param value_key: Value key to get the value and type of.
+        :return value: The actual value.
+        :return value_type: Value type.
+        """
+
+        value = 'none'  # Value to be returned.
+        value_type = 'none'  # Type to be returned.
+
+        if 'int_value' == value_key[0]:
+            value_type = 'integer'  # Get the type
+            value = value_key[0]  # Get the value
+        elif 'boolean_value' == value_key[0]:
+            value_type = 'boolean'  # Get the type
+            value = value_key[0]  # Get the value
+        elif 'char_value' == value_key[0]:
+            value_type = 'char'  # Get the type
+            value = value_key[0]  # Get the value
+        elif 'str_value' == value_key[0]:
+            value_type = 'string'  # Get the type
+            value = value_key[0]  # Get the value
 
         return [value, value_type]

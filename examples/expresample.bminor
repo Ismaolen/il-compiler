@@ -2,6 +2,7 @@ x: integer = 3;
 y: integer = 10;
 z: integer = 10;
 b: boolean = true;
+b2: boolean = false;
 
 intarr: array [5] integer = {1,2,3,4,5};
 
@@ -21,12 +22,17 @@ intarr[2] = 8;
 
 
 
-//if( y )
+//if( y ) // Not a boolean value
 //{
 //   xxxx: integer = 100;
 //}
 
-if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == x ) )
+if( b || b2 )
+{
+   xxxx: integer = 100;
+}
+
+if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == b ) )
 {
     xxxx: integer = 100;
 }
@@ -35,14 +41,24 @@ else
     xxxx: integer = 100;
 }
 
-if( ( y == x ) )
-{
-    xxxx: integer = 100;
-}
+//if( ( y == x ) )
+//{
+//    xxxx: integer = 100;
+//}
 
 if( y == x )
 {
     xxxx: integer = 100;
+}
+
+if( x < 10 )
+{
+    print "hello";
+}
+
+if( x != 23 )
+{
+    print "hello";
 }
 
 

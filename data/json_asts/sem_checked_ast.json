@@ -1,109 +1,22 @@
 {
     "Model": [
         {
-            "PrintStatements": [
-                {
-                    "values": [
-                        {
-                            "str_value": "\\n---------------------------------------------------------------------------------------"
-                        }
-                    ]
-                },
-                {
-                    "values": [
-                        {
-                            "str_value": "\\033[1m\\033[34m"
-                        },
-                        {
-                            "str_value": "\\n\\t\\tTest 12: Komplexe Bedingungen und Array-Updates\\n"
-                        },
-                        {
-                            "str_value": "\\n\\033[0m"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "Declarations": [
                 {
-                    "array_declaration_with_initialization": {
-                        "name": "a_1_to_12",
-                        "art": "array",
-                        "size": {
-                            "integer_size": 5
-                        },
-                        "type": "integer",
-                        "values": [
-                            {
-                                "int_value": 15
-                            },
-                            {
-                                "int_value": 25
-                            },
-                            {
-                                "int_value": 35
-                            },
-                            {
-                                "int_value": 45
-                            },
-                            {
-                                "int_value": 55
-                            }
-                        ]
-                    }
-                },
-                {
                     "variable_declaration_with_single_value_initialization": {
-                        "name": "expected_0",
-                        "type": "integer",
+                        "name": "b",
+                        "type": "boolean",
                         "value": {
-                            "int_value": 25
+                            "boolean_value": "true"
                         }
                     }
                 },
                 {
                     "variable_declaration_with_single_value_initialization": {
-                        "name": "expected_1",
+                        "name": "i",
                         "type": "integer",
                         "value": {
-                            "int_value": 35
-                        }
-                    }
-                },
-                {
-                    "variable_declaration_with_single_value_initialization": {
-                        "name": "expected_2",
-                        "type": "integer",
-                        "value": {
-                            "int_value": 25
-                        }
-                    }
-                },
-                {
-                    "variable_declaration_with_single_value_initialization": {
-                        "name": "expected_3",
-                        "type": "integer",
-                        "value": {
-                            "int_value": 35
-                        }
-                    }
-                },
-                {
-                    "variable_declaration_with_single_value_initialization": {
-                        "name": "expected_4",
-                        "type": "integer",
-                        "value": {
-                            "int_value": 45
-                        }
-                    }
-                },
-                {
-                    "variable_declaration_with_single_value_initialization": {
-                        "name": "z12",
-                        "type": "integer",
-                        "value": {
-                            "int_value": "0"
+                            "int_value": 100
                         }
                     }
                 }
@@ -128,29 +41,13 @@
                                                                         "left": [
                                                                             {
                                                                                 "value": {
-                                                                                    "variable": "z12"
-                                                                                }
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                ]
-                                                            },
-                                                            {
-                                                                "left": [
-                                                                    {
-                                                                        "left": [
-                                                                            {
-                                                                                "value": {
-                                                                                    "int_value": 5
+                                                                                    "variable": "b"
                                                                                 }
                                                                             }
                                                                         ]
                                                                     }
                                                                 ]
                                                             }
-                                                        ],
-                                                        "operator": [
-                                                            "<"
                                                         ]
                                                     }
                                                 ]
@@ -161,10 +58,50 @@
                             },
                             "body": [
                                 {
+                                    "Assignments": [
+                                        {
+                                            "assignment_with_arithmetic_operations": {
+                                                "variable": "i",
+                                                "expression": {
+                                                    "left": {
+                                                        "left": {
+                                                            "value": {
+                                                                "variable": "i"
+                                                            }
+                                                        }
+                                                    },
+                                                    "ops": [
+                                                        "+"
+                                                    ],
+                                                    "rights": [
+                                                        {
+                                                            "left": {
+                                                                "value": {
+                                                                    "int_value": 1
+                                                                }
+                                                            },
+                                                            "ops": [
+                                                                "*"
+                                                            ],
+                                                            "rights": [
+                                                                {
+                                                                    "value": {
+                                                                        "int_value": 600
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
                                     "Statements": [
                                         {
                                             "Decision_Making_Control_Statements": {
-                                                "If_else_statement": {
+                                                "Simple_if_statement": {
                                                     "if_body_curly_braces": {
                                                         "condition": {
                                                             "left": [
@@ -180,8 +117,7 @@
                                                                                                     "left": [
                                                                                                         {
                                                                                                             "value": {
-                                                                                                                "array": "a_1_to_12",
-                                                                                                                "variable_index": "z12"
+                                                                                                                "variable": "i"
                                                                                                             }
                                                                                                         }
                                                                                                     ]
@@ -194,7 +130,7 @@
                                                                                                     "left": [
                                                                                                         {
                                                                                                             "value": {
-                                                                                                                "int_value": 30
+                                                                                                                "int_value": 5000
                                                                                                             }
                                                                                                         }
                                                                                                     ]
@@ -214,102 +150,12 @@
                                                         },
                                                         "body": [
                                                             {
-                                                                "PrintStatements": [
-                                                                    {
-                                                                        "values": [
-                                                                            {
-                                                                                "str_value": "\\tElement "
-                                                                            },
-                                                                            {
-                                                                                "variable": "z12"
-                                                                            },
-                                                                            {
-                                                                                "str_value": " ist gr\u00f6\u00dfer als 30 und wird um 10 verringert.\\n"
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                ]
-                                                            },
-                                                            {
                                                                 "Assignments": [
                                                                     {
-                                                                        "array_assignment_with_arithmetic_operations": {
-                                                                            "array": "a_1_to_12",
-                                                                            "variable_index": "z12",
-                                                                            "expression": {
-                                                                                "left": {
-                                                                                    "left": {
-                                                                                        "value": {
-                                                                                            "array": "a_1_to_12",
-                                                                                            "variable_index": "z12"
-                                                                                        }
-                                                                                    }
-                                                                                },
-                                                                                "ops": [
-                                                                                    "-"
-                                                                                ],
-                                                                                "rights": [
-                                                                                    {
-                                                                                        "left": {
-                                                                                            "value": {
-                                                                                                "int_value": 10
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                ]
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                ]
-                                                            }
-                                                        ]
-                                                    },
-                                                    "else_body_curly_braces": {
-                                                        "body": [
-                                                            {
-                                                                "PrintStatements": [
-                                                                    {
-                                                                        "values": [
-                                                                            {
-                                                                                "str_value": "\\tElement "
-                                                                            },
-                                                                            {
-                                                                                "variable": "z12"
-                                                                            },
-                                                                            {
-                                                                                "str_value": " ist nicht gr\u00f6\u00dfer als 30 und wird um 10 erh\u00f6ht.\\n"
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                ]
-                                                            },
-                                                            {
-                                                                "Assignments": [
-                                                                    {
-                                                                        "array_assignment_with_arithmetic_operations": {
-                                                                            "array": "a_1_to_12",
-                                                                            "variable_index": "z12",
-                                                                            "expression": {
-                                                                                "left": {
-                                                                                    "left": {
-                                                                                        "value": {
-                                                                                            "array": "a_1_to_12",
-                                                                                            "variable_index": "z12"
-                                                                                        }
-                                                                                    }
-                                                                                },
-                                                                                "ops": [
-                                                                                    "+"
-                                                                                ],
-                                                                                "rights": [
-                                                                                    {
-                                                                                        "left": {
-                                                                                            "value": {
-                                                                                                "int_value": 10
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                ]
+                                                                        "single_value_assignment": {
+                                                                            "variable": "b",
+                                                                            "value": {
+                                                                                "boolean_value": "false"
                                                                             }
                                                                         }
                                                                     }
@@ -317,308 +163,12 @@
                                                             }
                                                         ]
                                                     }
-                                                }
-                                            }
-                                        }
-                                    ]
-                                },
-                                {
-                                    "Assignments": [
-                                        {
-                                            "assignment_with_arithmetic_operations": {
-                                                "variable": "z12",
-                                                "expression": {
-                                                    "left": {
-                                                        "left": {
-                                                            "value": {
-                                                                "variable": "z12"
-                                                            }
-                                                        }
-                                                    },
-                                                    "ops": [
-                                                        "+"
-                                                    ],
-                                                    "rights": [
-                                                        {
-                                                            "left": {
-                                                                "value": {
-                                                                    "int_value": 1
-                                                                }
-                                                            }
-                                                        }
-                                                    ]
                                                 }
                                             }
                                         }
                                     ]
                                 }
                             ]
-                        }
-                    }
-                },
-                {
-                    "Decision_Making_Control_Statements": {
-                        "If_else_statement": {
-                            "if_body_curly_braces": {
-                                "condition": {
-                                    "left": [
-                                        {
-                                            "left": [
-                                                {
-                                                    "left": [
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "array": "a_1_to_12",
-                                                                                        "integer_index": "0"
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        },
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "variable": "expected_0"
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        }
-                                                    ],
-                                                    "operator": [
-                                                        "=="
-                                                    ]
-                                                },
-                                                {
-                                                    "left": [
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "array": "a_1_to_12",
-                                                                                        "integer_index": 1
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        },
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "variable": "expected_1"
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        }
-                                                    ],
-                                                    "operator": [
-                                                        "=="
-                                                    ]
-                                                },
-                                                {
-                                                    "left": [
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "array": "a_1_to_12",
-                                                                                        "integer_index": 2
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        },
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "variable": "expected_2"
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        }
-                                                    ],
-                                                    "operator": [
-                                                        "=="
-                                                    ]
-                                                },
-                                                {
-                                                    "left": [
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "array": "a_1_to_12",
-                                                                                        "integer_index": 3
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        },
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "variable": "expected_3"
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        }
-                                                    ],
-                                                    "operator": [
-                                                        "=="
-                                                    ]
-                                                },
-                                                {
-                                                    "left": [
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "array": "a_1_to_12",
-                                                                                        "integer_index": 4
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        },
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "variable": "expected_4"
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        }
-                                                    ],
-                                                    "operator": [
-                                                        "=="
-                                                    ]
-                                                }
-                                            ],
-                                            "operator": [
-                                                "&&",
-                                                "&&",
-                                                "&&",
-                                                "&&"
-                                            ]
-                                        }
-                                    ]
-                                },
-                                "body": [
-                                    {
-                                        "PrintStatements": [
-                                            {
-                                                "values": [
-                                                    {
-                                                        "str_value": "\\033[1m\\033[32m"
-                                                    },
-                                                    {
-                                                        "str_value": "\\tTest erfolgreich: Alle Updates korrekt durchgef\u00fchrt.\\n\\033[0m"
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            },
-                            "else_body_curly_braces": {
-                                "body": [
-                                    {
-                                        "PrintStatements": [
-                                            {
-                                                "values": [
-                                                    {
-                                                        "str_value": "\\033[1m\\033[31m"
-                                                    },
-                                                    {
-                                                        "str_value": "\\tTest fehlgeschlagen: Fehler bei der Durchf\u00fchrung der Updates.\\n\\033[0m"
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            }
                         }
                     }
                 }
