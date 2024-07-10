@@ -171,6 +171,15 @@ class DeclarationsAnalyzer:
         if 'int_value' in value_key and value_key['int_value'] is not None:
             value_type = 'integer'  # Get the type
             value = value_key['int_value']  # Get the value
+            if isinstance(value, int):
+                if value > 2147483647 or value < -2147483648:
+                    print_status("Int size", Exception(
+                        f"Invalid integer size: '{value}' "))  # throw error if int is too big or too small do not match
+            elif isinstance(value, str):
+                if int(value) > 2147483647 or int(value) < -2147483648:
+                    print_status("Int size", Exception(
+                        f"Invalid integer size: '{value}' "))  # throw error if int is too big or too small do not match
+
         elif 'boolean_value' in value_key and value_key['boolean_value'] is not None:
             value_type = 'boolean'  # Get the type
             value = value_key['boolean_value']  # Get the value

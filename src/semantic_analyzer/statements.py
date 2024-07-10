@@ -3,7 +3,7 @@ from src.semantic_analyzer.declarations import DeclarationsAnalyzer
 from src.semantic_analyzer.assignments import AssignmentsAnalyzer
 from src.semantic_analyzer.arrays import ArrayAnalyzer
 from src.semantic_analyzer.prints import PrintAnalyzer
-from src.semantic_analyzer.traverse_condition import *
+from src.codegen_helper.conditions.traverse_condition import *
 
 
 class StatementsAnalyzer:
@@ -111,7 +111,6 @@ class StatementsAnalyzer:
                 print_analyzer.analyze(block['PrintStatements'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that print statements are correct.
                 continue
 
-    '''
     class Value:
         def __init__(self, variable=None, int_value=None, str_value=None, char_value=None, boolean_value=None, array=None, array_index=None):
             self.variable = variable
@@ -119,7 +118,7 @@ class StatementsAnalyzer:
             self.str_value = str_value
             self.char_value = char_value
             self.boolean_value = boolean_value
-            self.array = array
+            self.array_name = array
             self.array_index = array_index
 
     class RelationalOperation:
@@ -134,12 +133,21 @@ class StatementsAnalyzer:
             self.operator = operator
             self.right = right
 
+#TODO arithmetic condition check
     def extract_operations(self, node):
+        """
+        Extracts the operations of a condition.
+        :param node: The condition to check.
+        """
         relational_operations = []
         logical_operation_pairs = []
         single_values = []
 
         def extract_value(value):
+            """
+            Extracts the values in a condition.
+            :param node: The node to extract the values from.
+            """
             if value.variable is not None:
                 return 'variable', value.variable
             elif value.int_value is not None:
@@ -150,12 +158,16 @@ class StatementsAnalyzer:
                 return 'char_value', value.char_value
             elif value.boolean_value is not None:
                 return 'boolean_value', value.boolean_value
-            elif value.array is not None and value.array_index is not None:
-                return 'array', (value.array, value.array_index)
+            elif value.array_name is not None and value.array_index is not None:
+                return 'array', (value.array_name, value.array_index)
             else:
                 return None
 
         def recursive_extract(node):
+            """
+            Extracts the values in a condition.
+            :param node: The node to extract the values from.
+            """
             if isinstance(node, RelationalOperation):
                 left_value = extract_value(node.left)
                 right_value = extract_value(node.right)
@@ -183,85 +195,6 @@ class StatementsAnalyzer:
 
         recursive_extract(node)
         return relational_operations, logical_operation_pairs, single_values
-    '''
-    class Value:
-        def __init__(self, variable=None, int_value=None, str_value=None, char_value=None, boolean_value=None):
-            self.variable = variable
-            self.int_value = int_value
-            self.str_value = str_value
-            self.char_value = char_value
-            self.boolean_value = boolean_value
-
-    class RelationalOperation:
-        def __init__(self, left, operator, right):
-            self.left = left
-            self.operator = operator
-            self.right = right
-
-    class LogicalOperation:
-        def __init__(self, left, operator, right):
-            self.left = left
-            self.operator = operator
-            self.right = right
-
-    def extract_operations(self, node):
-        """
-        Extracts the operations of a condition.
-        :param node: The condition to check.
-        """
-        relational_operations = []
-        logical_operation_pairs = []
-        single_values = []
-
-        def extract_value(value):
-            """
-            Extracts the values in a condition.
-            :param node: The node to extract the values from.
-            """
-            if value.variable is not None:
-                return 'variable', value.variable
-            elif value.int_value is not None:
-                return 'int_value', value.int_value
-            elif value.str_value is not None:
-                return 'str_value', value.str_value
-            elif value.char_value is not None:
-                return 'char_value', value.char_value
-            elif value.boolean_value is not None:
-                return 'boolean_value', value.boolean_value
-            else:
-                return None
-
-        def recursive_extract(node):
-            """
-            Extracts the values in a condition.
-            :param node: The node to extract the values from.
-            """
-            if isinstance(node, RelationalOperation):
-                left_value = extract_value(node.left)
-                right_value = extract_value(node.right)
-                relational_operations.append((left_value, right_value))
-            elif isinstance(node, LogicalOperation):
-                left_value = None
-                right_value = None
-
-                if not isinstance(node.left, (RelationalOperation, LogicalOperation)):
-                    left_value = extract_value(node.left)
-                else:
-                    recursive_extract(node.left)
-
-                if not isinstance(node.right, (RelationalOperation, LogicalOperation)):
-                    right_value = extract_value(node.right)
-                else:
-                    recursive_extract(node.right)
-
-                if left_value and right_value:
-                    logical_operation_pairs.append((left_value, right_value))
-            elif isinstance(node, Value):
-                value = extract_value(node)
-                single_values.append(value)
-
-        recursive_extract(node)
-        return relational_operations, logical_operation_pairs, single_values
 
     def check_condition(self, condition, statement_type):
         """
@@ -271,14 +204,14 @@ class StatementsAnalyzer:
         """
 
         structured_data = traverse(condition)
-        print(structured_data)
+        #print(structured_data)
 
         # Extract operations from all structures
         relational_operations, logical_operations, single_values = self.extract_operations(structured_data)
 
-        print("Relational Operations:", relational_operations)
-        print("Logical Operation Values:", logical_operations)
-        print("Single Values:", single_values)
+        #print("Relational Operations:", relational_operations)
+        #print("Logical Operation Values:", logical_operations)
+        #print("Single Values:", single_values)
 
         for value in single_values:
             self.check_logical_type(value, statement_type)  # Check wether type of the value is boolean
@@ -340,15 +273,27 @@ class StatementsAnalyzer:
 
         var1, var2, var1_type, var2_type = 'None'
 
-        if 'variable' in left and left[0] is not None:
+        if 'variable' in left and left[1] is not None:
             var1 = left[1]  # Get the first variable.
             var1_type = self.get_variable_type(var1)  # Get the first variable type.
+        elif 'array' in left and left[1] is not None:
+            array_name = left[1][0]  # Get the first array.
+            array_index = left[1][1]  # Get the first array index.
+            var1 = self.get_array(array_name)  # Get the first array type.
+            self.check_index(array_name, array_index)
+            var1_type = var1[0]
         else:
             [var1, var1_type] = self.get_value_and_type_condition(left)  # Get the first value and type.
 
-        if 'variable' in right and right[0]is not None:
+        if 'variable' in right and right[1]is not None:
             var2 = right[1]  # Get the first variable.
             var2_type = self.get_variable_type(var2)  # Get the first variable type.
+        elif 'array' in left and left[1] is not None:
+            array_name = left[1][0]  # Get the first array.
+            array_index = left[1][1]  # Get the first array index.
+            var1 = self.get_array(array_name)  # Get the first array type.
+            self.check_index(array_name, array_index)
+            var1_type = var1[0]
         else:
             [var2, var2_type] = self.get_value_and_type_condition(right)  # Get the first value and type.
 
@@ -373,6 +318,12 @@ class StatementsAnalyzer:
         if 'variable' in value and value[0] is not None:
             var1 = value[1]  # Get the first variable.
             var1_type = self.get_variable_type(var1)  # Get the first variable type.
+        elif 'array' in value and value[1] is not None:
+            array_name = value[1][0]  # Get the first array.
+            array_index = value[1][1]  # Get the first array index.
+            var1 = self.get_array(array_name)  # Get the first array type.
+            self.check_index(array_name, array_index)
+            var1_type = var1[0]
         else:
             [var1, var1_type] = self.get_value_and_type_condition(value)  # Get the first value and type.
 
@@ -397,12 +348,24 @@ class StatementsAnalyzer:
         if 'variable' in left and left[0] is not None:
             var1 = left[1]  # Get the first variable.
             var1_type = self.get_variable_type(var1)  # Get the first variable type.
+        elif 'array' in left and left[1] is not None:
+            array_name = left[1][0]  # Get the first array.
+            array_index = left[1][1]  # Get the first array index.
+            var1 = self.get_array(array_name)  # Get the first array type.
+            self.check_index(array_name, array_index)
+            var1_type = var1[0]
         else:
             [var1, var1_type] = self.get_value_and_type_condition(left)  # Get the first value and type.
 
         if 'variable' in right and right[0] is not None:
             var2 = right[1]  # Get the first variable.
             var2_type = self.get_variable_type(var2)  # Get the first variable type.
+        elif 'array' in right and right[1] is not None:
+            array_name = right[1][0]  # Get the first array.
+            array_index = right[1][1]  # Get the first array index.
+            var1 = self.get_array(array_name)  # Get the first array type.
+            self.check_index(array_name, array_index)
+            var1_type = var1[0]
         else:
             [var2, var2_type] = self.get_value_and_type_condition(right)  # Get the first value and type.
 
@@ -441,6 +404,25 @@ class StatementsAnalyzer:
 
         print_status("Undefined", Exception(f"Variable '{var_name}' does not exist"))  # throw error if variable does not exist
 
+    def get_array(self, array_name):
+        """
+        Get an array from its name and depth.
+        :param array_name: Name of the array.
+        :param depth: Depth of the node.
+        """
+
+        var_type = 'none'  # Variable type to be returned.
+
+        for dep in range(self.depth, -1, -1):
+            if (array_name, dep) in self.uninitialized_arrays:
+                var_type = self.uninitialized_arrays[(array_name, dep)]
+                return var_type
+            elif (array_name, dep) in self.initialized_arrays:
+                var_type = self.initialized_arrays[(array_name, dep)]
+                return var_type
+
+        print_status("Undefined", Exception(f"Array '{array_name}' does not exist, thus cannot be used to assign a value to"))  # throw error if array does not exist
+
     def get_value_and_type(self, value_key):
         """
         Get a value and its type from a key.
@@ -455,6 +437,9 @@ class StatementsAnalyzer:
         if 'int_value' in value_key and value_key['int_value'] is not None:
             value_type = 'integer'  # Get the type
             value = value_key['int_value']  # Get the value
+            if value > 2147483647 or value < -2147483648 :
+                print_status("Int size", Exception(
+                    f"Invalid integer size: '{value}' "))  # throw error if int is too big or too small do not match
         elif 'boolean_value' in value_key and value_key['boolean_value'] is not None:
             value_type = 'boolean'  # Get the type
             value = value_key['boolean_value']  # Get the value
@@ -466,7 +451,6 @@ class StatementsAnalyzer:
             value = value_key['str_value']  # Get the value
 
         return [value, value_type]
-
 
     def get_value_and_type_condition(self, value_key):
         """
@@ -481,15 +465,45 @@ class StatementsAnalyzer:
 
         if 'int_value' == value_key[0]:
             value_type = 'integer'  # Get the type
-            value = value_key[0]  # Get the value
+            value = value_key[1]  # Get the value
+            if isinstance(value, int):
+                if value > 2147483647 or value < -2147483648 :
+                    print_status("Int size", Exception(
+                        f"Invalid integer size: '{value}' "))  # throw error if int is too big or too small do not match
+            elif isinstance(value, str):
+                if int(value) > 2147483647 or int(value) < -2147483648:
+                    print_status("Int size", Exception(
+                        f"Invalid integer size: '{value}' "))  # throw error if int is too big or too small do not match
         elif 'boolean_value' == value_key[0]:
             value_type = 'boolean'  # Get the type
-            value = value_key[0]  # Get the value
+            value = value_key[1]  # Get the value
         elif 'char_value' == value_key[0]:
             value_type = 'char'  # Get the type
-            value = value_key[0]  # Get the value
+            value = value_key[1]  # Get the value
         elif 'str_value' == value_key[0]:
             value_type = 'string'  # Get the type
-            value = value_key[0]  # Get the value
+            value = value_key[1]  # Get the value
 
         return [value, value_type]
+
+    def check_index(self, array_name, array_index):
+        """
+        Check the array index.
+        :param array_name: Array name.
+        :param array_size: Array size.
+        """
+
+        if isinstance(array_index, int):
+            size = array_index
+
+            if int(size) < 0:
+                print_status("Wrong array index", Exception(f"'{array_name}' has invalid index: '{size}' "))
+        elif array_index.isdigit():
+            if int(array_index) < 0:
+                print_status("Wrong array index", Exception(f"'{array_name}' has invalid index: '{int(array_index)}' "))
+        else:
+            variable = array_index
+            variable_type = self.get_variable_type(variable)
+
+            if variable_type != 'integer':
+                print_status("Size type", Exception(f"'{array_name}' has wrong type of index: '{variable}' is type '{variable_type}' and not 'integer' "))

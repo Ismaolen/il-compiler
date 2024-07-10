@@ -1,9 +1,13 @@
 // basic if else works with & without blocks
 
 if( 10 < 20 )
+{
 	print "hi";
+}
 else
+{
 	print "hello";
+}
 
 if( 10 < 20 )
 {

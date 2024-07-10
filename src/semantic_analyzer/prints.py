@@ -52,19 +52,16 @@ class PrintAnalyzer:
                         if index_type != 'integer':
                             print_status("Index type", Exception(
                                 f"'{array_name}' has wrong index for printing: '{value['variable_index']}' is type '{index_type}' and not 'integer' "))
-                    else:
-                        print_index = int(value['index'])
+                    elif 'integer_index' in value and value['integer_index'] is not None:
                         array_size = array[1]
-                        if isinstance(array_size, dict) and 'integer_index' in array_size and array_size['integer_index'] is not None:
-                            array_int_size = array_size['integer_index']
-                            if print_index < 0 or print_index > array_int_size:
-                                print_status("Wrong array index", Exception(f"Printing index of array '{array_name}' has invalid index: '{int(value['integer_index'])}' "))
+                        print_index = value['integer_index']
+                        if print_index < 0 or print_index > array_size:
+                            print_status("Wrong array index", Exception(f"Printing index of array '{array_name}' has invalid index: '{int(value['integer_index'])}' "))
 
                 elif 'variable' in value and value['variable'] is not None:
                     value_type = self.get_variable_type(value["variable"], 1)  # Get the value and its type to be checked for every value.
-
-                #else:
-                    #[init_value, init_value_type] = self.get_value_and_type(value)  # Get the value and its type to be checked for every value.
+                else:
+                    [init_value, init_value_type] = self.get_value_and_type(value)  # Get the value and its type to be checked for every value.
 
     def get_variable_type(self, var_name, check_defined):
         """
@@ -108,3 +105,31 @@ class PrintAnalyzer:
 
         print_status("Undefined", Exception(f"Array '{array_name}' does not exist, thus cannot be used in a print statement"))  # throw error if array does not exist
 
+    def get_value_and_type(self, value_key):
+        """
+        Get a value and its type from a key.
+        :param value_key: Value key to get the value and type of.
+        :return value: The actual value.
+        :return value_type: Value type.
+        """
+
+        value = 'none'  # Value to be returned.
+        value_type = 'none'  # Type to be returned.
+
+        if 'int_value' in value_key and value_key['int_value'] is not None:
+            value_type = 'integer'  # Get the type
+            value = value_key['int_value']  # Get the value
+            if value > 2147483647 or value < -2147483648 :
+                print_status("Int size", Exception(
+                    f"Invalid integer size: '{value}' "))  # throw error if int is too big or too small do not match
+        elif 'boolean_value' in value_key and value_key['boolean_value'] is not None:
+            value_type = 'boolean'  # Get the type
+            value = value_key['boolean_value']  # Get the value
+        elif 'char_value' in value_key and value_key['char_value'] is not None:
+            value_type = 'char'  # Get the type
+            value = value_key['char_value']  # Get the value
+        elif 'str_value' in value_key and value_key['str_value'] is not None:
+            value_type = 'string'  # Get the type
+            value = value_key['str_value']  # Get the value
+
+        return [value, value_type]

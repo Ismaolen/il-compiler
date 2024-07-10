@@ -1,258 +1,15 @@
 {
     "Model": [
         {
-            "PrintStatements": [
-                {
-                    "values": [
-                        {
-                            "str_value": "\\n---------------------------------------------------------------------------------------"
-                        }
-                    ]
-                },
-                {
-                    "values": [
-                        {
-                            "str_value": "\\033[1m\\033[34m"
-                        },
-                        {
-                            "str_value": "\\n\\t\\tTest 14: Klassischer Euklidischer Algorithmus (iterativ)\\n"
-                        },
-                        {
-                            "str_value": "\\n\\033[0m"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "Declarations": [
                 {
                     "variable_declaration_with_single_value_initialization": {
-                        "name": "a_classic_iterative",
+                        "name": "x",
                         "type": "integer",
                         "value": {
-                            "int_value": 18
+                            "int_value": 5
                         }
                     }
-                },
-                {
-                    "variable_declaration_with_single_value_initialization": {
-                        "name": "b_classic_iterative",
-                        "type": "integer",
-                        "value": {
-                            "int_value": 48
-                        }
-                    }
-                },
-                {
-                    "variable_declaration_with_single_value_initialization": {
-                        "name": "expected_gcd",
-                        "type": "integer",
-                        "value": {
-                            "int_value": 6
-                        }
-                    }
-                }
-            ]
-        },
-        {
-            "Statements": [
-                {
-                    "Loop_Control_Statements": {
-                        "While_Loop_curly_braces": {
-                            "condition": {
-                                "left": [
-                                    {
-                                        "left": [
-                                            {
-                                                "left": [
-                                                    {
-                                                        "left": [
-                                                            {
-                                                                "left": [
-                                                                    {
-                                                                        "left": [
-                                                                            {
-                                                                                "value": {
-                                                                                    "variable": "a_classic_iterative"
-                                                                                }
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                ]
-                                                            }
-                                                        ]
-                                                    },
-                                                    {
-                                                        "left": [
-                                                            {
-                                                                "left": [
-                                                                    {
-                                                                        "left": [
-                                                                            {
-                                                                                "value": {
-                                                                                    "variable": "b_classic_iterative"
-                                                                                }
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                ]
-                                                            }
-                                                        ]
-                                                    }
-                                                ],
-                                                "operator": [
-                                                    "!="
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            },
-                            "body": [
-                                {
-                                    "Statements": [
-                                        {
-                                            "Decision_Making_Control_Statements": {
-                                                "If_else_statement": {
-                                                    "if_body_curly_braces": {
-                                                        "condition": {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "left": [
-                                                                                        {
-                                                                                            "left": [
-                                                                                                {
-                                                                                                    "left": [
-                                                                                                        {
-                                                                                                            "value": {
-                                                                                                                "variable": "a_classic_iterative"
-                                                                                                            }
-                                                                                                        }
-                                                                                                    ]
-                                                                                                }
-                                                                                            ]
-                                                                                        },
-                                                                                        {
-                                                                                            "left": [
-                                                                                                {
-                                                                                                    "left": [
-                                                                                                        {
-                                                                                                            "value": {
-                                                                                                                "variable": "b_classic_iterative"
-                                                                                                            }
-                                                                                                        }
-                                                                                                    ]
-                                                                                                }
-                                                                                            ]
-                                                                                        }
-                                                                                    ],
-                                                                                    "operator": [
-                                                                                        ">"
-                                                                                    ]
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        },
-                                                        "body": [
-                                                            {
-                                                                "Assignments": [
-                                                                    {
-                                                                        "assignment_with_arithmetic_operations": {
-                                                                            "variable": "a_classic_iterative",
-                                                                            "expression": {
-                                                                                "left": {
-                                                                                    "left": {
-                                                                                        "value": {
-                                                                                            "variable": "a_classic_iterative"
-                                                                                        }
-                                                                                    }
-                                                                                },
-                                                                                "ops": [
-                                                                                    "-"
-                                                                                ],
-                                                                                "rights": [
-                                                                                    {
-                                                                                        "left": {
-                                                                                            "value": {
-                                                                                                "variable": "b_classic_iterative"
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                ]
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                ]
-                                                            }
-                                                        ]
-                                                    },
-                                                    "else_body_curly_braces": {
-                                                        "body": [
-                                                            {
-                                                                "Assignments": [
-                                                                    {
-                                                                        "assignment_with_arithmetic_operations": {
-                                                                            "variable": "b_classic_iterative",
-                                                                            "expression": {
-                                                                                "left": {
-                                                                                    "left": {
-                                                                                        "value": {
-                                                                                            "variable": "b_classic_iterative"
-                                                                                        }
-                                                                                    }
-                                                                                },
-                                                                                "ops": [
-                                                                                    "-"
-                                                                                ],
-                                                                                "rights": [
-                                                                                    {
-                                                                                        "left": {
-                                                                                            "value": {
-                                                                                                "variable": "a_classic_iterative"
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                ]
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                ]
-                                                            }
-                                                        ]
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    ]
-                                }
-                            ]
-                        }
-                    }
-                }
-            ]
-        },
-        {
-            "PrintStatements": [
-                {
-                    "values": [
-                        {
-                            "str_value": "\\tGCD (klassisch, iterativ) von 18 und 48 ist: "
-                        },
-                        {
-                            "variable": "a_classic_iterative"
-                        },
-                        {
-                            "str_value": "\\n"
-                        }
-                    ]
                 }
             ]
         },
@@ -260,7 +17,7 @@
             "Statements": [
                 {
                     "Decision_Making_Control_Statements": {
-                        "If_else_statement": {
+                        "Simple_if_statement": {
                             "if_body_curly_braces": {
                                 "condition": {
                                     "left": [
@@ -276,24 +33,7 @@
                                                                             "left": [
                                                                                 {
                                                                                     "value": {
-                                                                                        "variable": "a_classic_iterative"
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        },
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "variable": "expected_gcd"
+                                                                                        "boolean_value": "true"
                                                                                     }
                                                                                 }
                                                                             ]
@@ -302,63 +42,74 @@
                                                                 }
                                                             ]
                                                         }
-                                                    ],
-                                                    "operator": [
-                                                        "=="
                                                     ]
                                                 }
                                             ]
+                                        },
+                                        {
+                                            "left": [
+                                                {
+                                                    "left": [
+                                                        {
+                                                            "left": [
+                                                                {
+                                                                    "left": [
+                                                                        {
+                                                                            "left": [
+                                                                                {
+                                                                                    "value": {
+                                                                                        "boolean_value": "false"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "left": [
+                                                        {
+                                                            "left": [
+                                                                {
+                                                                    "left": [
+                                                                        {
+                                                                            "left": [
+                                                                                {
+                                                                                    "value": {
+                                                                                        "boolean_value": "true"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "operator": [
+                                                "&&"
+                                            ]
                                         }
+                                    ],
+                                    "operator": [
+                                        "||"
                                     ]
                                 },
                                 "body": [
                                     {
-                                        "PrintStatements": [
+                                        "Assignments": [
                                             {
-                                                "values": [
-                                                    {
-                                                        "str_value": "\\033[1m\\033[32m"
-                                                    },
-                                                    {
-                                                        "str_value": "\\tTest erfolgreich: Der GCD ist korrekt und betr\u00e4gt "
-                                                    },
-                                                    {
-                                                        "variable": "a_classic_iterative"
-                                                    },
-                                                    {
-                                                        "str_value": "\\n\\033[0m"
+                                                "single_value_assignment": {
+                                                    "variable": "x",
+                                                    "value": {
+                                                        "int_value": 6
                                                     }
-                                                ]
-                                            }
-                                        ]
-                                    }
-                                ]
-                            },
-                            "else_body_curly_braces": {
-                                "body": [
-                                    {
-                                        "PrintStatements": [
-                                            {
-                                                "values": [
-                                                    {
-                                                        "str_value": "\\033[1m\\033[31m"
-                                                    },
-                                                    {
-                                                        "str_value": "\\tTest fehlgeschlagen: Erwarteter GCD war "
-                                                    },
-                                                    {
-                                                        "variable": "expected_gcd"
-                                                    },
-                                                    {
-                                                        "str_value": ", erreicht wurde "
-                                                    },
-                                                    {
-                                                        "variable": "a_classic_iterative"
-                                                    },
-                                                    {
-                                                        "str_value": "\\n\\033[0m"
-                                                    }
-                                                ]
+                                                }
                                             }
                                         ]
                                     }
