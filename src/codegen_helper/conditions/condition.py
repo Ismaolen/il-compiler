@@ -1,4 +1,4 @@
-from src.codegen_helper.traverse_condition import *
+from src.codegen_helper.conditions.traverse_condition import *
 
 
 def process_conditions(self, expr, label_true="IF_BODY_0", label_false="IF_END_0", depth=0, if_id=0):
@@ -189,6 +189,14 @@ def evaluate_primary_condition(self, primary, commands: list, indent='', depth=0
         commands += self.process_conditions(primary)  # unerwartete Ereignisse
         # Fallback für unerwartete Ausdruckstypen
         # commands.append(f"{indent}# ERROR: Unbekannter Ausdruckstyp: {primary}\n")
+
+
+def process_statement_condition(self, condition, body_label, end_label, if_id):
+    structured_data = traverse(condition)
+    assembly_output = self.process_conditions(structured_data, label_true=body_label, label_false=end_label,
+                                              if_id=if_id)
+    formatted_assembly_condition = self.process_assembly_output(assembly_output, body_label, end_label)
+    self.assembly_code = self.assembly_code + formatted_assembly_condition
 
 
 def countList(lst):

@@ -49,37 +49,42 @@ class ArrayAnalyzer:
             array = declaration['array_declaration_without_initialization']
             array_name = array['name']  # Get the array name from the declaration.
             array_type = array['type']  # Get the array type from the declaration.
-            array_size = array['size']  # Get the array size from the declaration.
-            self.check_size(array_name, array_size)  # Check if array size is valid.
+            #array_size = array['size']  # Get the array size from the declaration.
+            array_size = self.check_size(array_name, array)  # Check if array size is valid.
             self.push_back_uninitialized_array(array_name, self.depth, array_type, array_size)
         elif 'array_declaration_with_initialization' in declaration and declaration['array_declaration_with_initialization'] is not None:
 
             array = declaration['array_declaration_with_initialization']
             array_name = array['name']  # Get the array name from the declaration.
             array_type = array['type']  # Get the array type from the declaration.
-            array_size = array['size']  # Get the array size from the declaration.
-            self.check_size(array_name, array_size)  # Check if array size is valid.
+            #array_size = array['size']  # Get the array size from the declaration.
+            array_size = self.check_size(array_name, array)  # Check if array size is valid.
             self.check_decl_types(array)  # Check if array declaration has correct type.
             self.push_back_initialized_array(array_name, self.depth, array_type, array_size)
 
     def check_size(self, array_name, array_size):
         """
-        Check the array operation.
+        Check the array size and return it.
         :param array_name: Array name.
         :param array_size: Array size.
         """
 
-        if 'integer_size' in array_size and array_size['integer_size'] is not None:
-            size = array_size['integer_size']
+        if 'integer_index' in array_size and array_size['integer_index'] is not None:
+            size = array_size['integer_index']
 
             if int(size) <= 0:
                 print_status("Wrong array size", Exception(f"'{array_name}' has invalid size: '{size}' "))
-        elif 'variable_size' in array_size and array_size['variable_size'] is not None:
-            variable = array_size['variable_size']
+
+
+            return array_size['integer_index']
+        elif 'variable_index' in array_size and array_size['variable_index'] is not None:
+            variable = array_size['variable_index']
             variable_type = self.get_variable_type(variable, 1)
 
             if variable_type != 'integer':
                 print_status("Size type", Exception(f"'{array_name}' has wrong type of size: '{variable}' is type '{variable_type}' and not 'integer' "))
+
+            return array_size['variable_index']
 
     def check_index(self, array_name, array_index):
         """
@@ -141,10 +146,10 @@ class ArrayAnalyzer:
 
         array_name = array['name']  # Get the array name from the declaration.
         array_type = array['type']  # Get the array type from the declaration.
-        array_size_tuple = array['size']  # Get the array size from the declaration.
+        #array_size_tuple = array['size']  # Get the array size from the declaration.
 
-        if 'integer_size' in array_size_tuple and array_size_tuple['integer_size'] is not None:
-            array_size = array_size_tuple['integer_size']
+        if 'integer_index' in array and array['integer_index'] is not None:
+            array_size = array['integer_index']
 
         for value in array['values']:
             init_value = {}
@@ -405,8 +410,8 @@ class ArrayAnalyzer:
             assignment_index = assignment['integer_index']
             array_size = array[1]
 
-            if isinstance(array_size, dict) and 'integer_size' in array_size and array_size['integer_size'] is not None:
-                array_int_size = array_size['integer_size']
+            if isinstance(array_size, dict) and 'integer_index' in array_size and array_size['integer_index'] is not None:
+                array_int_size = array_size['integer_index']
                 if assignment_index < 0 or assignment_index > array_int_size:
                     print_status("Array assignment index", Exception(
                         f"Assignment of index '{assignment_index}' is invalid: Array '{array_name}' only has size of '{array_int_size}' "))

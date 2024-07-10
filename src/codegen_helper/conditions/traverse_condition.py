@@ -27,7 +27,6 @@ class Value:
         if self.str_value is not None:
             attrs.append(f"str_value='{self.str_value}'")
         if self.array_name is not None:
-            # index_part = f"{self.array_index}" if self.array_index is not None else ""
             print(self.array_index)
             attrs.append(f"array='{self.array_name}', array_index={self.array_index}")
         return f"Value({', '.join(attrs)})"
@@ -78,8 +77,8 @@ def traverse(node):
     if 'value' in node:
         value_info = node['value']
         if 'array' in value_info:
-            if value_info.get('index') is not None:
-                return Value(array_name=value_info['array'], array_index=str(value_info.get('index')))
+            if value_info.get('integer_index') is not None:
+                return Value(array_name=value_info['array'], array_index=str(value_info.get('integer_index')))
             elif value_info.get('variable_index') is not None:
                 return Value(array_name=value_info['array'], array_index=str(value_info.get('variable_index')))
         else:

@@ -6,9 +6,7 @@
                     "array_declaration_with_initialization": {
                         "name": "smonths",
                         "art": "array",
-                        "size": {
-                            "integer_size": 3
-                        },
+                        "integer_index": 3,
                         "type": "string",
                         "values": [
                             {

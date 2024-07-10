@@ -34,7 +34,7 @@ variable_declaration_with_single_value_initialization:
 
 /////////////////////////////////////////////////////////////////////////////////////
 array_declaration_without_initialization:
-    !KEYWORD name=ID ':' art='array' '[' size=Size ']'  type=Type  ('=' value=Default_values)? ';'
+    !KEYWORD name=ID ':' art='array' '[' (integer_index=zero_or_int | variable_index=variable_or_none) ']'  type=Type  ('=' value=Default_values)? ';'
 ;
 
 Default_values:
@@ -42,7 +42,7 @@ Default_values:
 ;
 
 array_declaration_with_initialization:
-    !KEYWORD name=ID ':' art='array' '[' size=Size ']'  type=Type '=' '{' values+=Literal[',']  '}' ';'
+    !KEYWORD name=ID ':' art='array' '[' (integer_index=zero_or_int | variable_index=variable_or_none) ']'  type=Type '=' '{' values+=Literal[',']  '}' ';'
 ;
 
 ///////////////////////////////////////////////////////////////////////////////////

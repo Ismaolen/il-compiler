@@ -26,13 +26,14 @@ if( a != 5 )
 	print "a != 5";
 }
 
-b: integer = 5;
+b: boolean = true;
+c: boolean = true;
 
-if (a || b)
+if (c || b)
 {
 	print " a || b is true";
 }
-if (a && b)
+if (c && b)
 {
 	print " a && b is true";
 }

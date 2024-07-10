@@ -1,4 +1,4 @@
-from src.codegen_helper.traverse_condition import *
+from src.codegen_helper.conditions.traverse_condition import *
 
 def process_values(self, expression: Value, indent: str, register: str) -> str:
     assembly_code = ""
@@ -41,6 +41,14 @@ def process_values(self, expression: Value, indent: str, register: str) -> str:
                 #assembly_code += f'{indent}mov rdx, [{expression.array_index}]\n\t'
                 #assembly_code += f'{indent} movzx rcx, byte ptr [{expression.array_name} + rdx]\t# Laden des Bytes mit Zero-Extension\n\t'
                 #assembly_code += f'{indent}mov {register}, [rcx]\n'
+        elif array_type == '.integer_space_array':
+            if expression.array_index.isdigit():
+                self.assembly_code.append(f'    lea {register}, [{expression.array_name} + {expression.array_index} * 8]\n')
+            else:
+                self.assembly_code.append(f'    mov rdx, [{expression.array_index}]\n')
+                self.assembly_code.append(f'    lea rcx, [{expression.array_name} + rdx * 8]\t # ; Lade die Adresse des Index-Elements in rcx\n')
+                self.assembly_code.append(f'    mov {register}, [rcx]\n')
+
 
         else:
             assembly_code += f'{indent} mov {register}, [{expression.array_name} + {expression.array_index} * 8]'

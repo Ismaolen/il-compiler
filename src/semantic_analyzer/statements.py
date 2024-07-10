@@ -3,7 +3,7 @@ from src.semantic_analyzer.declarations import DeclarationsAnalyzer
 from src.semantic_analyzer.assignments import AssignmentsAnalyzer
 from src.semantic_analyzer.arrays import ArrayAnalyzer
 from src.semantic_analyzer.prints import PrintAnalyzer
-from src.codegen_helper.traverse_condition import *
+from src.semantic_analyzer.traverse_condition import *
 
 
 class StatementsAnalyzer:
@@ -111,6 +111,79 @@ class StatementsAnalyzer:
                 print_analyzer.analyze(block['PrintStatements'], self.initialized_variables, self.uninitialized_variables, self.initialized_arrays, self.uninitialized_arrays, self.depth)  # Make sure that print statements are correct.
                 continue
 
+    '''
+    class Value:
+        def __init__(self, variable=None, int_value=None, str_value=None, char_value=None, boolean_value=None, array=None, array_index=None):
+            self.variable = variable
+            self.int_value = int_value
+            self.str_value = str_value
+            self.char_value = char_value
+            self.boolean_value = boolean_value
+            self.array = array
+            self.array_index = array_index
+
+    class RelationalOperation:
+        def __init__(self, left, operator, right):
+            self.left = left
+            self.operator = operator
+            self.right = right
+
+    class LogicalOperation:
+        def __init__(self, left, operator, right):
+            self.left = left
+            self.operator = operator
+            self.right = right
+
+    def extract_operations(self, node):
+        relational_operations = []
+        logical_operation_pairs = []
+        single_values = []
+
+        def extract_value(value):
+            if value.variable is not None:
+                return 'variable', value.variable
+            elif value.int_value is not None:
+                return 'int_value', value.int_value
+            elif value.str_value is not None:
+                return 'str_value', value.str_value
+            elif value.char_value is not None:
+                return 'char_value', value.char_value
+            elif value.boolean_value is not None:
+                return 'boolean_value', value.boolean_value
+            elif value.array is not None and value.array_index is not None:
+                return 'array', (value.array, value.array_index)
+            else:
+                return None
+
+        def recursive_extract(node):
+            if isinstance(node, RelationalOperation):
+                left_value = extract_value(node.left)
+                right_value = extract_value(node.right)
+                relational_operations.append((left_value, right_value))
+            elif isinstance(node, LogicalOperation):
+                left_value = None
+                right_value = None
+
+                if not isinstance(node.left, (RelationalOperation, LogicalOperation)):
+                    left_value = extract_value(node.left)
+                else:
+                    recursive_extract(node.left)
+
+                if not isinstance(node.right, (RelationalOperation, LogicalOperation)):
+                    right_value = extract_value(node.right)
+                else:
+                    recursive_extract(node.right)
+
+                if left_value and right_value:
+                    logical_operation_pairs.append((left_value, right_value))
+            elif isinstance(node, Value):
+                value = extract_value(node)
+                if value is not None:
+                    single_values.append(value)
+
+        recursive_extract(node)
+        return relational_operations, logical_operation_pairs, single_values
+    '''
     class Value:
         def __init__(self, variable=None, int_value=None, str_value=None, char_value=None, boolean_value=None):
             self.variable = variable
@@ -130,71 +203,21 @@ class StatementsAnalyzer:
             self.left = left
             self.operator = operator
             self.right = right
-    '''     
-    class Value:
-        def __init__(self, variable=None, int_value=None):
-            self.variable = variable
-            self.int_value = int_value
-
-    class RelationalOperation:
-        def __init__(self, left, operator, right):
-            self.left = left
-            self.operator = operator
-            self.right = right
-
-    class LogicalOperation:
-        def __init__(self, left, operator, right):
-            self.left = left
-            self.operator = operator
-            self.right = right
-    '''
-
-    '''
-    # Function to extract relational operations and standalone logical values
-    def extract_operations(self, node):
-        relational_operations = []
-        logical_operation_pairs = []
-        single_values = []
-
-        def recursive_extract(node):
-            if isinstance(node, RelationalOperation):
-                left_value = (('variable', node.left.variable) if node.left.variable is not None else (
-                'int_value', node.left.int_value))
-                right_value = (('variable', node.right.variable) if node.right.variable is not None else (
-                'int_value', node.right.int_value))
-                relational_operations.append((left_value, right_value))
-            elif isinstance(node, LogicalOperation):
-                left_value = None
-                right_value = None
-
-                if not isinstance(node.left, (RelationalOperation, LogicalOperation)):
-                    left_value = (('variable', node.left.variable) if node.left.variable is not None else (
-                    'int_value', node.left.int_value))
-                else:
-                    recursive_extract(node.left)
-
-                if not isinstance(node.right, (RelationalOperation, LogicalOperation)):
-                    right_value = (('variable', node.right.variable) if node.right.variable is not None else (
-                    'int_value', node.right.int_value))
-                else:
-                    recursive_extract(node.right)
-
-                if left_value and right_value:
-                    logical_operation_pairs.append((left_value, right_value))
-            elif isinstance(node, Value):
-                value = (('variable', node.variable) if node.variable is not None else ('int_value', node.int_value))
-                single_values.append(value)
-
-        recursive_extract(node)
-        return relational_operations, logical_operation_pairs, single_values
-        '''
 
     def extract_operations(self, node):
+        """
+        Extracts the operations of a condition.
+        :param node: The condition to check.
+        """
         relational_operations = []
         logical_operation_pairs = []
         single_values = []
 
         def extract_value(value):
+            """
+            Extracts the values in a condition.
+            :param node: The node to extract the values from.
+            """
             if value.variable is not None:
                 return 'variable', value.variable
             elif value.int_value is not None:
@@ -209,6 +232,10 @@ class StatementsAnalyzer:
                 return None
 
         def recursive_extract(node):
+            """
+            Extracts the values in a condition.
+            :param node: The node to extract the values from.
+            """
             if isinstance(node, RelationalOperation):
                 left_value = extract_value(node.left)
                 right_value = extract_value(node.right)
@@ -254,7 +281,6 @@ class StatementsAnalyzer:
         print("Single Values:", single_values)
 
         for value in single_values:
-
             self.check_logical_type(value, statement_type)  # Check wether type of the value is boolean
 
         for operation in relational_operations:

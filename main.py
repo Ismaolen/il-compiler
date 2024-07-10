@@ -28,10 +28,10 @@ def parser_init():
         action="store",
         dest="in_file",
         nargs='?',
-        const='tests/tests/implementation_status/good85.bminor',
+        const='tests/tests/complex/Komplexe_Bedingungen_mit_Array-Updates_good.bminor',
         required=False,
         type=str,
-        default = 'tests/tests/implementation_status/good85.bminor'
+        default = 'tests/tests/complex/Komplexe_Bedingungen_mit_Array-Updates_good.bminor'
     )
 
     parser.add_argument(
@@ -104,6 +104,7 @@ def main(in_file: str, out_file: str, log_level: int, parser_test: bool):
     data = load_data_from_json(ast_output_path)
     print_status(data, True)
 
+
     # Carrying out the semantic analysis
     semantic_analyzer = SemanticAnalyzer()
     semantic_analyzer.load_ast(ast_output_path)
@@ -114,6 +115,7 @@ def main(in_file: str, out_file: str, log_level: int, parser_test: bool):
     data = load_data_from_json(sem_checked_ast_output_path)
     print_status(data, True)
 
+    '''
     # Generate the assembly code
     code_generator = CodeGenerator()
     code_generator.load_ast(ast_output_path)
@@ -124,9 +126,10 @@ def main(in_file: str, out_file: str, log_level: int, parser_test: bool):
     print_status("Generated Assembly Code:\n", True)
     print_status(f"\n{assembly_code}", True)
     print_status("Compilation completed. The assembly code has been saved.", True)
-
+    
     # Build and run the assembly code
     subprocess.run(["executor/build_and_run.sh"])
+    '''
 
     return 0
 

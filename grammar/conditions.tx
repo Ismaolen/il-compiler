@@ -4,8 +4,6 @@ import declarations
 import assignment
 
 
-
-
 Condition:
     OrExpression;
 
@@ -37,27 +35,3 @@ PrimaryExpression:
     // | logical='-' value=Literal
 ;
 
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-/*
-Arithmetic_Condition:
-    left=Logical_Condition (ops=Logical_Operators rights=Logical_Condition)*
-;
-
-Logical_Condition:
-    left=Numerical_Expression (ops=Comparison_Operators rights=Numerical_Expression)*
-;
-
-Numerical_Expression:
-    left=Expression (ops=Expression_Operators rights=Expression)*
-;
-
-Expression:
-    left=AddExpr | '(' expression=Arithmetic_Condition ')'
-;
-
-Expression_Operators:
-    '+' | '-' | '*' | '/'
-;
-*/

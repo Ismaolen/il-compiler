@@ -55,8 +55,8 @@ class PrintAnalyzer:
                     else:
                         print_index = int(value['index'])
                         array_size = array[1]
-                        if isinstance(array_size, dict) and 'integer_size' in array_size and array_size['integer_size'] is not None:
-                            array_int_size = array_size['integer_size']
+                        if isinstance(array_size, dict) and 'integer_index' in array_size and array_size['integer_index'] is not None:
+                            array_int_size = array_size['integer_index']
                             if print_index < 0 or print_index > array_int_size:
                                 print_status("Wrong array index", Exception(f"Printing index of array '{array_name}' has invalid index: '{int(value['integer_index'])}' "))
 

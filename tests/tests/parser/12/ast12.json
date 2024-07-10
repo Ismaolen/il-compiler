@@ -6,9 +6,7 @@
                     "array_declaration_with_initialization": {
                         "name": "barr",
                         "art": "array",
-                        "size": {
-                            "integer_size": 2
-                        },
+                        "integer_index": 2,
                         "type": "boolean",
                         "values": [
                             {
