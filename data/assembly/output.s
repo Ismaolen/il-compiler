@@ -1083,15 +1083,10 @@ else_end_7:
 
 # If Else Statement
 if_start_8:
-	# RelationalOperation(operator='==')
-	# left=Value(array='a_1_to_8', array_index=0)
-	# left=Value(variable='expected_first_element_after_update')
-	mov rcx, [a_1_to_8 + 0 * 8]
-	 mov rax, [rcx]
-	
-	mov rbx, [expected_first_element_after_update]
-	cmp rax, rbx
-	je if_body_8
+	# Value(variable='Value(variable='expected_first_element_after_update')')
+	mov rax, [expected_first_element_after_update]
+	test rax, rax
+	jnz if_body_8
 	jmp else_start_8
 
 if_body_8:
@@ -1510,55 +1505,30 @@ while_end_9:
 
 # If Else Statement
 if_start_14:
-	# RelationalOperation(operator='==')
-	# left=Value(array='a_1_to_12', array_index=0)
-	# left=Value(variable='expected_0')
-	mov rcx, [a_1_to_12 + 0 * 8]
-	                 mov rax, [rcx]
-	
-	mov rbx, [expected_0]
-	cmp rax, rbx
-	jne else_start_14
+	# Value(variable='Value(variable='expected_0')')
+	mov rax, [expected_0]
+	test rax, rax
+	jz  else_start_14
 
-	# RelationalOperation(operator='==')
-	# left=Value(array='a_1_to_12', array_index=1)
-	# left=Value(variable='expected_1')
-	mov rcx, [a_1_to_12 + 1 * 8]
-	                 mov rax, [rcx]
-	
-	mov rbx, [expected_1]
-	cmp rax, rbx
-	jne else_start_14
+	# Value(variable='Value(variable='expected_1')')
+	mov rax, [expected_1]
+	test rax, rax
+	jz  else_start_14
 
-	# RelationalOperation(operator='==')
-	# left=Value(array='a_1_to_12', array_index=2)
-	# left=Value(variable='expected_2')
-	mov rcx, [a_1_to_12 + 2 * 8]
-	             mov rax, [rcx]
-	
-	mov rbx, [expected_2]
-	cmp rax, rbx
-	jne else_start_14
+	# Value(variable='Value(variable='expected_2')')
+	mov rax, [expected_2]
+	test rax, rax
+	jz  else_start_14
 
-	# RelationalOperation(operator='==')
-	# left=Value(array='a_1_to_12', array_index=3)
-	# left=Value(variable='expected_3')
-	mov rcx, [a_1_to_12 + 3 * 8]
-	         mov rax, [rcx]
-	
-	mov rbx, [expected_3]
-	cmp rax, rbx
-	jne else_start_14
+	# Value(variable='Value(variable='expected_3')')
+	mov rax, [expected_3]
+	test rax, rax
+	jz  else_start_14
 
-	# RelationalOperation(operator='==')
-	# left=Value(array='a_1_to_12', array_index=4)
-	# left=Value(variable='expected_4')
-	mov rcx, [a_1_to_12 + 4 * 8]
-	     mov rax, [rcx]
-	
-	mov rbx, [expected_4]
-	cmp rax, rbx
-	je if_body_14
+	# Value(variable='Value(variable='expected_4')')
+	mov rax, [expected_4]
+	test rax, rax
+	jnz if_body_14
 	jmp else_start_14
 
 if_body_14:
@@ -2103,8 +2073,1030 @@ else_end_20:
     lea rsi, [str_76_0]
     call print_string
 
-    # Print str_value: \n\t\tTest 9: Einfaches If-Else-Statement\n
+    # Print str_value: \n\t\tSieb des Eratosthenes in B-Minor\n
     lea rsi, [str_76_1]
+    call print_string
+
+    # Print str_value: \n\033[0m
+    lea rsi, [str_76_2]
+    call print_string
+
+
+# While-Loop Statement
+while_start_14:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='index')
+	# left=Value(int_value=100)
+	mov rax, [index]
+	mov rbx, 100
+	cmp rax, rbx
+	jl while_body_14
+	jmp while_end_14
+
+while_body_14:
+    # Array_Single_Value_Assignment
+    # Array_name= feld, Array_type=.integer_space_array, Variable_index= index, Value= {'variable': 'index'}
+    mov rdx, [index]
+    lea r11, [feld + rdx * 8]
+    mov rax, [index]
+    mov [r11], rax
+
+    mov rax, [index]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index], rax
+	jmp while_start_14
+
+while_end_14:
+
+# While-Loop Statement
+while_start_15:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='primzahl')
+	# left=Value(int_value=10)
+	mov rax, [primzahl]
+	mov rbx, 10
+	cmp rax, rbx
+	jl while_body_15
+	jmp while_end_15
+
+while_body_15:
+    mov rax, 2
+    push rax
+    mov rax, [primzahl]
+    mov rbx, rax
+    pop rax
+    imul rax, rbx
+    mov [vielfaches], rax
+
+# While-Loop Statement
+while_start_16:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='vielfaches')
+	# left=Value(int_value=100)
+	mov rax, [vielfaches]
+	mov rbx, 100
+	cmp rax, rbx
+	jl while_body_16
+	jmp while_end_16
+
+while_body_16:
+    # Array_Single_Value_Assignment
+    # Array_name= feld, Array_type=.integer_space_array, Variable_index= vielfaches, Value= {'int_value': '0'}
+    mov rdx, [vielfaches]
+    lea r11, [feld + rdx * 8]
+    mov rax, 0
+    mov [r11], rax
+
+    mov rax, [vielfaches]
+    push rax
+    mov rax, [primzahl]
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [vielfaches], rax
+	jmp while_start_16
+
+while_end_16:
+    mov rax, [primzahl]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [primzahl], rax
+
+# While-Loop Statement
+while_start_17:
+    mov rdx, [primzahl]
+    lea rcx, [feld + rdx * 8]	 # ; Lade die Adresse des Index-Elements in rcx
+    mov rax, [rcx]
+	# RelationalOperation(operator='<')
+	# left=Value(variable='primzahl')
+	# left=Value(int_value=100)
+	mov rax, [primzahl]
+	mov rbx, 100
+	cmp rax, rbx
+	jg while_end_17
+
+	# RelationalOperation(operator='==')
+	# left=Value(array='feld', array_index=primzahl)
+	# left=Value(int_value=0)
+	
+	mov rbx, 0
+	cmp rax, rbx
+	je while_body_17
+	jmp while_end_17
+
+while_body_17:
+    mov rax, [primzahl]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [primzahl], rax
+	jmp while_start_17
+
+while_end_17:
+	jmp while_start_15
+
+while_end_15:
+    # Print str_value: \tPrimzahlen von 2 bis 99:\n\t
+    lea rsi, [str_77_0]
+    call print_string
+
+    mov rax, 2
+    mov [index], rax
+
+# While-Loop Statement
+while_start_18:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='index')
+	# left=Value(int_value=100)
+	mov rax, [index]
+	mov rbx, 100
+	cmp rax, rbx
+	jl while_body_18
+	jmp while_end_18
+
+while_body_18:
+
+# Simple If Statement
+if_start_21:
+    mov rdx, [index]
+    lea rcx, [feld + rdx * 8]	 # ; Lade die Adresse des Index-Elements in rcx
+    mov rax, [rcx]
+	# RelationalOperation(operator='!=')
+	# left=Value(array='feld', array_index=index)
+	# left=Value(int_value=0)
+	
+	mov rbx, 0
+	cmp rax, rbx
+	jne if_body_21
+	jmp if_end_21
+
+if_body_21:
+    mov rdx, [index]
+    mov rcx, [feld + rdx * 8]
+    lea rsi, [rcx]
+    call print_integer
+
+    # Print str_value:  
+    lea rsi, [str_78_1]
+    call print_string
+
+
+if_end_21:
+    mov rax, [index]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index], rax
+	jmp while_start_18
+
+while_end_18:
+    # Print str_value: \n\033[0m
+    lea rsi, [str_79_0]
+    call print_string
+
+    # Print str_value: \n---------------------------------------------------------------------------------------\n
+    lea rsi, [str_80_0]
+    call print_string
+
+    # Print str_value: \t\t\033[1m\033[34m
+    lea rsi, [str_81_0]
+    call print_string
+
+    # Print str_value: Sieb des Eratosthenes - Erweiterte Version\n
+    lea rsi, [str_81_1]
+    call print_string
+
+    # Print str_value: \033[0m\n
+    lea rsi, [str_81_2]
+    call print_string
+
+
+# While-Loop Statement
+while_start_19:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='index_eratosthenes')
+	# left=Value(variable='grenze_eratosthenes')
+	mov rax, [index_eratosthenes]
+	mov rbx, [grenze_eratosthenes]
+	cmp rax, rbx
+	jl while_body_19
+	jmp while_end_19
+
+while_body_19:
+    # Array_Single_Value_Assignment
+    # Array_name= feld_eratosthenes, Array_type=.integer_space_array, Variable_index= index_eratosthenes, Value= {'variable': 'index_eratosthenes'}
+    mov rdx, [index_eratosthenes]
+    lea r11, [feld_eratosthenes + rdx * 8]
+    mov rax, [index_eratosthenes]
+    mov [r11], rax
+
+    mov rax, [index_eratosthenes]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index_eratosthenes], rax
+	jmp while_start_19
+
+while_end_19:
+
+# While-Loop Statement
+while_start_20:
+	# RelationalOperation(operator='<=')
+	# left=Value(variable='primzahl_eratosthenes')
+	# left=Value(variable='sqrt_grenze_eratosthenes')
+	mov rax, [primzahl_eratosthenes]
+	mov rbx, [sqrt_grenze_eratosthenes]
+	cmp rax, rbx
+	jle while_body_20
+	jmp while_end_20
+
+while_body_20:
+    mov rax, 2
+    push rax
+    mov rax, [primzahl_eratosthenes]
+    mov rbx, rax
+    pop rax
+    imul rax, rbx
+    mov [vielfaches_eratosthenes], rax
+
+# While-Loop Statement
+while_start_21:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='vielfaches_eratosthenes')
+	# left=Value(variable='grenze_eratosthenes')
+	mov rax, [vielfaches_eratosthenes]
+	mov rbx, [grenze_eratosthenes]
+	cmp rax, rbx
+	jl while_body_21
+	jmp while_end_21
+
+while_body_21:
+    # Array_Single_Value_Assignment
+    # Array_name= feld_eratosthenes, Array_type=.integer_space_array, Variable_index= vielfaches_eratosthenes, Value= {'int_value': '0'}
+    mov rdx, [vielfaches_eratosthenes]
+    lea r11, [feld_eratosthenes + rdx * 8]
+    mov rax, 0
+    mov [r11], rax
+
+    mov rax, [vielfaches_eratosthenes]
+    push rax
+    mov rax, [primzahl_eratosthenes]
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [vielfaches_eratosthenes], rax
+	jmp while_start_21
+
+while_end_21:
+    mov rax, [primzahl_eratosthenes]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [primzahl_eratosthenes], rax
+
+# While-Loop Statement
+while_start_22:
+    mov rdx, [primzahl_eratosthenes]
+    lea rcx, [feld_eratosthenes + rdx * 8]	 # ; Lade die Adresse des Index-Elements in rcx
+    mov rax, [rcx]
+	# RelationalOperation(operator='<')
+	# left=Value(variable='primzahl_eratosthenes')
+	# left=Value(variable='grenze_eratosthenes')
+	mov rax, [primzahl_eratosthenes]
+	mov rbx, [grenze_eratosthenes]
+	cmp rax, rbx
+	jg while_end_22
+
+	# RelationalOperation(operator='==')
+	# left=Value(array='feld_eratosthenes', array_index=primzahl_eratosthenes)
+	# left=Value(int_value=0)
+	
+	mov rbx, 0
+	cmp rax, rbx
+	je while_body_22
+	jmp while_end_22
+
+while_body_22:
+    mov rax, [primzahl_eratosthenes]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [primzahl_eratosthenes], rax
+	jmp while_start_22
+
+while_end_22:
+	jmp while_start_20
+
+while_end_20:
+    # Print str_value: \t\033[1m\033[44m\033[97m
+    lea rsi, [str_82_0]
+    call print_string
+
+    # Print str_value: \t\t\t\t\t\tPrimzahlen bis 
+    lea rsi, [str_82_1]
+    call print_string
+
+    # Print variable_value: grenze_eratosthenes
+    mov rsi, [grenze_eratosthenes]
+    call print_integer
+
+    # Print str_value: \t\t\t\t
+    lea rsi, [str_82_3]
+    call print_string
+
+    # Print str_value:           
+    lea rsi, [str_82_4]
+    call print_string
+
+    # Print str_value: \033[0m\n
+    lea rsi, [str_82_5]
+    call print_string
+
+    # Print str_value: \t\t
+    lea rsi, [str_83_0]
+    call print_string
+
+    # Print str_value: \033[1m\033[47m\033[34m
+    lea rsi, [str_83_1]
+    call print_string
+
+    # Print variable: long_line
+    lea rsi, [long_line]		# Lade die Adresse des Strings in RSI
+    call print_string
+
+    # Print str_value: \033[0m\n
+    lea rsi, [str_83_3]
+    call print_string
+
+    # Print str_value: \t\t
+    lea rsi, [str_84_0]
+    call print_string
+
+    # Print str_value: \033[1m\033[44m\033[97m 
+    lea rsi, [str_84_1]
+    call print_string
+
+
+# While-Loop Statement
+while_start_23:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='i')
+	# left=Value(variable='spalten')
+	mov rax, [i]
+	mov rbx, [spalten]
+	cmp rax, rbx
+	jl while_body_23
+	jmp while_end_23
+
+while_body_23:
+
+# If Else Statement
+if_start_22:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='i')
+	# right=ArithmeticOperation(left=Value(variable='spalten'), operator='-', right=Value(int_value=1))
+	# left=Value(variable='spalten')
+	mov rax, [spalten]
+	push rax  # Save left result on stack
+	# right=Value(int_value=1)
+	mov rax, 1
+	mov rbx, rax  # Move right result into rbx
+	pop rax  # Restore left result into rax
+	# (operator='-')
+	sub rax, rbx  # Subtract right from left
+	mov rbx, [i]
+	cmp rbx, rax
+	jl if_body_22
+	jmp else_start_22
+
+if_body_22:
+    # Print str_value: \033[1m\033[44m\033[97m
+    lea rsi, [str_85_0]
+    call print_string
+
+    # Print str_value: Index\tPrimzahl
+    lea rsi, [str_85_1]
+    call print_string
+
+    # Print str_value: \t
+    lea rsi, [str_85_2]
+    call print_string
+
+    jmp else_end_22
+
+else_start_22:
+    # Print str_value: \033[1m\033[44m\033[97m
+    lea rsi, [str_86_0]
+    call print_string
+
+    # Print str_value: Index\tPrimzahl
+    lea rsi, [str_86_1]
+    call print_string
+
+
+else_end_22:
+    mov rax, [i]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [i], rax
+	jmp while_start_23
+
+while_end_23:
+    # Print str_value:  \033[0m\n
+    lea rsi, [str_87_0]
+    call print_string
+
+    # Print str_value: \t\t\033[47m\033[30m
+    lea rsi, [str_88_0]
+    call print_string
+
+    # Print variable: long_line
+    lea rsi, [long_line]		# Lade die Adresse des Strings in RSI
+    call print_string
+
+    # Print str_value: \033[0m\n
+    lea rsi, [str_88_2]
+    call print_string
+
+
+# While-Loop Statement
+while_start_24:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='index_ausgabe')
+	# left=Value(variable='grenze_eratosthenes')
+	mov rax, [index_ausgabe]
+	mov rbx, [grenze_eratosthenes]
+	cmp rax, rbx
+	jl while_body_24
+	jmp while_end_24
+
+while_body_24:
+
+# Simple If Statement
+if_start_23:
+    mov rdx, [index_ausgabe]
+    lea rcx, [feld_eratosthenes + rdx * 8]	 # ; Lade die Adresse des Index-Elements in rcx
+    mov rax, [rcx]
+	# RelationalOperation(operator='!=')
+	# left=Value(array='feld_eratosthenes', array_index=index_ausgabe)
+	# left=Value(int_value=0)
+	
+	mov rbx, 0
+	cmp rax, rbx
+	jne if_body_23
+	jmp if_end_23
+
+if_body_23:
+
+# Simple If Statement
+if_start_24:
+	# RelationalOperation(operator='==')
+	# left=ArithmeticOperation(left=Value(variable='line_count_eratosthenes'), operator='%', right=Value(variable='spalten'))
+	# left=Value(variable='line_count_eratosthenes')
+	mov rax, [line_count_eratosthenes]
+	push rax  # Save left result on stack
+	# right=Value(variable='spalten')
+	mov rax, [spalten]
+	mov rbx, rax  # Move right result into rbx
+	pop rax  # Restore left result into rax
+	# (operator='%')
+	cqo  # Sign-extend rax into rdx:rax for division
+	idiv rbx  # Divide rax by rbx
+	mov rax, rdx  # Move remainder from rdx to rax
+	# right=Value(int_value=0)
+	mov rbx, 0
+	cmp rax, rbx
+	je if_body_24
+	jmp if_end_24
+
+if_body_24:
+    # Print str_value: \t\t
+    lea rsi, [str_89_0]
+    call print_string
+
+    # Print str_value: \033[1;5;33;42m
+    lea rsi, [str_89_1]
+    call print_string
+
+    # Print str_value:    
+    lea rsi, [str_89_2]
+    call print_string
+
+
+if_end_24:
+    # Print variable_value: index_ausgabe
+    mov rsi, [index_ausgabe]
+    call print_integer
+
+    # Print str_value: \t  
+    lea rsi, [str_90_1]
+    call print_string
+
+    mov rdx, [index_ausgabe]
+    mov rcx, [feld_eratosthenes + rdx * 8]
+    lea rsi, [rcx]
+    call print_integer
+
+    # Print str_value: \t
+    lea rsi, [str_90_3]
+    call print_string
+
+
+# If Else Statement
+if_start_25:
+	# RelationalOperation(operator='==')
+	# left=ArithmeticOperation(left=ArithmeticOperation(left=Value(variable='line_count_eratosthenes'), operator='+', right=Value(int_value=1)), operator='%', right=Value(variable='spalten'))
+	# left=ArithmeticOperation(left=Value(variable='line_count_eratosthenes'), operator='+', right=Value(int_value=1))
+	# left=Value(variable='line_count_eratosthenes')
+	mov rax, [line_count_eratosthenes]
+	push rax  # Save left result on stack
+	# right=Value(int_value=1)
+	mov rax, 1
+	mov rbx, rax  # Move right result into rbx
+	pop rax  # Restore left result into rax
+	# (operator='+')
+	add rax, rbx  # Add right to left
+	push rax  # Save left result on stack
+	# right=Value(variable='spalten')
+	mov rax, [spalten]
+	mov rbx, rax  # Move right result into rbx
+	pop rax  # Restore left result into rax
+	# (operator='%')
+	cqo  # Sign-extend rax into rdx:rax for division
+	idiv rbx  # Divide rax by rbx
+	mov rax, rdx  # Move remainder from rdx to rax
+	# right=Value(int_value=0)
+	mov rbx, 0
+	cmp rax, rbx
+	je if_body_25
+	jmp else_start_25
+
+if_body_25:
+    # Print str_value:  \033[0m
+    lea rsi, [str_91_0]
+    call print_string
+
+    # Print str_value: \n\t\t\033[47m\033[37m
+    lea rsi, [str_92_0]
+    call print_string
+
+    # Print variable: long_line
+    lea rsi, [long_line]		# Lade die Adresse des Strings in RSI
+    call print_string
+
+    # Print str_value: \033[0m\n
+    lea rsi, [str_92_2]
+    call print_string
+
+    jmp else_end_25
+
+else_start_25:
+    # Print str_value:   \t  
+    lea rsi, [str_93_0]
+    call print_string
+
+
+else_end_25:
+    mov rax, [prim_count_eratosthenes]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [prim_count_eratosthenes], rax
+    mov rax, [line_count_eratosthenes]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [line_count_eratosthenes], rax
+
+if_end_23:
+    mov rax, [index_ausgabe]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index_ausgabe], rax
+	jmp while_start_24
+
+while_end_24:
+
+# Simple If Statement
+if_start_26:
+	# RelationalOperation(operator='!=')
+	# left=ArithmeticOperation(left=Value(variable='line_count_eratosthenes'), operator='%', right=Value(variable='spalten'))
+	# left=Value(variable='line_count_eratosthenes')
+	mov rax, [line_count_eratosthenes]
+	push rax  # Save left result on stack
+	# right=Value(variable='spalten')
+	mov rax, [spalten]
+	mov rbx, rax  # Move right result into rbx
+	pop rax  # Restore left result into rax
+	# (operator='%')
+	cqo  # Sign-extend rax into rdx:rax for division
+	idiv rbx  # Divide rax by rbx
+	mov rax, rdx  # Move remainder from rdx to rax
+	# right=Value(int_value=0)
+	mov rbx, 0
+	cmp rax, rbx
+	jne if_body_26
+	jmp if_end_26
+
+if_body_26:
+
+# While-Loop Statement
+while_start_25:
+	# RelationalOperation(operator='!=')
+	# left=ArithmeticOperation(left=Value(variable='line_count_eratosthenes'), operator='%', right=Value(variable='spalten'))
+	# left=Value(variable='line_count_eratosthenes')
+	mov rax, [line_count_eratosthenes]
+	push rax  # Save left result on stack
+	# right=Value(variable='spalten')
+	mov rax, [spalten]
+	mov rbx, rax  # Move right result into rbx
+	pop rax  # Restore left result into rax
+	# (operator='%')
+	cqo  # Sign-extend rax into rdx:rax for division
+	idiv rbx  # Divide rax by rbx
+	mov rax, rdx  # Move remainder from rdx to rax
+	# right=Value(int_value=0)
+	mov rbx, 0
+	cmp rax, rbx
+	jne while_body_25
+	jmp while_end_25
+
+while_body_25:
+    # Print str_value: \033[47m\033[30m \t\t 
+    lea rsi, [str_94_0]
+    call print_string
+
+    mov rax, [line_count_eratosthenes]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [line_count_eratosthenes], rax
+	jmp while_start_25
+
+while_end_25:
+    # Print str_value: \033[47m\033[30m\n---------------------------------------------------------------\033[0m\n
+    lea rsi, [str_95_0]
+    call print_string
+
+
+if_end_26:
+    # Print str_value: \t\033[1m\033[44m\033[37m
+    lea rsi, [str_96_0]
+    call print_string
+
+    # Print str_value: \t\t\t\t\t
+    lea rsi, [str_96_1]
+    call print_string
+
+    # Print str_value: Anzahl der gefundenen Primzahlen: 
+    lea rsi, [str_96_2]
+    call print_string
+
+    # Print variable_value: prim_count_eratosthenes
+    mov rsi, [prim_count_eratosthenes]
+    call print_integer
+
+    # Print str_value: \t\t\t\t
+    lea rsi, [str_96_4]
+    call print_string
+
+    # Print str_value:   
+    lea rsi, [str_96_5]
+    call print_string
+
+    # Print str_value: \033[0m\n
+    lea rsi, [str_96_6]
+    call print_string
+
+    # Print str_value: \n\nAnzahl der gefundenen Primzahlen: 
+    lea rsi, [str_97_0]
+    call print_string
+
+    # Print variable_value: prim_count_eratosthenes
+    mov rsi, [prim_count_eratosthenes]
+    call print_integer
+
+    # Print str_value: \n
+    lea rsi, [str_97_2]
+    call print_string
+
+    # Print str_value: Primzahlzwillinge:\n
+    lea rsi, [str_98_0]
+    call print_string
+
+
+# While-Loop Statement
+while_start_26:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='index_zwillinge')
+	# right=ArithmeticOperation(left=Value(variable='grenze_eratosthenes'), operator='-', right=Value(int_value=2))
+	# left=Value(variable='grenze_eratosthenes')
+	mov rax, [grenze_eratosthenes]
+	push rax  # Save left result on stack
+	# right=Value(int_value=2)
+	mov rax, 2
+	mov rbx, rax  # Move right result into rbx
+	pop rax  # Restore left result into rax
+	# (operator='-')
+	sub rax, rbx  # Subtract right from left
+	mov rbx, [index_zwillinge]
+	cmp rbx, rax
+	jl while_body_26
+	jmp while_end_26
+
+while_body_26:
+
+# Simple If Statement
+if_start_27:
+    mov rdx, [index_zwillinge]
+    lea rcx, [feld_eratosthenes + rdx * 8]	 # ; Lade die Adresse des Index-Elements in rcx
+    mov rax, [rcx]
+    mov rdx, [index_zwillinge_plus_2]
+    lea rcx, [feld_eratosthenes + rdx * 8]	 # ; Lade die Adresse des Index-Elements in rcx
+    mov rax, [rcx]
+	# RelationalOperation(operator='!=')
+	# left=Value(array='feld_eratosthenes', array_index=index_zwillinge)
+	# left=Value(int_value=0)
+	
+	mov rbx, 0
+	cmp rax, rbx
+	je if_end_27
+
+	# RelationalOperation(operator='!=')
+	# left=Value(array='feld_eratosthenes', array_index=index_zwillinge_plus_2)
+	# left=Value(int_value=0)
+	
+	mov rbx, 0
+	cmp rax, rbx
+	jne if_body_27
+	jmp if_end_27
+
+if_body_27:
+    mov rdx, [index_zwillinge]
+    mov rcx, [feld_eratosthenes + rdx * 8]
+    lea rsi, [rcx]
+    call print_integer
+
+    # Print str_value: -
+    lea rsi, [str_99_1]
+    call print_string
+
+    mov rdx, [index_zwillinge_plus_2]
+    mov rcx, [feld_eratosthenes + rdx * 8]
+    lea rsi, [rcx]
+    call print_integer
+
+    # Print str_value:  
+    lea rsi, [str_99_3]
+    call print_string
+
+    mov rax, [twin_count_eratosthenes]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [twin_count_eratosthenes], rax
+
+if_end_27:
+    mov rax, [index_zwillinge]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index_zwillinge], rax
+    mov rax, [index_zwillinge]
+    push rax
+    mov rax, 2
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index_zwillinge_plus_2], rax
+	jmp while_start_26
+
+while_end_26:
+    # Print str_value: \nAnzahl der Primzahlzwillinge: 
+    lea rsi, [str_100_0]
+    call print_string
+
+    # Print variable_value: twin_count_eratosthenes
+    mov rsi, [twin_count_eratosthenes]
+    call print_integer
+
+    # Print str_value: \n
+    lea rsi, [str_100_2]
+    call print_string
+
+    # Print str_value: \n---------------------------------------------------------------------------------------\n
+    lea rsi, [str_101_0]
+    call print_string
+
+    # Print str_value: \t\t\033[1m\033[34m
+    lea rsi, [str_102_0]
+    call print_string
+
+    # Print str_value: Selection-Sort-Algorithmus\n
+    lea rsi, [str_102_1]
+    call print_string
+
+    # Print str_value: \033[0m\n
+    lea rsi, [str_102_2]
+    call print_string
+
+
+# While-Loop Statement
+while_start_27:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='index_i')
+	# right=ArithmeticOperation(left=Value(variable='array_size'), operator='-', right=Value(int_value=1))
+	# left=Value(variable='array_size')
+	mov rax, [array_size]
+	push rax  # Save left result on stack
+	# right=Value(int_value=1)
+	mov rax, 1
+	mov rbx, rax  # Move right result into rbx
+	pop rax  # Restore left result into rax
+	# (operator='-')
+	sub rax, rbx  # Subtract right from left
+	mov rbx, [index_i]
+	cmp rbx, rax
+	jl while_body_27
+	jmp while_end_27
+
+while_body_27:
+    mov r12, [index_i]
+    mov [min_index], r12
+
+#Berechnung des Ausdrucks
+index_j_calc:
+    mov rax, [index_i]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index_j], rax
+
+# While-Loop Statement
+while_start_28:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='index_j')
+	# left=Value(variable='array_size')
+	mov rax, [index_j]
+	mov rbx, [array_size]
+	cmp rax, rbx
+	jl while_body_28
+	jmp while_end_28
+
+while_body_28:
+
+# Simple If Statement
+if_start_28:
+	# RelationalOperation(operator='<')
+	# left=Value(array='unsorted_array', array_index=index_j)
+	# left=Value(array='unsorted_array', array_index=min_index)
+	mov rdx, [index_j]
+	 mov rcx, [unsorted_array + rdx * 8]
+	 mov rax, [rcx]
+
+	mov rdx, [min_index]
+	 mov rcx, [unsorted_array + rdx * 8]
+	 mov rbx, [rcx]
+
+	cmp rax, rbx
+	jl if_body_28
+	jmp if_end_28
+
+if_body_28:
+    mov rax, [index_j]
+    mov [min_index], rax
+
+if_end_28:
+    mov rax, [index_j]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index_j], rax
+	jmp while_start_28
+
+while_end_28:
+
+# Simple If Statement
+if_start_29:
+	# RelationalOperation(operator='!=')
+	# left=Value(variable='min_index')
+	# left=Value(variable='index_i')
+	mov rax, [min_index]
+	mov rbx, [index_i]
+	cmp rax, rbx
+	jne if_body_29
+	jmp if_end_29
+
+if_body_29:
+
+#Berechnung des Ausdrucks
+temp_value_calc:
+    mov rdx, [index_i]
+    mov r11, [unsorted_array + rdx * 8]
+    mov rax, [r11]
+    mov [temp_value], rax
+    mov rdx, [min_index]
+    mov r11, [unsorted_array + rdx * 8]
+    mov rax, [r11]
+    mov rdx, [index_i]
+    mov r11, [unsorted_array + rdx * 8]
+    mov [r11], rax
+    # Array_Single_Value_Assignment
+    # Array_name= unsorted_array, Array_type=.integer_array, Variable_index= min_index, Value= {'variable': 'temp_value'}
+    mov rdx, [min_index]
+    mov r11, [unsorted_array + rdx * 8]
+    mov rax, [temp_value]
+    mov [r11], rax
+
+
+if_end_29:
+    mov rax, [index_i]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index_i], rax
+	jmp while_start_27
+
+while_end_27:
+    mov rax, 0
+    mov [index_i], rax
+    # Print str_value: \t
+    lea rsi, [str_103_0]
+    call print_string
+
+
+# While-Loop Statement
+while_start_29:
+	# RelationalOperation(operator='<')
+	# left=Value(variable='index_i')
+	# left=Value(variable='array_size')
+	mov rax, [index_i]
+	mov rbx, [array_size]
+	cmp rax, rbx
+	jl while_body_29
+	jmp while_end_29
+
+while_body_29:
+    mov rdx, [index_i]
+    mov rcx, [unsorted_array + rdx * 8]
+    mov rsi, [rcx]
+    call print_integer
+
+    # Print str_value:  
+    lea rsi, [str_104_1]
+    call print_string
+
+    mov rax, [index_i]
+    push rax
+    mov rax, 1
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    mov [index_i], rax
+	jmp while_start_29
+
+while_end_29:
+    # Print str_value: \n
+    lea rsi, [str_105_0]
     call print_string
 
 
@@ -2344,7 +3336,65 @@ exit_program:
 	str_74_3: .asciz " ist keine Primzahl.\n\033[0m"
 	str_75_0: .asciz "\n---------------------------------------------------------------------------------------"
 	str_76_0: .asciz "\033[1m\033[34m"
-	str_76_1: .asciz "\n\t\tTest 9: Einfaches If-Else-Statement\n"
+	str_76_1: .asciz "\n\t\tSieb des Eratosthenes in B-Minor\n"
+	str_76_2: .asciz "\n\033[0m"
+	str_77_0: .asciz "\tPrimzahlen von 2 bis 99:\n\t"
+	str_78_1: .asciz " "
+	str_79_0: .asciz "\n\033[0m"
+	str_80_0: .asciz "\n---------------------------------------------------------------------------------------\n"
+	str_81_0: .asciz "\t\t\033[1m\033[34m"
+	str_81_1: .asciz "Sieb des Eratosthenes - Erweiterte Version\n"
+	str_81_2: .asciz "\033[0m\n"
+	long_line: .asciz "-----------------------------------------------------------------------------------------"
+	str_82_0: .asciz "\t\033[1m\033[44m\033[97m"
+	str_82_1: .asciz "\t\t\t\t\t\tPrimzahlen bis "
+	str_82_3: .asciz "\t\t\t\t"
+	str_82_4: .asciz "          "
+	str_82_5: .asciz "\033[0m\n"
+	str_83_0: .asciz "\t\t"
+	str_83_1: .asciz "\033[1m\033[47m\033[34m"
+	str_83_3: .asciz "\033[0m\n"
+	str_84_0: .asciz "\t\t"
+	str_84_1: .asciz "\033[1m\033[44m\033[97m "
+	str_85_0: .asciz "\033[1m\033[44m\033[97m"
+	str_85_1: .asciz "Index\tPrimzahl"
+	str_85_2: .asciz "\t"
+	str_86_0: .asciz "\033[1m\033[44m\033[97m"
+	str_86_1: .asciz "Index\tPrimzahl"
+	str_87_0: .asciz " \033[0m\n"
+	str_88_0: .asciz "\t\t\033[47m\033[30m"
+	str_88_2: .asciz "\033[0m\n"
+	str_89_0: .asciz "\t\t"
+	str_89_1: .asciz "\033[1;5;33;42m"
+	str_89_2: .asciz "   "
+	str_90_1: .asciz "\t  "
+	str_90_3: .asciz "\t"
+	str_91_0: .asciz " \033[0m"
+	str_92_0: .asciz "\n\t\t\033[47m\033[37m"
+	str_92_2: .asciz "\033[0m\n"
+	str_93_0: .asciz "  \t  "
+	str_94_0: .asciz "\033[47m\033[30m \t\t "
+	str_95_0: .asciz "\033[47m\033[30m\n---------------------------------------------------------------\033[0m\n"
+	str_96_0: .asciz "\t\033[1m\033[44m\033[37m"
+	str_96_1: .asciz "\t\t\t\t\t"
+	str_96_2: .asciz "Anzahl der gefundenen Primzahlen: "
+	str_96_4: .asciz "\t\t\t\t"
+	str_96_5: .asciz "  "
+	str_96_6: .asciz "\033[0m\n"
+	str_97_0: .asciz "\n\nAnzahl der gefundenen Primzahlen: "
+	str_97_2: .asciz "\n"
+	str_98_0: .asciz "Primzahlzwillinge:\n"
+	str_99_1: .asciz "-"
+	str_99_3: .asciz " "
+	str_100_0: .asciz "\nAnzahl der Primzahlzwillinge: "
+	str_100_2: .asciz "\n"
+	str_101_0: .asciz "\n---------------------------------------------------------------------------------------\n"
+	str_102_0: .asciz "\t\t\033[1m\033[34m"
+	str_102_1: .asciz "Selection-Sort-Algorithmus\n"
+	str_102_2: .asciz "\033[0m\n"
+	str_103_0: .asciz "\t"
+	str_104_1: .asciz " "
+	str_105_0: .asciz "\n"
 
 	# .Quad Variables
 	x1: .quad 0
@@ -2429,7 +3479,46 @@ exit_program:
 	n_test1: .quad 29
 	is_prime: .quad 1
 	i_test1: .quad 2
+	index: .quad 0
+	primzahl: .quad 2
+	vielfaches: .quad 0
+	grenze_eratosthenes: .quad 100
+	sqrt_grenze_eratosthenes: .quad 5
+	index_eratosthenes: .quad 0
+	primzahl_eratosthenes: .quad 2
+	vielfaches_eratosthenes: .quad 0
+	index_ausgabe: .quad 2
+	prim_count_eratosthenes: .quad 0
+	line_count_eratosthenes: .quad 0
+	spalten: .quad 4
+	i: .quad 0
+	index_zwillinge: .quad 2
+	prev_prime_eratosthenes: .quad 0
+	twin_count_eratosthenes: .quad 0
+	index_zwillinge_plus_2: .quad 0
+	valueunsorted_array_1: .quad 29
+	valueunsorted_array_2: .quad 10
+	valueunsorted_array_3: .quad 14
+	valueunsorted_array_4: .quad 37
+	valueunsorted_array_5: .quad 13
+	valueunsorted_array_6: .quad 23
+	valueunsorted_array_7: .quad 40
+	valueunsorted_array_8: .quad 28
+	valueunsorted_array_9: .quad 30
+	valueunsorted_array_10: .quad 15
+	# .integer_array
+	unsorted_array: .quad valueunsorted_array_1, valueunsorted_array_2, valueunsorted_array_3, valueunsorted_array_4, valueunsorted_array_5, valueunsorted_array_6, valueunsorted_array_7, valueunsorted_array_8, valueunsorted_array_9, valueunsorted_array_10
+	array_size: .quad 10
+	index_i: .quad 0
+	min_index: .quad 0
+	index_j: .quad 0
+	temp_value: .quad 0
 
 	# .Byte Variables
 	# .boolean_array
 	expected_divisibility: .byte 0, 1, 0, 1, 0
+	# .Space Variables
+	# .integer_space_array
+	feld: .space 800	# Reserviere Speicherplatz für 100 8-Byte-Elemente
+	# .integer_space_array
+	feld_eratosthenes: .space 800	# Reserviere Speicherplatz für 100 8-Byte-Elemente

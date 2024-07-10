@@ -15,7 +15,6 @@ Assignment:
 ////////////////////////// x = 100; ///////////////////////////////////
 single_value_assignment:
     !KEYWORD variable=ID '='
-    // (int_value=INT | boolean_value=BOOLEAN | char_value=CHAR | str_value=STRING | variable=ID)
     value=Literal
     ';'
 ;
@@ -29,11 +28,11 @@ assignment_with_arithmetic_operations:
 ///////////////////////////////////////////////////////////////////////////////////
 
 array_single_value_assignment:
- !KEYWORD array=variable_or_none '[' (index=zero_or_int | variable_index=variable_or_none) ']' '=' value=Literal ';'
+ !KEYWORD array=variable_or_none '[' (integer_index=zero_or_int | variable_index=variable_or_none) ']' '=' value=Literal ';'
 ;
 
 array_assignment_with_arithmetic_operations:
- !KEYWORD array=variable_or_none '[' (index=zero_or_int | variable_index=variable_or_none) ']' '=' expression=AddExpr ';'
+ !KEYWORD array=variable_or_none '[' (integer_index=zero_or_int | variable_index=variable_or_none) ']' '=' expression=AddExpr ';'
 
 ;
 

@@ -554,15 +554,246 @@ Erwartete Ausgabe:
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-//////////////////////////////////////////// Test 10: If-Else mit Array-Werten ////////////////////////////////////////////
+
+
+
+//////////////////////////////////////////// Test 19: Sieb des Eratosthenes ////////////////////////////////////////////
 print "\n---------------------------------------------------------------------------------------";
-print "\033[1m\033[34m", "\n\t\tTest 9: Einfaches If-Else-Statement\n";
+// Test 19: Sieb des Eratosthenes
+// https://erasmus-reinhold-gymnasium.de/info/subroutinen/sieb.html
+print "\033[1m\033[34m", "\n\t\tSieb des Eratosthenes in B-Minor\n", "\n\033[0m";
+
+// Initialisierung des Feldes mit Zahlen von 0 bis 99
+feld: array [100] integer;
+index: integer = 0;
+while (index < 100) {
+    feld[index] = index;
+    index = index + 1;
+}
+
+
+
+// Die erste Primzahl ist 2
+primzahl: integer = 2;
+vielfaches: integer = 0;
+
+
+// Durchgehen des Feldes und Streichen der Vielfachen
+while (primzahl < 10) {
+    vielfaches = 2 * primzahl; // Erstes Vielfaches ist 2*primzahl
+    while (vielfaches < 100) {
+        feld[vielfaches] = 0; // Vielfache der Primzahl werden durch 0 ersetzt (gestrichen)
+        vielfaches = vielfaches + primzahl;
+    }
+
+    // Suche nach der nächsten Primzahl
+    primzahl = primzahl + 1;
+    while (primzahl < 100 && feld[primzahl] == 0) {
+        primzahl = primzahl + 1;
+    }
+}
+
+
+// Ausgabe der Primzahlen von 2 bis 99
+print "\tPrimzahlen von 2 bis 99:\n\t";
+index = 2;
+while (index < 100) {
+    if (feld[index] != 0) {
+        print feld[index], " ";
+    }
+    index = index + 1;
+}
+print "\n\033[0m";
 
 
 /*
 Erwartete Ausgabe:
-
+        Primzahlen von 2 bis 99:
+        2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97
 */
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 19: Sieb des Eratosthenes ////////////////////////////////////////////
+
+// https://erasmus-reinhold-gymnasium.de/info/subroutinen/sieb.html
+print "\n---------------------------------------------------------------------------------------\n";
+print "\t\t\033[1m\033[34m", "Sieb des Eratosthenes - Erweiterte Version\n", "\033[0m\n";
+//  \033[1m\033[34m
+// Einstellungen
+grenze_eratosthenes: integer = 100;
+sqrt_grenze_eratosthenes: integer = 5; // Manuell berechnet als Integer-Wurzel von grenze_eratosthenes
+
+// Initialisierung des Feldes
+feld_eratosthenes: array [100] integer;
+index_eratosthenes: integer = 0;
+while (index_eratosthenes < grenze_eratosthenes) {
+    feld_eratosthenes[index_eratosthenes] = index_eratosthenes;
+    index_eratosthenes = index_eratosthenes + 1;
+}
+
+// Primzahlermittlung
+primzahl_eratosthenes: integer = 2;
+vielfaches_eratosthenes: integer;
+while (primzahl_eratosthenes <= sqrt_grenze_eratosthenes) {
+    vielfaches_eratosthenes = 2 * primzahl_eratosthenes;
+    while (vielfaches_eratosthenes < grenze_eratosthenes) {
+        feld_eratosthenes[vielfaches_eratosthenes] = 0;
+        vielfaches_eratosthenes = vielfaches_eratosthenes + primzahl_eratosthenes;
+    }
+    primzahl_eratosthenes = primzahl_eratosthenes + 1;
+    while (primzahl_eratosthenes < grenze_eratosthenes && feld_eratosthenes[primzahl_eratosthenes] == 0) {
+        primzahl_eratosthenes = primzahl_eratosthenes + 1;
+    }
+}
+
+long_line: string = "-----------------------------------------------------------------------------------------";
+print "\t\033[1m\033[44m\033[97m", "\t\t\t\t\t\tPrimzahlen bis ", grenze_eratosthenes, "\t\t\t\t", "          ", "\033[0m\n";
+print "\t\t", "\033[1m\033[47m\033[34m", long_line, "\033[0m\n";
+
+index_ausgabe: integer = 2;
+prim_count_eratosthenes: integer = 0;
+line_count_eratosthenes: integer = 0;
+spalten: integer = 4;  // Maximale Anzahl von Elementen pro Zeile
+
+// Verbesserte Kopfzeile
+print "\t\t", "\033[1m\033[44m\033[97m ";
+i: integer = 0;
+while (i < spalten) {
+    if(i < spalten - 1){
+    print "\033[1m\033[44m\033[97m", "Index\tPrimzahl", "\t";
+    }
+    else{
+    print "\033[1m\033[44m\033[97m", "Index\tPrimzahl";
+    }
+    i = i + 1;
+}
+print " \033[0m\n";
+print "\t\t\033[47m\033[30m", long_line, "\033[0m\n";
+// Ausgabe der Primzahlen in einer verbesserten Formatierung
+while (index_ausgabe < grenze_eratosthenes) {
+    if (feld_eratosthenes[index_ausgabe] != 0) {
+
+        // Überprüfen, ob es der Anfang einer neuen Zeile ist
+        if (line_count_eratosthenes % spalten == 0) {
+            print "\t\t", "\033[1;5;33;42m", "   ";  // Starte der Zeile mit ein bisschen Einrückung
+        }
+
+        // Ausgabe der Werte
+        print index_ausgabe, "\t  ", feld_eratosthenes[index_ausgabe], "\t";
+
+        // Check, ob es das letzte Element der Zeile ist
+        if ((line_count_eratosthenes + 1) % spalten == 0) {
+            // Für das letzte Element der Zeile, füge zusätzliche Tabs hinzu
+            print " \033[0m";
+            print "\n\t\t\033[47m\033[37m", long_line, "\033[0m\n"; // Ende der Zeile mit Trennlinie
+        } else {
+            // Für normale Elemente füge nur einen Tab hinzu
+            print "  \t  ";
+        }
+
+        prim_count_eratosthenes = prim_count_eratosthenes + 1;
+        line_count_eratosthenes = line_count_eratosthenes + 1;
+
+    }
+    index_ausgabe =  index_ausgabe + 1;
+}
+
+if (line_count_eratosthenes % spalten != 0) {
+    while (line_count_eratosthenes % spalten != 0) {
+        print "\033[47m\033[30m \t\t ";
+        line_count_eratosthenes =  line_count_eratosthenes + 1;
+    }
+    print "\033[47m\033[30m\n---------------------------------------------------------------\033[0m\n";
+}
+// Zusammenfassung und Fußzeile der Tabelle
+print "\t\033[1m\033[44m\033[37m", "\t\t\t\t\t", "Anzahl der gefundenen Primzahlen: ", prim_count_eratosthenes, "\t\t\t\t", "  ", "\033[0m\n";
+
+
+print "\n\nAnzahl der gefundenen Primzahlen: ", prim_count_eratosthenes, "\n";
+
+// Primzahlzwillinge ermitteln
+print "Primzahlzwillinge:\n";
+index_zwillinge: integer = 2;
+prev_prime_eratosthenes: integer = 0;
+twin_count_eratosthenes: integer = 0;
+index_zwillinge_plus_2: integer = 0;
+while (index_zwillinge < grenze_eratosthenes - 2) {
+    if (feld_eratosthenes[index_zwillinge] != 0 && feld_eratosthenes[index_zwillinge_plus_2] != 0) {
+        print feld_eratosthenes[index_zwillinge], "-", feld_eratosthenes[index_zwillinge_plus_2], " ";
+        twin_count_eratosthenes = twin_count_eratosthenes + 1;
+    }
+    index_zwillinge = index_zwillinge + 1;
+    index_zwillinge_plus_2 = index_zwillinge + 2;
+}
+print "\nAnzahl der Primzahlzwillinge: ", twin_count_eratosthenes, "\n";
+
+
+
+
+
+
+
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+print "\n---------------------------------------------------------------------------------------\n";
+print "\t\t\033[1m\033[34m", "Selection-Sort-Algorithmus\n", "\033[0m\n";
+
+
+// Initialisierung des Arrays mit unsortierten Werten
+unsorted_array: array [10] integer = {29, 10, 14, 37, 13, 23, 40, 28, 30, 15};
+
+array_size: integer = 10; // Anzahl der Elemente im Array
+
+// Selection Sort Algorithmus
+index_i: integer = 0;
+while (index_i < array_size - 1) {
+    min_index: integer = index_i; // Starte mit dem aktuellen Index als dem kleinsten
+    index_j: integer = index_i + 1;
+    while (index_j < array_size) {
+        if (unsorted_array[index_j] < unsorted_array[min_index]) {
+            min_index = index_j; // Aktualisiere den Index des kleinsten Elements
+        }
+        index_j = index_j + 1;
+    }
+
+    if (min_index != index_i) {
+        // Tausche das kleinste Element mit dem Element am aktuellen Index
+        temp_value: integer = unsorted_array[index_i];
+        unsorted_array[index_i] = unsorted_array[min_index];
+        unsorted_array[min_index] = temp_value;
+    }
+    index_i = index_i + 1;
+}
+
+// Ausgabe des sortierten Arrays
+index_i = 0;
+print "\t";
+while (index_i < array_size) {
+    print unsorted_array[index_i], " ";
+    index_i = index_i + 1;
+}
+print "\n"; // Für eine neue Zeile nach der Ausgabe des Arrays
+
+
+
+/*
+Erwartete Ausgabe:
+        10 13 14 15 23 28 29 30 37 40
+*/
+
+
+
+
+
+
+
+
+
 
