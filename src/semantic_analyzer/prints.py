@@ -55,7 +55,7 @@ class PrintAnalyzer:
                     elif 'integer_index' in value and value['integer_index'] is not None:
                         array_size = array[1]
                         print_index = value['integer_index']
-                        if print_index < 0 or print_index > array_size:
+                        if int(print_index) < 0 or int(print_index) > array_size:
                             print_status("Wrong array index", Exception(f"Printing index of array '{array_name}' has invalid index: '{int(value['integer_index'])}' "))
 
                 elif 'variable' in value and value['variable'] is not None:

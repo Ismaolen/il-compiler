@@ -172,6 +172,8 @@ class AssignmentsAnalyzer:
         for value in values:
             if 'variable' in value and value['variable'] is not None:  # Check the variables
                 self.check_arithmetic_variable_assignment_types(var_name, value)  # Check if variable assignment has correct type.
+            elif 'array' in value and value['array'] is not None:  # Check the variables
+                self.check_arithmetic_array_assignment_types(var_name,value)  # Check if variable assignment has correct type.
             else:  # Check the values
                 self.check_arithmetic_value_assignment_types(var_name, value)  # Check if value assignment has correct type.
 
@@ -227,6 +229,25 @@ class AssignmentsAnalyzer:
             print_status("Assign var type", Exception(
                 f"'{var_name}' has wrong type of assignment : '{new_var_name}' is not '{var_type}', it is '{new_var_type}' "))  # throw error if types do not match
 
+    def check_arithmetic_array_assignment_types(self, var_name, assign_array):
+        """
+        Checks variable assignment of a array.
+        :param var_name: The value to check type against.
+        :param assign_array: The array to check its type.
+        """
+
+        var_type = self.get_variable_type(var_name, 0)
+
+        new_array_name = assign_array['array']  # Get the variable name of the assigned variable.
+        new_array = self.get_array(new_array_name, 1)
+
+        self.check_array_assign_index(assign_array)
+        new_array_type = new_array[0]
+
+        if new_array_type != var_type:
+            print_status("Assign var type", Exception(
+                f"'{var_name}' has wrong type of assignment : Array '{new_array_name}' is not '{var_type}', it is '{new_array_type}' "))  # throw error if types do not match
+
     def check_value_assignment_types(self, variable):
         """
         Checks value assignment in the AST node.
@@ -264,3 +285,49 @@ class AssignmentsAnalyzer:
                 f"'{var_name}' has wrong type of assignment : '{new_var_name}' is not '{var_type}', it is '{new_var_type}' "))  # throw error if types do not match
 
         self.pop_uninitialized_variable(var_name, var_type)
+
+    def get_array(self, array_name, depth):
+        """
+        Get an array from its name and depth.
+        :param array_name: Name of the array.
+        :param depth: Depth of the node.
+        """
+
+        var_type = 'none'  # Variable type to be returned.
+
+        for dep in range(self.depth, -1, -1):
+            if (array_name, dep) in self.uninitialized_arrays:
+                var_type = self.uninitialized_arrays[(array_name, dep)]
+                return var_type
+            elif (array_name, dep) in self.initialized_arrays:
+                var_type = self.initialized_arrays[(array_name, dep)]
+                return var_type
+
+        print_status("Undefined", Exception(f"Array '{array_name}' does not exist, thus cannot be used to assign a value to"))  # throw error if array does not exist
+
+    def check_array_assign_index(self, assignment):
+        """
+        Check array assignment index validity.
+        :param assignment: Assignment to check.
+        """
+
+        array_name = assignment['array']
+        array = self.get_array(array_name,self.depth)
+
+        if 'variable_index' in assignment and assignment['variable_index'] is not None:
+            assignment_variable = assignment['variable_index']
+            assignment_variable_type = self.get_variable_type(assignment_variable, 1)
+
+            if assignment_variable_type != 'integer':
+                print_status("Array assignment index", Exception(
+                    f"Assignment of index for array '{array_name}' is invalid: '{assignment_variable}' is type  '{assignment_variable_type}' "))
+
+        elif 'integer_index' in assignment and assignment['integer_index'] is not None:
+            assignment_index = assignment['integer_index']
+            array_size = array[1]
+
+            if isinstance(array_size, dict) and 'integer_index' in array_size and array_size['integer_index'] is not None:
+                array_int_size = array_size['integer_index']
+                if assignment_index < 0 or assignment_index > array_int_size:
+                    print_status("Array assignment index", Exception(
+                        f"Assignment of index '{assignment_index}' is invalid: Array '{array_name}' only has size of '{array_int_size}' "))

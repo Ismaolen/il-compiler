@@ -288,9 +288,9 @@ class StatementsAnalyzer:
         if 'variable' in right and right[1]is not None:
             var2 = right[1]  # Get the first variable.
             var2_type = self.get_variable_type(var2)  # Get the first variable type.
-        elif 'array' in left and left[1] is not None:
-            array_name = left[1][0]  # Get the first array.
-            array_index = left[1][1]  # Get the first array index.
+        elif 'array' in right and right[1] is not None:
+            array_name = right[1][0]  # Get the first array.
+            array_index = right[1][1]  # Get the first array index.
             var1 = self.get_array(array_name)  # Get the first array type.
             self.check_index(array_name, array_index)
             var1_type = var1[0]
