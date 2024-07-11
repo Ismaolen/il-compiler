@@ -270,7 +270,24 @@ Throws the following error:
 Printing index of array 'intarray' has invalid index: '4' 
 ```
 
-## 12) Check for correctness of the body of if-statements and while-loops
+## 12) Check for integer boundaries
+For example :
+```c
+if( 10000000000000 > 20 )
+{
+    j: integer = 100;
+
+}
+```
+Throws the following error:
+
+```Bash
+Invalid integer size: '10000000000000'
+```
+
+
+
+## 13) Check for correctness of the body of if-statements and while-loops
 Those checks involve the same checks as above.
 
 # Testing
