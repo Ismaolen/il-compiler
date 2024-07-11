@@ -35,7 +35,7 @@ def find_variable_index(self, variable_name):
     for index, variable in enumerate(self.variables):
         # Extrahiere den Variablennamen vor dem Doppelpunkt
         name = variable.split(': ')[0]
-        print(f"Checking: {name} against {variable_name}")  # Debug-Ausgabe
+        # print(f"Checking: {name} against {variable_name}")  # Debug-Ausgabe
         if name == variable_name:
             return index
     raise ValueError(f"'{variable_name}' is not in list")

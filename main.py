@@ -13,7 +13,6 @@ def main():
     grammar_path = 'grammar/bminor.tx'
     # source_code_path = 'examples/example.bminor'
     source_code_path = 'examples/tests/2_while_tests.bminor'
-    # source_code_path = 'examples/sematics/duplicate_declarations/array.bminor'
     ast_output_path = 'data/json_asts/ast.json'
     # sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
     assembly_output_path = 'data/assembly/output.s'

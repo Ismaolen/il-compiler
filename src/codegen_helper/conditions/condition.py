@@ -4,6 +4,7 @@ from src.codegen_helper.conditions.traverse_condition import *
 def process_conditions(self, expr, label_true="IF_BODY_0", label_false="IF_END_0", depth=0, if_id=0):
     commands = []
     indent = "    " * depth
+    print(expr)
 
     if isinstance(expr, LogicalOperation):
         if expr.operator == '||':
@@ -31,7 +32,6 @@ def process_conditions(self, expr, label_true="IF_BODY_0", label_false="IF_END_0
             # commands.append(f"\n{indent} # RelationalOperation(operator='{expr.operator}')")
             left_value_code = self.process_values(expr.left, indent, 'rax')
             right_value_code = self.process_values(expr.right, indent, 'rbx')
-
             # Füge die generierten Codes für linke und rechte Werte hinzu
             commands.append(f"\n{indent} # RelationalOperation(operator='{expr.operator}')")
             commands.append(f"{indent} # left={expr.left}")
@@ -47,6 +47,7 @@ def process_conditions(self, expr, label_true="IF_BODY_0", label_false="IF_END_0
         elif isinstance(expr.left, ArithmeticOperation) and isinstance(expr.right, Value):
             commands.append(f"\n{indent} # RelationalOperation(operator='{expr.operator}')")
             commands.append(f"{indent} # left={expr.left}")
+            commands.append(f"{indent} # right={expr.right}")
 
             print(expr)
             commands += self.process_conditions(expr.left, label_true, label_false, depth + 1)
@@ -75,42 +76,6 @@ def process_conditions(self, expr, label_true="IF_BODY_0", label_false="IF_END_0
     elif isinstance(expr, ArithmeticOperation):
         evaluate_arithmetic_expr(self, expr, commands, indent, depth)
 
-        '''
-        if isinstance(expr.left, Value) and isinstance(expr.right, Value):
-            
-            commands.append(f"\n{indent} # ArithmeticOperation(operator='{expr.operator}')")
-            commands.append(f"\n{indent} # ArithmeticOperation(left='{expr.left}')")
-            commands.append(f"\n{indent} # ArithmeticOperation(right='{expr.right}')")
-
-            commands.append(self.process_values(expr.left, indent, 'rax'))
-            commands.append(self.process_values(expr.right, indent, 'rbx'))
-            # commands += self.process_conditions(expr.left, label_true, label_false, depth + 1)
-            # commands += self.process_conditions(expr.right, label_true, label_false, depth + 1)
-            # Append the appropriate assembly code based on the operator
-
-            if expr.operator == '+':
-                commands.append(f"{indent}add rax, rbx  # Add right to left\n")
-            elif expr.operator == '-':
-                commands.append(f"{indent}sub rax, rbx  # Subtract right from left\n")
-            elif expr.operator == '*':
-                commands.append(f"{indent}imul rax, rbx  # Multiply left by right\n")
-            elif expr.operator == '/':
-                commands.append(f"{indent}cqo  # Sign-extend rax into rdx:rax for division\n")
-                commands.append(f"{indent}idiv rbx  # Divide rax by rbx, result in rax, remainder in rdx\n")
-            elif expr.operator == '%':
-                commands.append(f"{indent}cqo  # Sign-extend rax into rdx:rax for division\n")
-                commands.append(f"{indent}idiv rbx  # Divide rax by rbx\n")
-                commands.append(f"{indent}mov rax, rdx  # Move remainder from rdx to rax\n")
-        else:
-            commands.append(f"\n{indent} #111 '{expr}')")
-            commands += self.process_conditions(expr.left, label_true, label_false, depth + 1)
-            commands += self.process_conditions(expr.right, label_true, label_false, depth + 1)
-        '''
-
-
-
-
-
     elif isinstance(expr, UnaryOperation):
         if expr.operator == '!':
             print(expr.operand)
@@ -125,7 +90,6 @@ def process_conditions(self, expr, label_true="IF_BODY_0", label_false="IF_END_0
                              ])
             # commands.append(f"{indent}# Springt, wenn boolean-value True ist")
             # exit(0)
-
     elif isinstance(expr, Value):
         # commands.append(process_values(expr, indent, 'rax'))
         value_code = self.process_values(expr, indent, 'rax')

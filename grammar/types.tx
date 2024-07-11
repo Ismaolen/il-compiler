@@ -1,7 +1,7 @@
 // types.tx
 
 Type:
-    'integer' | 'boolean' | 'char' | 'string' | 'array'
+    'integer' | 'boolean' | 'char' | 'string' | 'array' | 'void'
 ;
 
 
@@ -17,15 +17,6 @@ Literal:
 zero_or_int:
 /0/ | INT
 ;
-
-//Size:
-//    integer_size=zero_or_int | variable_size=variable_or_none
-//;
-
-//Index:
-//    integer_index=zero_or_int | variable_index=variable_or_none
-//;
-
 
 IndexedAccess:
  array=variable_or_none '[' (integer_index=zero_or_int | variable_index=variable_or_none) ']'

@@ -12,12 +12,15 @@ def process_while_loop_curly_braces(self, while_ast):
     :return:
     """
     self.assembly_code.append('\n# While-Loop Statement')
-    current_if_id = self.while_loop_statement_counter
-    self.while_loop_statement_counter += 1  # Zähler hier erhöhen
+    current_if_id = self.loop_statement_counter
+    self.loop_statement_counter += 1  # Zähler hier erhöhen
+
     while_start_label = f"while_start_{current_if_id}"
     while_body_label = f"while_body_{current_if_id}"
     while_end_label = f"while_end_{current_if_id}"
-    self.while_end_labels.append(while_end_label)
+
+    self.loop_end_labels.append(while_end_label)
+
     self.assembly_code.append(f'\n{while_start_label}:\n')
     self.process_statement_condition(while_ast['condition'], while_body_label, while_end_label, current_if_id)
 
@@ -35,5 +38,5 @@ def process_while_loop_single_line(self, param):
 
 def process_jump_break_statement(self, param):
     self.assembly_code.append(f"\t# break_statement\n")
-    self.assembly_code.append(f"\tjmp while_end_{self.while_loop_statement_counter - 1}\n")
+    self.assembly_code.append(f"\tjmp {self.loop_end_labels[-1]}\n")
     # pass

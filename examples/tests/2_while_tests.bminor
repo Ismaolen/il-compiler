@@ -1,4 +1,14 @@
 
+
+clock: function integer();
+puts: function void(c: char);
+putchar: function void(s: string);
+
+
+
+
+
+
 //////////////////////////////////////////// Test 1: Grundlegende Inkrementierung /////////////////////////////////////
 print "\n---------------------------------------------------------------------------------------";
 print "\033[1m\033[34m", "\n\t\tTest 1: Grundlegende Inkrementierung\n", "\n\033[0m";
@@ -363,9 +373,22 @@ Erwartete Ausgabe:
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-//////////////////////////////////////////// Test 13: Summe der ersten n natürlichen Zahlen ////////////////////////////////////////////
+
+
+
+
+
+
+
+// Ideen für Algorithmen zur Umsetzung in b-minor
+print "\n\n---------------------------------------------------------------------------------------\n\n\n\n";
+print "\n\n\033[1m\033[34m", "\n\t\tIdeen für Algorithmen zur Umsetzung in b-minor\n", "\n\033[0m\n\n\n\n";
+
+
+
+//////////////////////////////////////////// Test 1: Summe der ersten n natürlichen Zahlen ////////////////////////////////////////////
 print "\n---------------------------------------------------------------------------------------";
-print "\033[1m\033[34m", "\n\t\tTest 13: Summe der ersten n natürlichen Zahlen\n", "\n\033[0m";
+print "\033[1m\033[34m", "\n\t\t1: Summe der ersten n natürlichen Zahlen\n", "\n\033[0m";
 
 n: integer = 10; // Beispielwert für n
 sum: integer = 0;
@@ -393,9 +416,9 @@ Erwartete Ausgabe:
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-//////////////////////////////////////////// Test 14: Klassischer Euklidischer Algorithmus (iterativ) ////////////////////////////////////////////
+//////////////////////////////////////////// Test 2: Klassischer Euklidischer Algorithmus (iterativ) ////////////////////////////////////////////
 print "\n---------------------------------------------------------------------------------------";
-print "\033[1m\033[34m", "\n\t\tTest 14: Klassischer Euklidischer Algorithmus (iterativ)\n", "\n\033[0m";
+print "\033[1m\033[34m", "\n\t\t2: Klassischer Euklidischer Algorithmus (iterativ)\n", "\n\033[0m";
 
 a_classic_iterative: integer = 18;
 b_classic_iterative: integer = 48;
@@ -427,9 +450,9 @@ Erwartete Ausgabe:
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-//////////////////////////////////////////// Test 15: Extended Euklidischer Algorithmus (iterativ) ///////////////////
+//////////////////////////////////////////// Test 3: Extended Euklidischer Algorithmus (iterativ) ///////////////////
 print "\n---------------------------------------------------------------------------------------";
-print "\033[1m\033[34m", "\n\t\tTest 15: Extended Euklidischer Algorithmus (iterativ)\n", "\n\033[0m";
+print "\033[1m\033[34m", "\n\t\t3: Extended Euklidischer Algorithmus (iterativ)\n", "\n\033[0m";
 
 a_extended_iterative: integer = 18;
 b_extended_iterative: integer = 48;
@@ -460,11 +483,11 @@ Erwartete Ausgabe:
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-//////////////////////////////////////////// Test 16: Klassischer Euklidischer Algorithmus (rekursiv) - Simulation /////////
+//////////////////////////////////////////// Test 4: Klassischer Euklidischer Algorithmus (rekursiv) - Simulation /////////
 /*
 Später
 print "\n--------------------------------------------------------\n";
-print "\033[1m\033[34m", "\n\t\tTest 16: Klassischer Euklidischer Algorithmus (rekursiv) - Simulation\n", "\n\033[0m";
+print "\033[1m\033[34m", "\n\t\t4:Klassischer Euklidischer Algorithmus (rekursiv) - Simulation\n", "\n\033[0m";
 
 a_extended_iterative: integer = 18;
 b_extended_iterative: integer = 48;
@@ -493,11 +516,11 @@ GCD (klassisch, rekursiv) von 18 und 48 ist: 6
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-//////////////////////////////////////////// Test 17: Extended Euklidischer Algorithmus (rekursiv) - Simulation ////////
+//////////////////////////////////////////// Test 5: Extended Euklidischer Algorithmus (rekursiv) - Simulation ////////
 /*
 Später
 print "\n--------------------------------------------------------\n";
-print "\033[1m\033[34m", "\n\t\tTest 17: Extended Euklidischer Algorithmus (rekursiv) - Simulation\n", "\n\033[0m";
+print "\033[1m\033[34m", "\n\t\t5: Extended Euklidischer Algorithmus (rekursiv) - Simulation\n", "\n\033[0m";
 
 
 a_extended_iterative: integer = 18;
@@ -523,9 +546,9 @@ Erwartete Ausgabe:
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-//////////////////////////////////////////// Test 18: Einfacher Primzahltest mit while Schleife ////////////////////////////////////////////
+//////////////////////////////////////////// Test 6: Einfacher Primzahltest mit while Schleife ////////////////////////////////////////////
 print "\n---------------------------------------------------------------------------------------";
-print "\033[1m\033[34m", "\n\t\tTest 18: Einfacher Primzahltest mit while Schleife\n", "\n\033[0m";
+print "\033[1m\033[34m", "\n\t\t6:Einfacher Primzahltest mit while Schleife\n", "\n\033[0m";
 
 n_test1: integer = 29;
 is_prime: integer = 1; // Start with the assumption that n is a prime
@@ -557,11 +580,11 @@ Erwartete Ausgabe:
 
 
 
-//////////////////////////////////////////// Test 19: Sieb des Eratosthenes ////////////////////////////////////////////
+//////////////////////////////////////////// Test 7: Sieb des Eratosthenes ////////////////////////////////////////////
 print "\n---------------------------------------------------------------------------------------";
 // Test 19: Sieb des Eratosthenes
 // https://erasmus-reinhold-gymnasium.de/info/subroutinen/sieb.html
-print "\033[1m\033[34m", "\n\t\tSieb des Eratosthenes in B-Minor\n", "\n\033[0m";
+print "\033[1m\033[34m", "\n\t\t7: Sieb des Eratosthenes in B-Minor\n", "\n\033[0m";
 
 // Initialisierung des Feldes mit Zahlen von 0 bis 99
 feld: array [100] integer;
@@ -615,11 +638,11 @@ Erwartete Ausgabe:
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-//////////////////////////////////////////// Test 19: Sieb des Eratosthenes ////////////////////////////////////////////
+//////////////////////////////////////////// Test 8: Sieb des Eratosthenes ////////////////////////////////////////////
 
 // https://erasmus-reinhold-gymnasium.de/info/subroutinen/sieb.html
 print "\n---------------------------------------------------------------------------------------\n";
-print "\t\t\033[1m\033[34m", "Sieb des Eratosthenes - Erweiterte Version\n", "\033[0m\n";
+print "\t\t\033[1m\033[34m", "8: Sieb des Eratosthenes - Erweiterte Version\n", "\033[0m\n";
 //  \033[1m\033[34m
 // Einstellungen
 grenze_eratosthenes: integer = 100;
@@ -630,7 +653,7 @@ feld_eratosthenes: array [100] integer;
 index_eratosthenes: integer = 0;
 while (index_eratosthenes < grenze_eratosthenes) {
     feld_eratosthenes[index_eratosthenes] = index_eratosthenes;
-    index_eratosthenes = index_eratosthenes + 1;
+    index_eratosthenes++;
 }
 
 // Primzahlermittlung
@@ -642,9 +665,9 @@ while (primzahl_eratosthenes <= sqrt_grenze_eratosthenes) {
         feld_eratosthenes[vielfaches_eratosthenes] = 0;
         vielfaches_eratosthenes = vielfaches_eratosthenes + primzahl_eratosthenes;
     }
-    primzahl_eratosthenes = primzahl_eratosthenes + 1;
+    primzahl_eratosthenes++;
     while (primzahl_eratosthenes < grenze_eratosthenes && feld_eratosthenes[primzahl_eratosthenes] == 0) {
-        primzahl_eratosthenes = primzahl_eratosthenes + 1;
+        primzahl_eratosthenes++;
     }
 }
 
@@ -667,7 +690,7 @@ while (i < spalten) {
     else{
     print "\033[1m\033[44m\033[97m", "Index\tPrimzahl";
     }
-    i = i + 1;
+    i++;
 }
 print " \033[0m\n";
 print "\t\t\033[47m\033[30m", long_line, "\033[0m\n";
@@ -693,8 +716,8 @@ while (index_ausgabe < grenze_eratosthenes) {
             print "  \t  ";
         }
 
-        prim_count_eratosthenes = prim_count_eratosthenes + 1;
-        line_count_eratosthenes = line_count_eratosthenes + 1;
+        prim_count_eratosthenes++;
+        line_count_eratosthenes++;
 
     }
     index_ausgabe =  index_ausgabe + 1;
@@ -703,7 +726,7 @@ while (index_ausgabe < grenze_eratosthenes) {
 if (line_count_eratosthenes % spalten != 0) {
     while (line_count_eratosthenes % spalten != 0) {
         print "\033[47m\033[30m \t\t ";
-        line_count_eratosthenes =  line_count_eratosthenes + 1;
+        line_count_eratosthenes++;
     }
     print "\033[47m\033[30m\n---------------------------------------------------------------\033[0m\n";
 }
@@ -722,9 +745,9 @@ index_zwillinge_plus_2: integer = 0;
 while (index_zwillinge < grenze_eratosthenes - 2) {
     if (feld_eratosthenes[index_zwillinge] != 0 && feld_eratosthenes[index_zwillinge_plus_2] != 0) {
         print feld_eratosthenes[index_zwillinge], "-", feld_eratosthenes[index_zwillinge_plus_2], " ";
-        twin_count_eratosthenes = twin_count_eratosthenes + 1;
+        twin_count_eratosthenes++;
     }
-    index_zwillinge = index_zwillinge + 1;
+    index_zwillinge++;
     index_zwillinge_plus_2 = index_zwillinge + 2;
 }
 print "\nAnzahl der Primzahlzwillinge: ", twin_count_eratosthenes, "\n";
@@ -734,22 +757,17 @@ print "\nAnzahl der Primzahlzwillinge: ", twin_count_eratosthenes, "\n";
 
 
 
+//////////////////////////////////////////// Test 9: Selection Sort Algorithm ////////////////////////////////////////////
+// https://www.geeksforgeeks.org/selection-sort-algorithm-2/
 
-
-
-
-
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
-print "\n---------------------------------------------------------------------------------------\n";
-print "\t\t\033[1m\033[34m", "Selection-Sort-Algorithmus\n", "\033[0m\n";
+print "\n---------------------------------------------------------------------------------------\n\n";
 
 
 // Initialisierung des Arrays mit unsortierten Werten
+unsorted_array_before: array [10] integer = {29, 10, 14, 37, 13, 23, 40, 28, 30, 15};
 unsorted_array: array [10] integer = {29, 10, 14, 37, 13, 23, 40, 28, 30, 15};
-
 array_size: integer = 10; // Anzahl der Elemente im Array
+
 
 // Selection Sort Algorithmus
 index_i: integer = 0;
@@ -760,26 +778,42 @@ while (index_i < array_size - 1) {
         if (unsorted_array[index_j] < unsorted_array[min_index]) {
             min_index = index_j; // Aktualisiere den Index des kleinsten Elements
         }
-        index_j = index_j + 1;
+        //index_j = index_j + 1;
+        index_j++;
     }
 
     if (min_index != index_i) {
-        // Tausche das kleinste Element mit dem Element am aktuellen Index
+        // Tausche das kleinste Element mit dem Element am aktuellen/ersten Index
         temp_value: integer = unsorted_array[index_i];
         unsorted_array[index_i] = unsorted_array[min_index];
         unsorted_array[min_index] = temp_value;
     }
-    index_i = index_i + 1;
+    // index_i = index_i + 1;
+    index_i++;
 }
 
-// Ausgabe des sortierten Arrays
+
+
+
 index_i = 0;
-print "\t";
+// Kopfzeile für die Ausgabe vor der Sortierung
+print "\t\t\033[1m\033[44m\033[97m\t\t\t", "     9: Selection Sort Algorithm   \t\t       \033[0m\n";
+print "\t\t\033[1m\033[47m\033[34m", "-------------------------------------------------------------------------------\033[0m\n";
+
+// Ausgabe des ursprünglichen Arrays
+
+print "\t\t", "\033[1m\033[44m\033[97m\t", "\t", "Index", "\t", "Ursprüngliches Array", "\t", "Sortiertes Array", "\t       ", "\033[0m\n";
+print "\t\t\033[1m\033[47m\033[30m", "-------------------------------------------------------------------------------\033[0m\n";
 while (index_i < array_size) {
-    print unsorted_array[index_i], " ";
+    print "\t\t", "\033[1;5;33;42m\t\t  ", index_i, "\t\t", unsorted_array_before[index_i], "\t\t\t", unsorted_array[index_i], "\t\t       \033[0m";
+    if (index_i + 1 < array_size){
+        print "\n\t\t\033[47m\033[37m", "-------------------------------------------------------------------------------", "\033[0m\n"; // Ende der Zeile mit Trennlinie
+        }
     index_i = index_i + 1;
 }
-print "\n"; // Für eine neue Zeile nach der Ausgabe des Arrays
+print "\n\t\t\033[1m\033[47m\033[30m-------------------------------------------------------------------------------\033[0m\n";
+
+
 
 
 
@@ -793,7 +827,208 @@ Erwartete Ausgabe:
 
 
 
+//////////////////////////////////////////// 10: Bubble Sort Algorithm ////////////////////////////////////////////
+// https://www.geeksforgeeks.org/bubble-sort-in-cpp/
+print "\n---------------------------------------------------------------------------------------\n\n";
 
 
 
+
+// Initialisierung des Arrays mit unsortierten Werten
+unsorted_array_before_bubble: array [10] integer = {29, 10, 14, 37, 13, 23, 40, 28, 30, 15};
+sorted_array_bubble: array [10] integer = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+array_size_bubble: integer = 10; // Anzahl der Elemente im Array
+
+// Kopieren des ursprünglichen Arrays für die nachherige Anzeige
+index_copy: integer = 0;
+temp_bubble: integer = 0;
+while (index_copy < array_size_bubble) {
+    sorted_array_bubble[index_copy] = unsorted_array_before_bubble[index_copy];
+    index_copy++;
+
+}
+
+
+// Durchführung des Bubble Sort
+sorted_bubble: boolean = false;
+next_index_bubble: integer = 0;
+temp_bubble = 0;
+index_bubble: integer = 0;
+while (!(sorted_bubble)) {
+    sorted_bubble = true;
+    for (index_bubble = 0; index_bubble < array_size_bubble - 1; index_bubble++) {
+        next_index_bubble = index_bubble + 1;
+        if (sorted_array_bubble[index_bubble] > sorted_array_bubble[next_index_bubble]) {
+            temp_bubble = sorted_array_bubble[index_bubble];
+            sorted_array_bubble[index_bubble] = sorted_array_bubble[next_index_bubble];
+            sorted_array_bubble[next_index_bubble] = temp_bubble;
+            sorted_bubble = false;
+        }
+    }
+}
+
+// Kopfzeile für die Ausgabe vor der Sortierung
+print "\t\t\033[1m\033[44m\033[97m\t\t\t", "     10: Bubble Sort Algorithm   \t\t       \033[0m\n";
+print "\t\t\033[1m\033[47m\033[34m", "-------------------------------------------------------------------------------\033[0m\n";
+
+// Ausgabe des ursprünglichen Arrays
+print "\t\t", "\033[1m\033[44m\033[97m\t", "\t", "Index", "\t", "Ursprüngliches Array", "\t", "Sortiertes Array", "\t       ", "\033[0m\n";
+print "\t\t\033[1m\033[47m\033[30m", "-------------------------------------------------------------------------------\033[0m\n";
+
+// Ausgabe der Arrays vor und nach der Sortierung
+index_display: integer = 0;
+while (index_display < array_size_bubble) {
+    print "\t\t", "\033[1;5;33;42m\t\t  ", index_display, "\t\t", unsorted_array_before_bubble[index_display], "\t\t\t", sorted_array_bubble[index_display], "\t\t       \033[0m";
+    if (index_display + 1 < array_size_bubble){
+        print "\n\t\t\033[47m\033[37m", "-------------------------------------------------------------------------------", "\033[0m\n"; // Ende der Zeile mit Trennlinie
+    }
+    index_display = index_display + 1;
+}
+print "\n\t\t\033[1m\033[47m\033[30m-------------------------------------------------------------------------------\033[0m\n";
+
+
+//////////////////////////////////////////// 10: Egyptian Multiplication Algorithm ////////////////////////////////////////////
+
+
+print "\n---------------------------------------------------------------------------------------\n\n";
+// Deklaration der Variablen
+a_egyptian: integer = 27;
+b_egyptian: integer = 14;
+x_egyptian: integer = 0; // Ergebnis der Multiplikation
+
+// Ausgabe der Startwerte
+print "\033[1m\033[34m", "\n\t\10: Egyptian Multiplication (Russische Bauernmultiplikation)\n", "\033[0m";
+print "Startwerte: a = ", a_egyptian, ", b = ", b_egyptian, "\n";
+
+// Egyptian Multiplication Algorithmus
+while (a_egyptian > 0) {
+    if (a_egyptian % 2 == 1) {
+        x_egyptian = x_egyptian + b_egyptian; // Addiere b zu x, wenn a ungerade ist
+        print "a ist ungerade, addiere b zu x: ", x_egyptian, "\n";
+    }
+
+    a_egyptian = a_egyptian / 2; // Halbiere a
+    b_egyptian = b_egyptian * 2; // Verdopple b
+
+    print "Aktuelle Werte: a = ", a_egyptian, ", b = ", b_egyptian, ", x = ", x_egyptian, "\n";
+}
+
+// Ausgabe des Ergebnisses
+print "\033[1m\033[32m", "Das Ergebnis der Multiplikation ist: ", x_egyptian, "\n\033[0m";
+
+
+
+
+
+
+
+//////////////////////////////////////////// 11: Aufruf einer Standardfunktion aus der libc ////////////////////////////////////////////
+// https://www.tutorialspoint.com/c_standard_library/c_function_clock.htm
+
+
+print "\n---------------------------------------------------------------------------------------\n\n";
+print "\033[1m\033[34m", "\n\t\t11: Aufruf einer Standardfunktion aus der libc\n", "\033[0m";
+t0: integer = clock();
+// ticksPerSec: integer = 100000;
+ticksPer_milliSec: integer = 100;
+print "\n\nStart_time:\t", t0, "\n\n";
+
+
+y: integer = 100;
+x: integer = 5;
+z: integer = 5;
+o: integer = 5;
+p: integer = 5;
+w: integer = 5;
+u: integer = 0;
+
+
+
+for(ticks_index: integer = 0; ticks_index < 100; ticks_index++) {
+
+    u = 555 - (y * x) / ((w + p - o) * z) + 444 - 222 + 544 - 888 * 333 / 333 / 2 * 67;
+    u = 555 - (y * x) / ((w + p - o) * z) + 444 - 222 + 544 - 888 * 333 / 333 / 2 * 67;
+    u = 555 - (y * x) / ((w + p - o) * z) + 444 - 222 + 544 - 888 * 333 / 333 / 2 * 67;
+
+    print "i:\t", ticks_index, "\tu:\t", u, "\n";
+    print "i:\t", ticks_index, "\tu:\t", u, "\n";
+    print "i:\t", ticks_index, "\tu:\t", u, "\n";
+    print "i:\t", ticks_index, "\n";
+    putchar('A');
+
+
+}
+puts("\ndone");
+t1: integer = clock();
+
+print "\n\nEnd_Time:\t", t1, "\n\n";
+
+t1 = t1 - t0;
+t1 = t1 / ticksPer_milliSec;
+print "\n\t", "Time elapsed in millisecond:\t", t1, "\n\n";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//////////////////////////////////////////// 12: Berechnung der Quadratwurzel ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------\n\n";
+
+
+
+
+// Definition der Variablen
+number_to_sqrt: integer = 36; // Die Zahl, deren Wurzel berechnet werden soll
+current_sum: integer = 0;     // Aktuelle Summe der ungeraden Zahlen
+current_addend: integer = 1;  // Der aktuelle Summand, beginnend mit 1
+term_count: integer = 0;      // Anzahl der Terme, die zur Summe hinzugefügt wurden
+
+// Kopfzeile für die Ausgabe
+print "\t\t\033[1m\033[44m\033[97m\t\t\t", "  12: Quadratwurzel Berechnung   \t\t       \033[0m\n";
+print "\t\t\033[1m\033[47m\033[34m", "-------------------------------------------------------------------------------\033[0m\n";
+print "\t\t", "\033[1m\033[44m\033[97m\t", "\t", "Index", "\t", "Aktueller Summand", "\t", "Aktuelle Summe", "\t ", "\t       \033[0m\n";
+print "\t\t\033[1m\033[47m\033[30m", "-------------------------------------------------------------------------------\033[0m\n";
+
+// Durchführung der Berechnung und Ausgabe der Ergebnisse
+while (current_sum < number_to_sqrt) {
+    current_sum = current_sum + current_addend; // Addiere den aktuellen Summanden zur Summe
+    term_count = term_count + 1;                // Erhöhe den Zähler der Terme
+
+    // Ausgabe jedes Schritts
+    print "\t\t\033[1;5;33;42m\t\t  ", term_count, "\t\t", current_addend, "\t\t\t", current_sum, "\t\t       \033[0m";
+    if (current_sum + current_addend <= number_to_sqrt) {
+        print "\n\t\t\033[47m\033[37m", "-------------------------------------------------------------------------------", "\033[0m\n"; // Trennlinie zwischen den Schritten
+    }
+    current_addend = current_addend + 2;        // Der nächste ungerade Summand
+}
+
+// Zusammenfassung und Fußzeile der Tabelle
+print "\n\t\t\033[1m\033[47m\033[30m", "-------------------------------------------------------------------------------\033[0m\n";
+print "\t\t\033[1m\033[44m\033[37m", "Die ganzzahlige Näherung der Quadratwurzel von ", number_to_sqrt, " ist ", term_count, "\t\t\t       \033[0m\n";
+
+
+
+
+
+
+
+
+
+
+
+
+x_int: integer = 5;
+
+intarr: array [x_int] string = {"1","2","3","4","5"};
+
+print "\n", intarr[3];
 

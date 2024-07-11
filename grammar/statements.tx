@@ -16,8 +16,8 @@ Statements:
     // Loop_Control_Statements/Repetition Statements/Iteration statements für ,
     // while, for-loop später https://www.ibm.com/docs/en/zos/2.4.0?topic=statements-iteration
     // Jump_statements
+    | Function_calls=Function_calls
 ;
-
 
 Decision_Making_Control_Statements:
     If_else_statement=If_else_statement | Simple_if_statement=Simple_if_statement
@@ -77,7 +77,8 @@ else_body_curly_braces:
 
 Loop_Control_Statements:
     While_Loop_curly_braces=While_Loop_curly_braces |
-    While_Loop_single_line=While_Loop_single_line
+    While_Loop_single_line=While_Loop_single_line |
+    For_Loop_curly_braces=For_Loop_curly_braces
 
 ;
 
@@ -92,6 +93,18 @@ While_Loop_curly_braces:
     body*=Declarations_or_Assignment
     '}'
 ;
+
+For_Loop_curly_braces:
+    'for' '('
+    (variable_declaration_with_single_value_initialization=variable_declaration_with_single_value_initialization
+    | single_value_assignment=single_value_assignment)
+     condition=Condition ';' iteration=iteration ')'
+    '{'
+    body*=Declarations_or_Assignment
+    '}'
+;
+
+
 
 
 
@@ -154,3 +167,12 @@ Jump_statements:
 
 
 
+
+
+
+Function_calls:
+    !KEYWORD function_name=ID '('
+    value=Literal
+     ')'
+     ';'
+;

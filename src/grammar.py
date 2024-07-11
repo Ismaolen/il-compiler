@@ -100,7 +100,7 @@ class Parser:
         # Ignorieren von nicht gesetzten Einträgen für bessere Sichtbarkeit in AST
         if (key in {'expression', 'int_value', 'boolean_value', 'char_value',
                         'str_value', 'variable', 'value',
-                    'condition', 'variable_index', 'integer_index'}
+                    'condition', 'variable_index', 'integer_index', 'Jump_statements'}
                     and value in {None}):
 
                 # Es besteht das Problem, dass Werte,
@@ -113,7 +113,8 @@ class Parser:
                 return True
 
         if (key in {'Less_than', 'Greater_than', 'Less_than_or_equal_to',
-                    'Greater_than_or_equal_to', 'Equal_to', 'Not_equal_to', 'logical'} and value is ""):
+                    'Greater_than_or_equal_to', 'Equal_to', 'Not_equal_to',
+                    'logical', 'decrement', 'increment'} and value is ""):
             return True
 
         if (key in {'variable_declaration_with_single_value_initialization',
@@ -134,7 +135,12 @@ class Parser:
                     'Loop_Control_Statements',
                     'Decision_Making_Control_Statements',
                     'While_Loop_single_line',
-                    'While_Loop_curly_braces'}
+                    'While_Loop_curly_braces',
+                    'For_Loop_curly_braces', 'iteration',
+                    'array_declaration_without_initialization_extern',
+                    'variable_declaration_without_initialization_extern',
+                    'externDeclaration',
+                    'variable_declaration_with_function_call', 'Function_calls'}
                 and value is None):
             # Es besteht das Problem, dass Werte,
             # die mit 0 initialisiert wurden, auch wieder gelöscht
@@ -143,7 +149,8 @@ class Parser:
 
         # Ignorieren von Listen, die nicht gesetzt sind, für eine bessere Sichtbarkeit
         # in den AST not value, um zu prüfen, ob die übergebene Liste leer ist.
-        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments', 'PrintStatements', 'operator'} and not value:
+        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments', 'PrintStatements', 'operator'
+                   , 'array_declaration_without_initialization_extern', 'variable_declaration_without_initialization_extern'} and not value:
             # print(value)
             # print(key)
             return True

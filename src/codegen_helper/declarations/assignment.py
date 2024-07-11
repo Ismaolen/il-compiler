@@ -11,13 +11,16 @@ def process_single_value_assignment(self, assignment):
     self.single_value_assignment(value, variable)
 
 def process_array_assignment_with_arithmetic_operations(self, assignment):
+    self.assembly_code.append(f'    # Process array assignment with arithmetic operations \n')
     expression = assignment['expression']
     self.evaluate_expression(expression)
 
     if "integer_index" in assignment:
+        self.assembly_code.append(f'    # assignment\n')
         self.assembly_code.append(f'    mov r11, [{assignment["array"]} + {assignment["integer_index"]} * 8]\n')
         self.assembly_code.append(f'    mov [r11], rax\n')
     else:
+        self.assembly_code.append(f'    # assignment\n')
         self.assembly_code.append(f'    mov rdx, [{assignment["variable_index"]}]\n')
         self.assembly_code.append(f'    mov r11, [{assignment["array"]} + rdx * 8]\n')
         self.assembly_code.append(f'    mov [r11], rax\n')
@@ -38,7 +41,8 @@ def process_array_assignment_with_arithmetic_operations(self, assignment):
 def array_single_value_assignment(self, assignment):
     print(assignment)
     array_name = assignment['array']
-    array_type = self.get_array_type(assignment['array'])
+    array_type = self.get_array_type(array_name)
+    value = assignment['value']
 
     self.assembly_code.append(f'    # Array_Single_Value_Assignment\n')
     self.assembly_code.append(f'    # Array_name= {assignment["array"]}, Array_type={array_type}, ')
@@ -46,27 +50,26 @@ def array_single_value_assignment(self, assignment):
 
     if array_type == '.integer_space_array':
         if "integer_index" in assignment:
-            self.assembly_code.append(f'Index= {assignment["index"]}, Value= {assignment["value"]}\n')
+            self.assembly_code.append(f'\t# Index= {assignment["integer_index"]}, Value= {assignment["value"]}\n')
             self.assembly_code.append(f'    lea r11, [{assignment["array"]} + {assignment["integer_index"]} * 8]\n')
         else:
-            self.assembly_code.append(f'Variable_index= {assignment["variable_index"]}, Value= {assignment["value"]}\n')
+            self.assembly_code.append(f'\t# Variable_index= {assignment["variable_index"]}, Value= {assignment["value"]}\n')
             self.assembly_code.append(f'    mov rdx, [{assignment["variable_index"]}]\n')
             self.assembly_code.append(f'    lea r11, [{assignment["array"]} + rdx * 8]\n')
             # self.assembly_code.append(f'    lea r11, [rcx]\n')
 
     else:
         if "integer_index" in assignment:
-            self.assembly_code.append(f'Index= {assignment["index"]}, Value= {assignment["value"]}\n')
+            self.assembly_code.append(f'\t# Index= {assignment["index"]}, Value= {assignment["value"]}\n')
             self.assembly_code.append(f'    mov r11, [{array_name} + {assignment["integer_index"]} * 8]\n')
             # self.assembly_code.append(f'    mov [r11], rax\n')
         else:
-            self.assembly_code.append(f'Variable_index= {assignment["variable_index"]}, Value= {assignment["value"]}\n')
+            self.assembly_code.append(f'\t# Variable_index= {assignment["variable_index"]}, Value= {assignment["value"]}\n')
             self.assembly_code.append(f'    mov rdx, [{assignment["variable_index"]}]\n')
             self.assembly_code.append(f'    mov r11, [{array_name} + rdx * 8]\n')
             # self.assembly_code.append(f'    mov [r11], rax\n')
 
 
-    value = assignment['value']
 
     if 'int_value' in value:
         self.assembly_code.append(f'    mov rax, {value["int_value"]}\n')

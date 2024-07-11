@@ -12,25 +12,31 @@ from src.codegen_helper.statements.prints import *
 from src.codegen_helper.declarations.declarations import *
 from src.codegen_helper.declarations.assignment import *
 from src.codegen_helper.statements.if_else import *
-from src.codegen_helper.statements.while_sm import *
-
+from src.codegen_helper.statements.while_loop import *
+from src.codegen_helper.statements.for_loop import *
+from src.codegen_helper.statements.func_calls import *
 class CodeGenerator:
 
 
     def __init__(self):
 
-        self.while_end_labels = []
+
         self.ast = None
         self.assembly_code = []
+        self.extern_functions = []
+
+
         self.asciz_variables = []
         self.quad_variables = []
         self.byte_variables = []
         self.space_variables = []
         self.variables = []
 
+
         self.print_function_counter = 0
         self.if_statement_counter = 0
-        self.while_loop_statement_counter = 0
+        self.loop_statement_counter = 0
+        self.loop_end_labels = []
 
     # def handel_function_calls(self, function_name):
     # Fügt Funktionen zum aktuellen Kontext hinzu
@@ -41,8 +47,6 @@ class CodeGenerator:
         self.assembly_code.append('\n.intel_syntax noprefix\n')
         self.assembly_code.append('.section .text\n')
         self.assembly_code.append('.globl _start\n')
-        self.assembly_code.append('.extern printf\n')
-        self.assembly_code.append('.extern exit\n')
         self.add_print_functions('integer', 'buffer')
         self.add_print_functions('boolean', 'buffer')
         self.add_print_functions('string', 'str_buffer')
@@ -57,14 +61,14 @@ class CodeGenerator:
         self.assembly_code.append('    call exit\n')
         self.assembly_code.append('    ret\n')
         self.declare_variables()
+        self.add_extern_functions()
         return ''.join(self.assembly_code)
 
-    # def append_calls(self):
-    # Funktionen, die im Hauptprogramm aufgerufen werden
-    # main_calls = '\n'.join(f'    call {name}' for name in self.function_calls[0])
-    # self.assembly_code.append(main_calls)
-
-
+    def add_extern_functions(self):
+        self.extern_functions.append('.extern printf\n')
+        self.extern_functions.append('.extern exit\n')
+        for index, function in enumerate(self.extern_functions):
+            self.assembly_code.insert(0 + index, function)
 
 
     def save_assembly_code(self, code, output_file):
@@ -119,3 +123,9 @@ class CodeGenerator:
     process_statement_condition = process_statement_condition
     array_single_value_assignment = array_single_value_assignment
     single_value_assignment = single_value_assignment
+    process_for_loop_curly_braces = process_for_loop_curly_braces
+    handel_iteration = handel_iteration
+    handel_declaration_extern_functions = handel_declaration_extern_functions
+    variable_declaration_with_function_call = variable_declaration_with_function_call
+    process_function_calls = process_function_calls
+
