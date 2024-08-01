@@ -5,8 +5,8 @@ def process_for_loop_curly_braces(self, for_ast):
 
     for_start_id:
         condition
-            true:   springe zur for_body_id
-            false:  springe zur for_end_id
+            true:   springe zu for_body_id
+            false:  springe zu for_end_id
     for_body_id:
         statements
         i++

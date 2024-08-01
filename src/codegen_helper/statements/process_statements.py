@@ -23,10 +23,10 @@ def process_statements(self, statements):
                 elif 'variable_declaration_with_function_call' in declaration:
                     self.variable_declaration_with_function_call(declaration['variable_declaration_with_function_call'])
 
-        if 'PrintStatements' in item:
+        elif 'PrintStatements' in item:
             for print_statement in item['PrintStatements']:
                 self.process_print_statement(print_statement['values'])
-        if 'Statements' in item:
+        elif 'Statements' in item:
             for statement in item['Statements']:
                 if 'Decision_Making_Control_Statements' in statement:
                     if 'Simple_if_statement' in statement['Decision_Making_Control_Statements']:
@@ -55,7 +55,7 @@ def process_statements(self, statements):
                 elif 'Function_calls' in statement:
                     self.process_function_calls(statement['Function_calls'])
 
-        if 'Assignments' in item:
+        elif 'Assignments' in item:
             for assignment in item['Assignments']:
                 if 'single_value_assignment' in assignment:
                     self.process_single_value_assignment(assignment['single_value_assignment'])
@@ -67,3 +67,7 @@ def process_statements(self, statements):
                 elif 'array_single_value_assignment' in assignment:
                     self.array_single_value_assignment(
                         assignment['array_single_value_assignment'])
+
+        elif 'Function' in item:
+            for function in item['Function']:
+                self.functions.extend(self.process_function(function))

@@ -15,6 +15,7 @@ from src.codegen_helper.statements.if_else import *
 from src.codegen_helper.statements.while_loop import *
 from src.codegen_helper.statements.for_loop import *
 from src.codegen_helper.statements.func_calls import *
+from src.codegen_helper.functions.procsess_function import *
 class CodeGenerator:
 
 
@@ -24,6 +25,7 @@ class CodeGenerator:
         self.ast = None
         self.assembly_code = []
         self.extern_functions = []
+        self.functions = []
 
 
         self.asciz_variables = []
@@ -46,11 +48,12 @@ class CodeGenerator:
     def generate_code(self):
         self.assembly_code.append('\n.intel_syntax noprefix\n')
         self.assembly_code.append('.section .text\n')
-        self.assembly_code.append('.globl _start\n')
+
         self.add_print_functions('integer', 'buffer')
         self.add_print_functions('boolean', 'buffer')
         self.add_print_functions('string', 'str_buffer')
 
+        self.assembly_code.append('\n.globl _start\n')
         self.assembly_code.append('_start:')
         self.add_pushs()
         self.process_statements(self.ast['Model'])
@@ -62,6 +65,7 @@ class CodeGenerator:
         self.assembly_code.append('    ret\n')
         self.declare_variables()
         self.add_extern_functions()
+        self.add_functions()
         return ''.join(self.assembly_code)
 
     def add_extern_functions(self):
@@ -70,6 +74,10 @@ class CodeGenerator:
         for index, function in enumerate(self.extern_functions):
             self.assembly_code.insert(0 + index, function)
 
+    def add_functions(self):
+        start_index = self.assembly_code.index("\n.globl _start\n")
+        for index, function in enumerate(self.functions):
+            self.assembly_code.insert(start_index + index, function)
 
     def save_assembly_code(self, code, output_file):
         # Open the output file in write mode.
@@ -128,4 +136,6 @@ class CodeGenerator:
     handel_declaration_extern_functions = handel_declaration_extern_functions
     variable_declaration_with_function_call = variable_declaration_with_function_call
     process_function_calls = process_function_calls
+    process_function = process_function
+    process_print_f = process_print_f
 

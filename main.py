@@ -12,7 +12,8 @@ def main():
     # Path details
     grammar_path = 'grammar/bminor.tx'
     # source_code_path = 'examples/example.bminor'
-    source_code_path = 'examples/tests/2_while_tests.bminor'
+    # source_code_path = 'examples/tests/2_while_tests.bminor'
+    source_code_path = 'examples/tests/functions_tests.bminor'
     ast_output_path = 'data/json_asts/ast.json'
     # sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
     assembly_output_path = 'data/assembly/output.s'
@@ -44,9 +45,9 @@ def main():
     code_generator.save_assembly_code(assembly_code, assembly_output_path)
 
     # Log the generated assembly code to console for review
-    print_status("Generated Assembly Code:\n", True)
-    print_status(f"\n{assembly_code}", True)
-    print_status("Compilation completed. The assembly code has been saved.", True)
+    #print_status("Generated Assembly Code:\n", True)
+    # print_status(f"\n{assembly_code}", True)
+    #print_status("Compilation completed. The assembly code has been saved.", True)
 
     # Build and run the assembly code
     # print("Current directory:", os.getcwd())

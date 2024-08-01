@@ -1,6 +1,8 @@
 
 def process_function_calls(self, function_ast):
     function_name = function_ast['function_name']
+    self.assembly_code.append(f'    call {function_name}\n')
+    return
     value = function_ast['value']
     if function_name == 'putchar' and 'char_value' in value:
 

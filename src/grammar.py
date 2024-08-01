@@ -100,7 +100,10 @@ class Parser:
         # Ignorieren von nicht gesetzten Einträgen für bessere Sichtbarkeit in AST
         if (key in {'expression', 'int_value', 'boolean_value', 'char_value',
                         'str_value', 'variable', 'value',
-                    'condition', 'variable_index', 'integer_index', 'Jump_statements'}
+                    'condition', 'variable_index', 'integer_index', 'Jump_statements',
+                    'Return',
+                    'array_parameter'
+                    }
                     and value in {None}):
 
                 # Es besteht das Problem, dass Werte,
@@ -140,7 +143,9 @@ class Parser:
                     'array_declaration_without_initialization_extern',
                     'variable_declaration_without_initialization_extern',
                     'externDeclaration',
-                    'variable_declaration_with_function_call', 'Function_calls'}
+                    'variable_declaration_with_function_call',
+                    'Function_calls',
+                    'variable_assignment_with_function_call'}
                 and value is None):
             # Es besteht das Problem, dass Werte,
             # die mit 0 initialisiert wurden, auch wieder gelöscht
@@ -150,7 +155,8 @@ class Parser:
         # Ignorieren von Listen, die nicht gesetzt sind, für eine bessere Sichtbarkeit
         # in den AST not value, um zu prüfen, ob die übergebene Liste leer ist.
         if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments', 'PrintStatements', 'operator'
-                   , 'array_declaration_without_initialization_extern', 'variable_declaration_without_initialization_extern'} and not value:
+                   , 'array_declaration_without_initialization_extern',
+                   'variable_declaration_without_initialization_extern', 'Function', 'Parameters'} and not value:
             # print(value)
             # print(key)
             return True
