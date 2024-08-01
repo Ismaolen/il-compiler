@@ -1,6 +1,14 @@
 
 
-
+PrimaryExpression:
+    value=IndexedAccess
+    | value=Literal
+    | '(' condition=Condition ')'
+    | logical='!' '(' condition=Condition ')'
+    // | logical='!' value=Literal !(boolean_variable)
+    | logical='-' '(' condition=Condition ')'
+    // | logical='-' value=Literal
+;
 
 /*
 Condition:

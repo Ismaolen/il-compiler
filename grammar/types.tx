@@ -95,3 +95,8 @@ Print_Literal:
 
 
 
+Function_calls:
+    function_name=ID '('
+    (Parameters+=Literal[','])?
+     ')'
+;

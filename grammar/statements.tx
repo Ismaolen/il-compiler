@@ -9,6 +9,7 @@ import conditions
 // https://www.ibm.com/docs/en/zos/2.4.0?topic=reference-statements
 // https://www.simplilearn.com/tutorials/c-tutorial/conditional-control-statements-in-c
 Statements:
+
     Decision_Making_Control_Statements=Decision_Making_Control_Statements |
     Loop_Control_Statements=Loop_Control_Statements |
     Jump_statements=Jump_statements
@@ -16,7 +17,8 @@ Statements:
     // Loop_Control_Statements/Repetition Statements/Iteration statements für ,
     // while, for-loop später https://www.ibm.com/docs/en/zos/2.4.0?topic=statements-iteration
     // Jump_statements
-    | Function_calls=Function_calls
+    | Return=Return
+    | Function_calls=Function_calls ';'
 ;
 
 Decision_Making_Control_Statements:
@@ -166,13 +168,13 @@ Jump_statements:
 */
 
 
-
-
-
-
-Function_calls:
-    !KEYWORD function_name=ID '('
-    value=Literal
-     ')'
-     ';'
+Return:
+    'return'
+    (Function_calls=Function_calls | value=Literal | '(' expression=AddExpr ')')
+    ';'
 ;
+
+
+
+
+

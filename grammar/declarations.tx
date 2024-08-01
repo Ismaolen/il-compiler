@@ -13,7 +13,7 @@ Declarations:
     variable_declaration_with_arithmetic_operations=variable_declaration_with_arithmetic_operations |
     array_declaration_without_initialization=array_declaration_without_initialization |
     array_declaration_with_initialization=array_declaration_with_initialization |
-    iteration=iteration |
+    iteration=iteration ';' |
     externDeclaration=externDeclaration |
     variable_declaration_with_function_call=variable_declaration_with_function_call
 ;
@@ -67,7 +67,7 @@ variable_declaration_with_single_value_initialization:
 /////////////////////////   y: integer = clock(); /////////////////////////////////////
 variable_declaration_with_function_call:
     !KEYWORD name=ID ':' type=Type '='
-     function_name=ID '(' (value=Literal)? ')'
+     Function_calls=Function_calls
     ';'
 ;
 ////////////////////////////////////////////////////////////////////////////////////
@@ -113,7 +113,6 @@ Default_values:
 //  values+=Literal[',']  repräsentiert eine Liste von Literale die sich innerhalb {...} befinden.
 array_declaration_with_initialization:
     !KEYWORD name=ID ':' art='array' '[' (integer_index=zero_or_int | variable_index=variable_or_none) ']'  type=Type '=' '{' values+=Literal[',']  '}' ';'
-
 ;
 ///////////////////////////////////////////////////////////////////////////////////
 
@@ -145,7 +144,7 @@ variable_declaration_with_arithmetic_operations:
 
 
 iteration:
-    name=ID (increment="++" | decrement="--") (';')?
+    name=ID (increment="++" | decrement="--")
 ;
 
 

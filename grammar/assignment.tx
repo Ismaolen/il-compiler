@@ -5,8 +5,10 @@ import expressions
 Assignment:
     single_value_assignment=single_value_assignment |
     assignment_with_arithmetic_operations=assignment_with_arithmetic_operations |
+    variable_assignment_with_function_call=variable_assignment_with_function_call |
     array_single_value_assignment=array_single_value_assignment |
     array_assignment_with_arithmetic_operations=array_assignment_with_arithmetic_operations
+
 
 ;
 
@@ -26,6 +28,19 @@ assignment_with_arithmetic_operations:
     !KEYWORD variable=ID '=' expression=AddExpr ';'
 ;
 ///////////////////////////////////////////////////////////////////////////////////
+
+variable_assignment_with_function_call:
+    !KEYWORD variable=ID '='
+     Function_calls=Function_calls
+    ';'
+;
+
+
+
+
+
+
+
 
 array_single_value_assignment:
  !KEYWORD array=variable_or_none '[' (integer_index=zero_or_int | variable_index=variable_or_none) ']' '=' value=Literal ';'
