@@ -7,6 +7,9 @@ import declarations
 import statements
 import assignment
 import print_statement
+import functions
+
+
 Model:
      // declarations*=Declarations |
     Model*=Models
@@ -24,7 +27,8 @@ Models:
     Statements+=Statements |
     Declarations+=Declarations |
     Assignments+=Assignment |
-    PrintStatements+=PrintStatement
+    PrintStatements+=PrintStatement |
+    Function+=Function
 
 
 
@@ -36,3 +40,14 @@ Models:
     // "declarations+=Declarations", also null oder mehr.
 ;
 ////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+

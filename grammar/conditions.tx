@@ -4,6 +4,8 @@ import declarations
 import assignment
 
 
+
+
 Condition:
     OrExpression;
 
@@ -30,8 +32,13 @@ PrimaryExpression:
     | value=Literal
     | '(' condition=Condition ')'
     | logical='!' '(' condition=Condition ')'
-    // | logical='!' value=Literal !(boolean_variable)
     | logical='-' '(' condition=Condition ')'
-    // | logical='-' value=Literal
 ;
+
+
+
+
+
+
+
 

@@ -1,3 +1,7 @@
+
+
+
+
 def declare_variables(self):
     self.assembly_code.append('\n\n.section .data\n\n')
     self.assembly_code.append('\tbuffer: .asciz "%d"\n')
@@ -120,3 +124,25 @@ def process_array_declaration_without_initialization(self, decl):
         self.space_variables.append(f'{name}: .space {decl["integer_index"]}')
     elif decl['type'] == 'string':
         self.space_variables.append(f'# .string_space_array\n\t{name}: .space {decl["integer_index"] * 4}')
+
+
+
+
+def handel_declaration_extern_functions(self, extern_ast):
+    function_name = extern_ast['function_name']
+    self.extern_functions.append(f'.extern {function_name}\n')
+
+
+def variable_declaration_with_function_call(self, decl):
+    variabelen_name = decl['name']
+
+
+    type = decl['type']
+    self.quad_variables.append(f'{variabelen_name}: .quad 0')  # Reserviere Speicherplatz für die Variable
+    function_name = decl['function_name']
+
+    self.assembly_code.append(f'\n\tcall {function_name}\n')
+    self.assembly_code.append(f'\tmov [{variabelen_name}], rax\n')
+
+
+    pass

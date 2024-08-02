@@ -1,3 +1,4 @@
+
 def process_print_statement(self, values):
     self.print_function_counter += 1
     for index, value in enumerate(values):

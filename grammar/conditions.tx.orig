@@ -1,0 +1,55 @@
+import types
+import expressions
+import declarations
+import assignment
+
+
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> merge
+Condition:
+    OrExpression;
+
+OrExpression:
+    left=AndExpression (operator='||' left=AndExpression)*;
+
+AndExpression:
+    left=EqualityExpression (operator='&&' left=EqualityExpression)*;
+
+EqualityExpression:
+    left=RelationalExpression (operator=EqualityOperator left=RelationalExpression)*;
+
+RelationalExpression:
+    left=AdditiveExpression (operator=RelationalOperator left=AdditiveExpression)*;
+
+AdditiveExpression:
+    left=MultiplicativeExpression (operator=AddOp left=MultiplicativeExpression)*;
+
+MultiplicativeExpression:
+    left=PrimaryExpression (operator=MulOp left=PrimaryExpression)*;
+
+PrimaryExpression:
+    value=IndexedAccess
+    | value=Literal
+    | '(' condition=Condition ')'
+    | logical='!' '(' condition=Condition ')'
+<<<<<<< HEAD
+    // | logical='!' value=Literal !(boolean_variable)
+    | logical='-' '(' condition=Condition ')'
+    // | logical='-' value=Literal
+;
+
+=======
+    | logical='-' '(' condition=Condition ')'
+;
+
+
+
+
+
+
+
+
+>>>>>>> merge

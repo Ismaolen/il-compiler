@@ -124,3 +124,4 @@ def traverse(node):
 # Beispiel zur Nutzung der verbesserten Funktion
 # structured_data = traverse(ast)
 # print(structured_data)
+

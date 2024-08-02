@@ -44,10 +44,9 @@ class Parser:
         print_status(f'Successfully loaded source code from filename: {source_code_file}', True)
 
         # Parse the source text into an AST using the loaded metamodel.
-        #print(source_text)
+        # print(source_text)
         # self.ast = self.metamodel.model_from_str(source_text)  # , debug=False)
         self.ast = self.metamodel.model_from_str(source_text, debug=False)
-        textx.export.model_export(self.ast, 'data/ast_dot_files/parse_tree.dot')
 
         print_status("Parsing completed.", True)
 
@@ -89,7 +88,7 @@ class Parser:
             return result
         else:
             # Return the node as is if it's a basic type (int, str, float, bool) or convert to string if not
-            #print(node)
+            # print(node)
             # return node
             if node is None:
                 return "None"
@@ -101,11 +100,15 @@ class Parser:
         # Ignorieren von nicht gesetzten Einträgen für bessere Sichtbarkeit in AST
         if (key in {'expression', 'int_value', 'boolean_value', 'char_value',
                         'str_value', 'variable', 'value',
-                    'condition', 'variable_index', 'integer_index'}
-                and value in {None}):
-            # Es besteht das Problem, dass Werte,
-            # die mit 0 initialisiert wurden, auch wieder gelöscht
-            # werden, was sich später als nachteilig erweisen kann.
+                    'condition', 'variable_index', 'integer_index', 'Jump_statements',
+                    'Return',
+                    'array_parameter'
+                    }
+                    and value in {None}):
+
+                # Es besteht das Problem, dass Werte,
+                # die mit 0 initialisiert wurden, auch wieder gelöscht
+                # werden, was sich später als nachteilig erweisen kann.
             return True
 
         if isinstance(key, dict):
@@ -113,7 +116,8 @@ class Parser:
                 return True
 
         if (key in {'Less_than', 'Greater_than', 'Less_than_or_equal_to',
-                    'Greater_than_or_equal_to', 'Equal_to', 'Not_equal_to', 'logical'} and value is ""):
+                    'Greater_than_or_equal_to', 'Equal_to', 'Not_equal_to',
+                    'logical', 'decrement', 'increment'} and value is ""):
             return True
 
         if (key in {'variable_declaration_with_single_value_initialization',
@@ -129,14 +133,19 @@ class Parser:
                     'if_body_curly_braces',
                     'else_body_curly_braces',
                     'else_body_single_line',
-                    'else_body_single_line',
                     'array_assignment_with_arithmetic_operations',
                     'array_single_value_assignment',
                     'Loop_Control_Statements',
                     'Decision_Making_Control_Statements',
                     'While_Loop_single_line',
                     'While_Loop_curly_braces',
-                    'Jump_statements'}
+                    'For_Loop_curly_braces', 'iteration',
+                    'array_declaration_without_initialization_extern',
+                    'variable_declaration_without_initialization_extern',
+                    'externDeclaration',
+                    'variable_declaration_with_function_call',
+                    'Function_calls',
+                    'variable_assignment_with_function_call'}
                 and value is None):
             # Es besteht das Problem, dass Werte,
             # die mit 0 initialisiert wurden, auch wieder gelöscht
@@ -145,7 +154,9 @@ class Parser:
 
         # Ignorieren von Listen, die nicht gesetzt sind, für eine bessere Sichtbarkeit
         # in den AST not value, um zu prüfen, ob die übergebene Liste leer ist.
-        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments', 'PrintStatements', 'operator'} and not value:
+        if key in {'Statements', 'Declarations', 'rights', 'ops', 'Assignments', 'PrintStatements', 'operator'
+                   , 'array_declaration_without_initialization_extern',
+                   'variable_declaration_without_initialization_extern', 'Function', 'Parameters'} and not value:
             # print(value)
             # print(key)
             return True

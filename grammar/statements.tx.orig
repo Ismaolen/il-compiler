@@ -1,0 +1,262 @@
+import types
+import expressions
+import declarations
+import assignment
+import print_statement
+import conditions
+
+
+// https://www.ibm.com/docs/en/zos/2.4.0?topic=reference-statements
+// https://www.simplilearn.com/tutorials/c-tutorial/conditional-control-statements-in-c
+Statements:
+<<<<<<< HEAD
+=======
+
+>>>>>>> merge
+    Decision_Making_Control_Statements=Decision_Making_Control_Statements |
+    Loop_Control_Statements=Loop_Control_Statements |
+    Jump_statements=Jump_statements
+    // Conditional_Control_Statements
+    // Loop_Control_Statements/Repetition Statements/Iteration statements für ,
+    // while, for-loop später https://www.ibm.com/docs/en/zos/2.4.0?topic=statements-iteration
+    // Jump_statements
+    | Return=Return
+    | Function_calls=Function_calls ';'
+;
+
+Decision_Making_Control_Statements:
+    If_else_statement=If_else_statement | Simple_if_statement=Simple_if_statement
+<<<<<<< HEAD
+=======
+
+    // Nested_if-else_statements
+    // else_if_ladder_statements
+>>>>>>> merge
+;
+
+
+
+// TODO: https://stackoverflow.com/questions/54205626/how-would-you-parse-a-standard-if-else-if-else-statement-with-rply
+// TODO: https://stackoverflow.com/questions/9283288/parsing-if-else-if-statement-algorithm
+<<<<<<< HEAD
+////////////////////////////////////////////////////////////////////////////
+
+Simple_if_statement:
+    if_body_single_line=if_body_single_line | if_body_curly_braces=if_body_curly_braces
+=======
+///////////////////////////// Simple_if_statement ///////////////////////////////////////////////
+//if( 10 < 20 )
+//	{
+//		print "hi";
+//	}
+Simple_if_statement:
+    if_body_single_line=if_body_single_line | if_body_curly_braces=if_body_curly_braces
+;
+
+
+
+///////////////////////////// Simple_if_statement ///////////////////////////////////////////////
+If_else_statement:
+    (if_body_single_line=if_body_single_line | if_body_curly_braces=if_body_curly_braces)
+    (else_body_single_line=else_body_single_line | else_body_curly_braces=else_body_curly_braces)
+;
+
+if_body_single_line:
+    'if' '('  condition=Condition ')'
+            body=Declarations_or_Assignment_single_line
+;
+
+else_body_single_line:
+   'else'
+        body=Declarations_or_Assignment_single_line
+;
+
+
+if_body_curly_braces:
+    'if' '('  condition=Condition ')'
+    '{'
+            body+=Declarations_or_Assignment
+    '}'
+;
+
+else_body_curly_braces:
+   'else'
+   '{'
+        body+=Declarations_or_Assignment
+   '}'
+;
+
+
+
+
+Loop_Control_Statements:
+    While_Loop_curly_braces=While_Loop_curly_braces |
+    While_Loop_single_line=While_Loop_single_line |
+    For_Loop_curly_braces=For_Loop_curly_braces
+
+;
+
+While_Loop_single_line:
+    'while' '(' condition=Condition ')'
+    body=Declarations_or_Assignment_single_line
+;
+
+While_Loop_curly_braces:
+    'while' '(' condition=Condition ')'
+    '{'
+    body*=Declarations_or_Assignment
+    '}'
+;
+
+For_Loop_curly_braces:
+    'for' '('
+    (variable_declaration_with_single_value_initialization=variable_declaration_with_single_value_initialization
+    | single_value_assignment=single_value_assignment)
+     condition=Condition ';' iteration=iteration ')'
+    '{'
+    body*=Declarations_or_Assignment
+    '}'
+;
+
+
+
+
+
+Jump_statements:
+    break_statement=break_statement
+    // continue_statement
+    // return_statement
+;
+break_statement:
+    'break' ';'
+;
+
+
+
+
+
+
+Declarations_or_Assignment:
+    Declarations+=Declarations |
+    Assignments+=Assignment |
+    PrintStatements+=PrintStatement |
+    Statements+=Statements
+;
+
+
+Declarations_or_Assignment_single_line:
+    Declarations=Declarations |
+    Assignments=Assignment |
+    PrintStatements=PrintStatement |
+    Statements=Statements
+
+;
+
+
+
+
+
+
+
+
+
+/*
+Conditional_Control_Statements:
+    Swtich_Statments
+>>>>>>> merge
+;
+
+////////////////////////////////////////////////////////////////////////////
+If_else_statement:
+    (if_body_single_line=if_body_single_line | if_body_curly_braces=if_body_curly_braces)
+    (else_body_single_line=else_body_single_line | else_body_curly_braces=else_body_curly_braces)
+;
+
+if_body_single_line:
+    'if' '('  condition=Condition ')'
+            body=Declarations_or_Assignment_single_line
+;
+
+else_body_single_line:
+   'else'
+        body=Declarations_or_Assignment_single_line
+;
+
+
+if_body_curly_braces:
+    'if' '('  condition=Condition ')'
+    '{'
+            body+=Declarations_or_Assignment
+    '}'
+;
+
+else_body_curly_braces:
+   'else'
+   '{'
+        body+=Declarations_or_Assignment
+   '}'
+;
+
+////////////////////////////////////////////////////////////////////////////
+
+Loop_Control_Statements:
+    While_Loop_curly_braces=While_Loop_curly_braces |
+    While_Loop_single_line=While_Loop_single_line
+
+;
+
+While_Loop_single_line:
+    'while' '(' condition=Condition ')'
+    body=Declarations_or_Assignment_single_line
+;
+
+<<<<<<< HEAD
+While_Loop_curly_braces:
+    'while' '(' condition=Condition ')'
+    '{'
+    body*=Declarations_or_Assignment
+    '}'
+=======
+
+Return:
+    'return'
+    (Function_calls=Function_calls | value=Literal | '(' expression=AddExpr ')')
+    ';'
+>>>>>>> merge
+;
+
+////////////////////////////////////////////////////////////////////////////
+
+Jump_statements:
+    break_statement=break_statement
+    // continue_statement
+    // return_statement
+;
+break_statement:
+    'break' ';'
+;
+
+<<<<<<< HEAD
+////////////////////////////////////////////////////////////////////////////
+
+Declarations_or_Assignment:
+    Declarations+=Declarations |
+    Assignments+=Assignment |
+    PrintStatements+=PrintStatement |
+    Statements+=Statements
+;
+
+
+Declarations_or_Assignment_single_line:
+    Declarations=Declarations |
+    Assignments=Assignment |
+    PrintStatements=PrintStatement |
+    Statements=Statements
+
+;
+
+////////////////////////////////////////////////////////////////////////////
+=======
+
+
+>>>>>>> merge

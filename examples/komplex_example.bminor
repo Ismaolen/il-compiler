@@ -1,0 +1,55 @@
+
+
+
+
+
+// Variable declarations
+x: integer = 40;
+y: integer = 40;
+
+print "Hello";
+
+
+// Array declaration
+a_1_to_5: array [5] integer = {1,2,3,4,5};
+print a_1_to_5[1];
+
+
+months: array [12] string = {"January","February","March"};
+print months[1];
+
+b: array [2] boolean = {true,false};
+print months[2];
+
+
+character: char = 'A';
+print "Variable character have following value:\t", character;
+
+
+f: integer = 60;
+result1: integer = (f * x) / y + 1;
+print "Value of result behind if-statement is:\t", result1;
+
+
+if( y == x )
+{
+j: integer = 100;
+// result1 = j - f;
+print "Value of result in if statement is:\t", result1;
+// result3: integer = result1 * (x / y) - 1 + 2;
+result2: string;
+result2 = "Hello World";
+print "Willkommen bei uns:\t", result2;
+}
+
+
+
+
+
+
+
+
+
+
+
+

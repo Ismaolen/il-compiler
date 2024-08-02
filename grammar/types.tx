@@ -1,7 +1,7 @@
 // types.tx
 
 Type:
-    'integer' | 'boolean' | 'char' | 'string' | 'array'
+    'integer' | 'boolean' | 'char' | 'string' | 'array' | 'void'
 ;
 
 
@@ -18,14 +18,6 @@ zero_or_int:
 /0/ | INT
 ;
 
-//Size:
-//    integer_size=zero_or_int | variable_size=variable_or_none
-//;
-
-//Index:
-//    integer_index=zero_or_int | variable_index=variable_or_none
-//;
-
 IndexedAccess:
  array=variable_or_none '[' (integer_index=zero_or_int | variable_index=variable_or_none) ']'
 ;
@@ -41,6 +33,8 @@ variable_or_none:
 char_or_none:
 CHAR | /''/
 ;
+
+
 
 
 ID:
@@ -99,3 +93,10 @@ Print_Literal:
  int_value=zero_or_int | char_value=char_or_none | str_value=string_or_empty_string | variable=variable_or_none
 ;
 
+
+
+Function_calls:
+    function_name=ID '('
+    (Parameters+=Literal[','])?
+     ')'
+;

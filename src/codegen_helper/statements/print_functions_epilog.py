@@ -1,5 +1,9 @@
+
+
+
+
 def add_print_functions(self, type, buffer):
-    self.assembly_code.append(f'\nprint_{type}:')
+    self.assembly_code.append(f'\nprint_{type}:\n')
     self.assembly_code.append('    push rbp\n')
     self.assembly_code.append('    push rdi\n')
     self.assembly_code.append('    push rax\n')

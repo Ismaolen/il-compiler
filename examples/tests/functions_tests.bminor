@@ -1,0 +1,178 @@
+
+
+
+
+/*
+egyptian: function integer(a: integer, b: integer) =
+{
+    x: integer = 0;
+    while(a > 0) {
+        if(a % 2 == 0) {
+            a = a / 2; // halve a
+            b = b + b; // double b
+        } else {       // a % 2 == 1
+            a = a - 1; // sub one
+            x = x + b; // add one b
+        }
+    }
+    return x;
+}
+*/
+
+print_specific_num: function integer() = {
+    x: integer = 1;
+    y: integer = 5;
+    z: integer = y + x;
+    fy: char = 'f';
+    fd: char = fy;
+    print "Variable char: fy = %c\n", fy;
+    print "Variable char: fd = %c\n", fd;
+    return z;
+}
+print_specific_num1: function integer(z: integer) = {
+
+    print "Variable char: z = %d\n", z;
+}
+
+print_specific_num2: function integer(x: integer, y: integer) = {
+    zz: integer = y * x;
+    return zz;
+}
+
+main: function integer() = {
+    x: integer = 2;
+    y: integer = 9;
+    zz: integer = print_specific_num2(x, y);
+    print "zz = x + y = %d\n", zz;
+    print_specific_num1(zz);
+    print_specific_num();
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+
+
+main: function integer() = {
+    t0: integer = clock();
+    t1: integer = clock();
+    while(t1 - t0 < 1000) {
+        // print t1;
+        putchar('.');
+        t1 = clock();
+    }
+    //print "done";
+    puts("done");
+    return 0;
+}
+
+
+
+
+
+
+main: function integer(argc: integer, argv: array [] string) = {
+    t0: integer = clock();
+    t1: integer = clock();
+    while(t1 - t0 < 1000) {
+        // print t1;
+        putchar('.');
+        t1 = clock();
+    }
+    //print "done";
+    puts("done");
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+// returns a*b without using * operator
+// a, b >= 0
+egyptian: function integer(a: integer, b: integer) =
+{
+    x: integer = 0;
+    while(a > 0) {
+        if(a % 2 == 0) {
+            a = a / 2; // halve a
+            b = b + b; // double b
+        } else {       // a % 2 == 1
+            a = a - 1; // sub one
+            x = x + b; // add one b
+        }
+    }
+    return x;
+}
+
+
+
+
+
+
+
+
+
+tak2: function integer(x: integer, y: integer) = {
+    if (x <= y) {
+        return y;
+    } else {
+        x_new: integer = x - 1;
+        x = tak2(x_new, y);
+
+        y_new: integer = y - 1;
+        y = tak2(y_new, x);
+        return tak2(x, y);
+        return (x + y);
+    }
+}
+
+
+
+
+
+
+
+print "\033[1m\033[34m\n\t\tTest 1: Grundlegende Inkrementierung\n\n\033[0m";
+x1: integer =0;
+
+while (x1 < 50) {
+    if (x1 < 50){
+    print "\033[1m\033[32m\tTest erfolgreich: Gehe aus While raus erst wenn x1==50 ist aktuelle x1-wert:\t", x1, "\n\033[0m";
+    }
+    else {
+    print "\033[1m\033[31m\tTest fehlgeschlagen: Gehe aus While raus erst wenn x1==50 ist aktuelle x1-wert:\t", x1, "\n\033[0m";
+    }
+    x1 = x1 + 1;
+}
+
+
+
+*/
+
+
+
+
+
+
+
+

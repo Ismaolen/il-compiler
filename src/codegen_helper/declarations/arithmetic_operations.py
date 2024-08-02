@@ -1,3 +1,4 @@
+
 def evaluate_expression(self, expr):
     # Verarbeitung des linken Teils des Ausdrucks
     self.evaluate_mul_expr(expr['left'])
@@ -5,14 +6,13 @@ def evaluate_expression(self, expr):
     if 'ops' in expr and 'rights' in expr:
         for op, right in zip(expr['ops'], expr['rights']):
             self.assembly_code.append('    push rax\n')  # Sichert rax auf dem Stack
-            self.evaluate_mul_expr(right)
+            self.evaluate_mul_expr(right, )
             self.assembly_code.append('    mov rcx, rax\n')  # Speichert das Ergebnis von right in rcx
             self.assembly_code.append('    pop rax\n')  # Stellt den ursprünglichen rax-Wert wieder her
             if op == '+':
                 self.assembly_code.append('    add rax, rcx\n')
             elif op == '-':
                 self.assembly_code.append('    sub rax, rcx\n')
-
 def evaluate_mul_expr(self, expr):
     # Verarbeitung des linken Primärs
     self.evaluate_primary(expr['left'])
@@ -64,5 +64,7 @@ def evaluate_primary(self, primary):
                 self.assembly_code.append(f'    mov rax, [r11]\n')
     elif 'expression' in primary:
         self.evaluate_expression(primary['expression'])
+
+
 
 

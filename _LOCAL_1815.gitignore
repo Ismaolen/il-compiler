@@ -1,0 +1,11 @@
+.venv
+.idea
+*.out
+output.s
+#*.json
+data/json_asts/ast.json
+data/json_asts/sem-checked_ast.json
+__pycache__
+grammar/examples
+data/ast_dot_files/hello_meta.dot
+src/grammer_debug.py
