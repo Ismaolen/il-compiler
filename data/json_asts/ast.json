@@ -3,105 +3,33 @@
         {
             "Declarations": [
                 {
-                    "variable_declaration_without_initialization": {
-                        "name": "b",
-                        "type": "boolean"
+                    "externDeclaration": {
+                        "function_name": "clock",
+                        "type": "integer"
                     }
-                }
-            ]
-        },
-        {
-            "Statements": [
+                },
                 {
-                    "Decision_Making_Control_Statements": {
-                        "Simple_if_statement": {
-                            "if_body_curly_braces": {
-                                "condition": {
-                                    "left": [
-                                        {
-                                            "left": [
-                                                {
-                                                    "left": [
-                                                        {
-                                                            "left": [
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "int_value": 10000000000000
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                },
-                                                                {
-                                                                    "left": [
-                                                                        {
-                                                                            "left": [
-                                                                                {
-                                                                                    "value": {
-                                                                                        "int_value": 20
-                                                                                    }
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ],
-                                                            "operator": [
-                                                                ">"
-                                                            ]
-                                                        }
-                                                    ]
-                                                }
-                                            ]
-                                        }
-                                    ]
-                                },
-                                "body": [
-                                    {
-                                        "Declarations": [
-                                            {
-                                                "variable_declaration_with_single_value_initialization": {
-                                                    "name": "j",
-                                                    "type": "integer",
-                                                    "value": {
-                                                        "int_value": 100
-                                                    }
-                                                }
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        "Assignments": [
-                                            {
-                                                "single_value_assignment": {
-                                                    "variable": "b",
-                                                    "value": {
-                                                        "boolean_value": "false"
-                                                    }
-                                                }
-                                            }
-                                        ]
-                                    }
-                                ]
+                    "externDeclaration": {
+                        "function_name": "puts",
+                        "type": "void",
+                        "variable_declaration_without_initialization_extern": [
+                            {
+                                "name": "c",
+                                "type": "char"
                             }
-                        }
+                        ]
                     }
-                }
-            ]
-        },
-        {
-            "Assignments": [
+                },
                 {
-                    "single_value_assignment": {
-                        "variable": "b",
-                        "value": {
-                            "boolean_value": "true"
-                        }
+                    "externDeclaration": {
+                        "function_name": "putchar",
+                        "type": "void",
+                        "variable_declaration_without_initialization_extern": [
+                            {
+                                "name": "s",
+                                "type": "string"
+                            }
+                        ]
                     }
                 }
             ]

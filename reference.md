@@ -149,10 +149,29 @@ the type and print out the proper representation.
 # Functions and Main
 
 ## Functions
-Lastly, the language shall not rely on functions. Thus function declarations and usage are not valid.
-The only builtin statement that could be considered a function is `print`, for printing to the console. 
+Functions are declared in the same way as variables, except giving a type
+of function followed by the return type, arguments, and code:
+```C
+timesTwo: function integer ( x: integer ) = {
+    return x*2;
+}
+```
 
+The return type of a function must be one of the four atomic types,
+or void to indicate no type. Function arguments may be of any type.
+integer, boolean, and char arguments are passed by value, while
+string and array arguments are passed by reference. As in C, arrays
+passed by reference have an indeterminate size, and so the length is typically passed as an extra argument:
 
+```C
+printarray: function void
+( a: array [] integer, size: integer ) = {
+    i: integer;
+    for( i = 0; i < size; i + 1) {
+        print a[i], "\n";
+    }
+}
+```
 
 ## Main 
 Due to the fact, that this language does not support function calls, a `main` function is not supported either. The `.bminor` file itself serves as the main function. Because of that no call parameters can be passed to a bminor program.
