@@ -1,0 +1,2 @@
+// doesn't support floating point
+double: int = 50006.0050;

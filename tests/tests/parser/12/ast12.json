@@ -1,0 +1,24 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "barr",
+                        "art": "array",
+                        "integer_index": 2,
+                        "type": "boolean",
+                        "values": [
+                            {
+                                "boolean_value": "true"
+                            },
+                            {
+                                "boolean_value": "false"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

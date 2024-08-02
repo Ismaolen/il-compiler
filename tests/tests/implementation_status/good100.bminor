@@ -1,0 +1,6 @@
+x: integer = 5;
+str: string = "hello";
+
+intarr: array [x] string = {"1","2","3","4","5"};
+
+intarr[3] = str;

@@ -1,0 +1,122 @@
+
+
+
+//////////////////////////////////////////// Test 1:////////////////////////////////////////////
+print "\nTest 1\n";
+
+// Variable declarations
+x1: integer = 40;
+y1: integer = 40;
+
+f1: integer = 60;
+
+// 80
+result1: integer = y1 + x1;
+// 61
+result2: integer = (f1 * x1) / y1 + 1;
+// 40
+result3: integer = y1 + 1 / ((y1 * x1) / f1);
+
+print "\n\tResult 1 value:\t", result1, "\n";
+print "\tResult 2 value:\t", result2, "\n";
+print "\tResult 3 value:\t", result3, "\n\n";
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+//////////////////////////////////////////// Test 2:////////////////////////////////////////////
+print "\nTest 2\n";
+
+x: integer = 15;
+y: integer = 10;
+z: integer = 3;
+
+
+result_mul: integer = x * y;    // Erwartetes Ergebnis: 150
+print "\tMultiplikationsergebnis: ", result_mul, "\n";
+result_div: integer = x / z;    // Erwartetes Ergebnis: 5
+print "\tDivisionsergebnis: ", result_div, "\n";
+result_mod: integer = y % z;    // Erwartetes Ergebnis: 1
+print "\tModulo-Ergebnis: ", result_mod, "\n";
+
+
+
+complex_expr: integer = (x * y) / (z + 1) + (y % (z + 1));  // Erwartetes Ergebnis: 39
+print "\tcomplex_expr-Ergebnis: ", complex_expr, "\n";
+
+if (result_mul == 150 && result_div == 5 && result_mod == 1 && complex_expr == 39) {
+    print "\tAlle Berechnungen sind korrekt.\n";
+} else {
+    print "\tEinige Berechnungen sind fehlerhaft.\n";
+}
+/*
+Erwartete Ausgabe:
+    Alle Berechnungen sind korrekt.
+*/
+
+
+// Zusätzlicher Test, um die Handhabung von verschachtelten Ausdrücken zu prüfen
+nested_expr: integer = (result_mul / result_div) % (result_mod + 1);  // Erwartetes Ergebnis: 0
+if (nested_expr == 0) {
+    print "\tVerschachtelte Ausdrücke sind auch korrekt.\n";
+} else {
+    print "\tFehler bei verschachtelten Ausdrücken.\n";
+}
+
+/*
+Erwartete Ausgabe:
+Verschachtelte Ausdrücke sind auch korrekt.
+*/
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//////////////////////////////////////////// Test 3:////////////////////////////////////////////
+print "\nTest 3\n";
+x2: integer = 10;
+y2: integer = 15;
+z2: integer = 3;
+
+// Einfache Berechnungen
+result_mul2: integer = x2 * y2;                            // Erwartetes Ergebnis: 150
+print "\tMultiplikationsergebnis: ", result_mul2, "\n";
+
+result_div2: integer = x2 / z2;                            // Erwartetes Ergebnis: 3
+print "\tDivisionsergebnis: ", result_div2, "\n";
+
+result_mod2: integer = y2 % z2;                            // Erwartetes Ergebnis: 0
+print "\tModulo-Ergebnis: ", result_mod2, "\n";
+
+// Komplexer Ausdruck
+complex_expr2: integer = ((x2 * y2) + y2) / z2 + (y2 % (x2 - z2));  // Erwartetes Ergebnis: 56
+print "\tKomplexes Ausdrucksergebnis: ", complex_expr2, "\n";
+
+// Bedingungen
+if (result_mul2 == 150 && result_div2 == 3 && result_mod2 == 0 && complex_expr2 == 56) {
+    print "\tAlle Berechnungen sind korrekt.\n";
+} else {
+    print "\tEinige Berechnungen sind fehlerhaft.\n";
+}
+/*
+Erwartete Ausgabe:
+    Alle Berechnungen sind korrekt.
+*/
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+

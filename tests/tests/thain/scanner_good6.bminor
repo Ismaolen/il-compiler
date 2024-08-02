@@ -1,0 +1,9 @@
+// strings
+str1: string = "";
+str2: string = "we can write an escaped backslash \\";
+str3: string = " \"this is a unique test case \" ";
+str4: string = " \n \t \0";
+str5: string = "\e \r \y";
+str6: string = "single qoute ' or \' ";
+str7: string = " double qoute \" ";
+

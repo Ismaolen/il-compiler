@@ -1,0 +1,5 @@
+/* Print statement must separate elements with a comma */
+
+
+print x y z;
+

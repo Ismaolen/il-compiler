@@ -1,0 +1,6 @@
+// expressions must end with ;
+x: integer = 5;
+
+x = x + 1;
+x = x + 1
+

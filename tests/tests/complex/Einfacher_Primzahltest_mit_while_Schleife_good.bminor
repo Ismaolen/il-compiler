@@ -1,0 +1,31 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 18: Einfacher Primzahltest mit while Schleife\n", "\n\033[0m";
+
+n_test1: integer = 29;
+is_prime: integer = 1; // Start with the assumption that n is a prime
+i_test1: integer = 2;
+
+while (i_test1 * i_test1 <= n_test1)
+{
+    if (n_test1 % i_test1 == 0)
+    {
+        is_prime = 0;
+        break; // Exit the loop if a divisor is found
+    }
+    i_test1 = i_test1 + 1;
+}
+
+if (is_prime == 1)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: Die Zahl ", n_test1, " ist eine Primzahl.\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Die Zahl ", n_test1, " ist keine Primzahl.\n\033[0m";
+}
+
+
+/*
+Erwartete Ausgabe:
+        Die Zahl 29 ist eine Primzahl.
+*/

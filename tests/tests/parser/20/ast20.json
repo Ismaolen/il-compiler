@@ -1,0 +1,106 @@
+{
+    "Model": [
+        {
+            "Statements": [
+                {
+                    "Decision_Making_Control_Statements": {
+                        "Simple_if_statement": {
+                            "if_body_curly_braces": {
+                                "condition": {
+                                    "left": [
+                                        {
+                                            "left": [
+                                                {
+                                                    "left": [
+                                                        {
+                                                            "left": [
+                                                                {
+                                                                    "left": [
+                                                                        {
+                                                                            "left": [
+                                                                                {
+                                                                                    "condition": {
+                                                                                        "left": [
+                                                                                            {
+                                                                                                "left": [
+                                                                                                    {
+                                                                                                        "left": [
+                                                                                                            {
+                                                                                                                "left": [
+                                                                                                                    {
+                                                                                                                        "left": [
+                                                                                                                            {
+                                                                                                                                "left": [
+                                                                                                                                    {
+                                                                                                                                        "value": {
+                                                                                                                                            "int_value": 1
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                ]
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "left": [
+                                                                                                                    {
+                                                                                                                        "left": [
+                                                                                                                            {
+                                                                                                                                "left": [
+                                                                                                                                    {
+                                                                                                                                        "value": {
+                                                                                                                                            "int_value": 1
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                ]
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "operator": [
+                                                                                                            "=="
+                                                                                                        ]
+                                                                                                    }
+                                                                                                ]
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "body": [
+                                    {
+                                        "Declarations": [
+                                            {
+                                                "variable_declaration_with_single_value_initialization": {
+                                                    "name": "x",
+                                                    "type": "integer",
+                                                    "value": {
+                                                        "int_value": 100
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

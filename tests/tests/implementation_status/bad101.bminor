@@ -1,0 +1,13 @@
+b: boolean;
+i: integer = 100;
+
+
+while(b)
+{
+    i = i + 1;
+
+    if(i == 110)
+    {
+        b = false;
+    }
+}

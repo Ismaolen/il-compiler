@@ -1,0 +1,11 @@
+b: boolean;
+
+if( 10 == b )
+{
+    j: integer = 100;
+    b = false;
+}
+
+b = true;
+
+

@@ -1,0 +1,15 @@
+s: string = "great";
+i: integer = 100;
+
+
+while(s == "great")
+{
+    i = i + 1;
+
+    if(i > 105)
+    {
+        s = "greatly";
+    }
+
+    print s;
+}

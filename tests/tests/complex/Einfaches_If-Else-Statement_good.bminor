@@ -1,0 +1,18 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 9: Einfaches If-Else-Statement\n", "\n\033[0m";
+x9: integer = 10;
+
+if (x9 > 5)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: x9 ist größer als 5.", "\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: x9 ist nicht größer als 5.", "\n\033[0m";
+}
+
+
+/*
+Erwartete Ausgabe:
+    x9 ist größer als 5.
+*/

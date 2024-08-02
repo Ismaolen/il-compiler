@@ -1,0 +1,33 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 15: Extended Euklidischer Algorithmus (iterativ)\n", "\n\033[0m";
+
+a_extended_iterative: integer = 18;
+b_extended_iterative: integer = 48;
+expected_gcd_extended: integer = 6;  // Der erwartete größte gemeinsame Teiler von 18 und 48
+
+temp: integer;
+while (b_extended_iterative != 0)
+{
+    temp = b_extended_iterative;
+    b_extended_iterative = a_extended_iterative % b_extended_iterative;
+    a_extended_iterative = temp;
+}
+
+print "\tGCD (extended, iterativ) von 18 und 48 ist: ", a_extended_iterative, "\n";
+
+// Überprüfung, ob das Ergebnis des erweiterten Euklidischen Algorithmus korrekt ist
+if (a_extended_iterative == expected_gcd_extended)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: Der GCD ist korrekt und beträgt ", a_extended_iterative, "\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwarteter GCD war ", expected_gcd_extended, ", erreicht wurde ", a_extended_iterative, "\n\033[0m";
+}
+
+
+/*
+Erwartete Ausgabe:
+    GCD (extended, iterativ) von 18 und 48 ist: 6
+
+*/

@@ -1,0 +1,39 @@
+// test comparators and boolean logic
+a: integer = 5;
+
+if ( a >= 5 )
+{
+	print "a >= 5";
+}
+if( a > 5 )
+{
+	print "a > 5";
+}
+if( a <= 5 )
+{
+	print "a <= 5";
+}
+if( a < 5 )
+{
+	print "a < 5";
+}
+if( a == 5 )
+{
+	print "a == 5";
+}
+if( a != 5 )
+{
+	print "a != 5";
+}
+
+b: boolean = true;
+c: boolean = true;
+
+if (c || b)
+{
+	print " a || b is true";
+}
+if (c && b)
+{
+	print " a && b is true";
+}

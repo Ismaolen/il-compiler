@@ -1,0 +1,9 @@
+// produces correct precedence of operations
+
+x: integer = 5;
+
+if( !( ( 4 * x + 4) - 4 >= 1))
+{
+	x = 6;
+}
+

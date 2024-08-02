@@ -1,0 +1,14 @@
+// expressions.tx
+import types
+
+AddExpr:
+    left=MulExpr (ops=AddOp rights=MulExpr)*
+;
+
+MulExpr:
+    left=Primary (ops=MulOp rights=Primary)*
+;
+
+Primary:
+    value=IndexedAccess | value=Literal | '(' expression=AddExpr ')'
+;

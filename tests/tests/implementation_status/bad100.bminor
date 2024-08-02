@@ -1,0 +1,3 @@
+intarr: array [3] integer;
+
+print intarr[2], "\n";

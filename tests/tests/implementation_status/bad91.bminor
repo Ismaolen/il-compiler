@@ -1,0 +1,6 @@
+x: integer = 3;
+
+intarr: array [x] integer = {1,2,3};
+
+
+print intarr[p], ", ", intarr[2], "\n";

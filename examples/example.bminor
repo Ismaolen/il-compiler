@@ -1,0 +1,11 @@
+
+
+clock: function integer();
+puts: function void(c: char);
+putchar: function void(s: string);
+
+
+
+
+
+

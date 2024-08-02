@@ -1,0 +1,46 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 7: Komplexe Bedingungen mit Array-Updates\n", "\n\033[0m";
+a_1_to_8: array [5] integer = {100, 200, 300, 400, 500};
+x8: integer = 0;
+expected_last_element: integer = 600; // Erwarteter Wert nach dem ersten Durchlauf
+expected_first_element_after_update: integer = 700; // Erwarteter Wert nach der letzten Aktualisierung
+
+while (x8 < 5)
+{
+    a_1_to_8[x8] = a_1_to_8[x8] + 100;
+    print "\tAktualisiertes Element bei Index ", x8, " ist ", a_1_to_8[x8], "\n";
+    x8 = x8 + 1;
+}
+
+x8 = x8 - 1; // Rücksprung zum letzten gültigen Index
+
+if (a_1_to_8[x8] == expected_last_element)
+{
+    print "\033[1m\033[32m", "\tZwischentest erfolgreich: Letztes Element erreichte erwarteten Wert: ", a_1_to_8[x8], "\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tZwischentest fehlgeschlagen: Erwarteter Wert: ", expected_last_element, ", erreichter Wert: ", a_1_to_8[x8], "\n\033[0m";
+}
+
+a_1_to_8[0] = a_1_to_8[x8] + 100; // Setze das erste Element auf das letzte Element plus 100
+print "\tAktualisiertes Element bei Index 0 ist ", a_1_to_8[0], "\n";
+
+if (a_1_to_8[0] == expected_first_element_after_update)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: Erstes Element nach Update erreichte erwarteten Wert: ", a_1_to_8[0], "\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwarteter Wert: ", expected_first_element_after_update, ", erreichter Wert: ", a_1_to_8[0], "\n\033[0m";
+}
+
+/*
+Erwartete Ausgabe:
+    Aktualisiertes Element bei Index 0 ist 200
+    Aktualisiertes Element bei Index 1 ist 300
+    Aktualisiertes Element bei Index 2 ist 400
+    Aktualisiertes Element bei Index 3 ist 500
+    Aktualisiertes Element bei Index 4 ist 600
+    Aktualisiertes Element bei Index 4 ist 700
+*/

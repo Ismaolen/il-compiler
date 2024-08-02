@@ -1,0 +1,7 @@
+if( 'g' > 20 )
+{
+    j: integer = 100;
+    b = false;
+}
+
+b = true;

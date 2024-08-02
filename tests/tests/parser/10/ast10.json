@@ -1,0 +1,123 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "y",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 100
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "x",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "z",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "o",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "p",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "w",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 5
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_arithmetic_operations": {
+                        "name": "u",
+                        "type": "integer",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "y"
+                                    }
+                                },
+                                "ops": [
+                                    "*",
+                                    "/"
+                                ],
+                                "rights": [
+                                    {
+                                        "value": {
+                                            "variable": "x"
+                                        }
+                                    },
+                                    {
+                                        "value": {
+                                            "variable": "w"
+                                        }
+                                    }
+                                ]
+                            },
+                            "ops": [
+                                "+",
+                                "-"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "p"
+                                        }
+                                    }
+                                },
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "o"
+                                        }
+                                    },
+                                    "ops": [
+                                        "*"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "value": {
+                                                "variable": "z"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

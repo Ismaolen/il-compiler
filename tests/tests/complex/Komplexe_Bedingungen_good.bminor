@@ -1,0 +1,39 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 4: Komplexe Bedingungen\n", "\n\033[0m";
+x4: integer = 0;
+y4: integer = 100;
+expected_y4: integer = 100;  // Beginnt bei 100 und reduziert um 10 pro Schleife
+
+while (x4 < 50 && y4 > 0)
+{
+    if (y4 == expected_y4 && x4 < 50)
+    {
+        print "\033[1m\033[32m", "\tTest erfolgreich: x4 < 50 und y4 > 0, aktuelle Werte x4:\t", x4, " y4:\t", y4, "\n\033[0m";
+    }
+    else
+    {
+        print "\033[1m\033[31m", "\tTest fehlgeschlagen: Unerwartete Werte x4:\t", x4, " y4:\t", y4, "\n\033[0m";
+    }
+
+    x4 = x4 + 5;
+    y4 = y4 - 10;
+    expected_y4 = expected_y4 - 10;  // Aktualisiere den erwarteten Wert von y4
+}
+
+// Überprüfe, ob die Schleife korrekt beendet wurde
+if (x4 >= 50 || y4 <= 0)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: Schleife korrekt beendet bei x4:\t", x4, " y4:\t", y4, "\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Schleife falsch beendet bei x4:\t", x4, " y4:\t", y4, "\n\033[0m";
+}
+
+
+/*
+Erwartete Ausgabe:
+    x4 < 50 und y4 > 0, aktuelle Werte x4:	0  y4:	100
+    ...
+    x4 < 50 und y4 > 0, aktuelle Werte x4:	45  y4:	10
+*/

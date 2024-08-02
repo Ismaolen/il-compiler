@@ -1,0 +1,5 @@
+x: integer = 6;
+
+intarr: array [5] integer = {1,2,3,4,5};
+
+intar[x] = 8;

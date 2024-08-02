@@ -1,0 +1,11 @@
+b: boolean;
+
+c: char = 'q';
+
+if( c == 22 )
+{
+    j: integer = 100;
+    b = false;
+}
+
+b = true;

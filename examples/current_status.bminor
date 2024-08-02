@@ -1,0 +1,130 @@
+//-------------Possible-----------------
+
+// Boolean variable with values true and false or without initialization
+b: boolean = false;
+b2: boolean = true;
+
+// Integer variable with value, arithmetic operation or without initialization
+z: integer;
+y: integer = 100;
+x: integer = 5;
+u: integer = x + y;
+
+// Integer addition, subtraction, division and multiplication. Either with an integer variable or a value or both
+u = x - y;
+u = x * y;
+u = x + y + 10;
+u = x / y / 4;
+
+// Complex arithmetic expressions, either with or without parentheses
+z = 5;
+o: integer = 5;
+p: integer = 5;
+w: integer = 5;
+//u = y * x / w + p - o * z;
+//u = (y * x) / ((w + p - o) * z);
+//u = 555 - (y * x) / ((w + p - o) * z) + 444 - 222 + 544 - 888 * 333 / 333 / 2 * 67;
+
+// Character variable with value or without initialization
+c: char;
+cha: char = 'q';
+
+// String variable with value or without initialization
+s: string;
+st: string = "1234";
+s = "hello bminor";
+
+// Arrays of type boolean, integer, char or string. Either initialized with values or without initialization
+a: array [5] integer;
+intarr: array [5] integer = {1,2,3,4,5};
+barr: array [2] boolean = {true,false};
+cmonths: array [3] char = {'J','F','M'};
+smonths: array [3] string = {"January","February","March"};
+
+// If statements using the is operator with only variables
+if( x == y )
+{
+    j1: integer = 100;
+}
+
+// Print statements
+print "Hello", "\n";
+print "Character: ", cha, "\n";
+print intarr[1], ", ", intarr[2], "\n";
+print "The month after February is: ", smonths[2], "\n";
+
+// Single line comments
+// Comment
+
+// Comment block
+/*
+    text
+*/
+
+
+
+//---------Not possible---------------
+
+// Multiple char definitions
+//c: char;
+//charr: char 'q'
+//c = '2';
+//c = '-';
+//print "Character: ", charr, "\n";
+
+// If-Statement with values
+//i: integer = 100;
+//if( 20 == 90 )
+//{
+//    j2: integer = 100;
+//}
+
+// If-Statement with bool
+//boo: boolean = true;
+//if( boo )
+//{
+//    j3: integer = 100;
+//}
+
+// If-Statement with further operators: <, >, <=, >=, !=
+//if( 20 > 90 )
+//{
+//    j4: integer = 100;
+//}
+
+// Else-Statement
+j4: integer;
+//if( 20 > 90 )
+//{
+//    j4 = 100;
+//}
+//else
+//{
+//    j4 = 10;
+//}
+
+// If-Statement with strings
+//shello: string = "hello";
+//if( shello == "hallo" )
+//{
+//    j4: integer = 100;
+//}
+
+// If-Statement with chars
+//charq: char = 'q';
+//if( charq == 'q' )
+//{
+//    j5: integer = 100;
+//}
+
+// Nested if-Statement
+//ii: integer = 100;
+//if( ii != 10 )
+//{
+//    j6: integer = 100;
+    //if( ii == 100 )
+    //{
+    //    j7: integer = 100;
+    //}
+//}
+

@@ -1,0 +1,10 @@
+
+
+x: integer = 0;
+
+if( 10 > 20 )
+{
+x: integer = 100;
+j: integer = 100;
+b = true;
+}

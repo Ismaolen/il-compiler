@@ -1,0 +1,13 @@
+/* Check for invalid type inside of boolean expression. */
+
+y: integer = 10;
+b: booelan = true;
+
+
+if(y > 5 && 'a' || b)
+{
+	print "ok";
+}
+
+	
+

@@ -1,0 +1,3 @@
+x: integer = 3;
+
+intarr: array [5] integer = {1,2,x,4,5};

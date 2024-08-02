@@ -1,7 +1,15 @@
 .venv
 .idea
 *.out
-*.s
-*.json
+# output.s
+#*.json
+data/json_asts/ast1.json
+data/json_asts/ast2.json
+data/json_asts/ast.json
 __pycache__
-
+grammar/examples/test.py
+grammar/examples/tmp.py
+Model_parse_tree.dot
+data/ast_dot_files/
+tmp.py
+tmp2.py

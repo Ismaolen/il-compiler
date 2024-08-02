@@ -1,0 +1,25 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 3: Dekrementierung\n", "\n\033[0m";
+x3: integer =55;
+
+while (x3 > 50)
+{
+    if (x3 > 50 && x3 < 56)
+    {
+        print "\033[1m\033[32m", "\tTest erfolgreich: Zähle runter bis 50, aktueller Wert von x3:\t", x3, "\n\033[0m";
+    }
+    else
+    {
+        print "\033[1m\033[31m", "\tTest fehlgeschlagen: Zähle runter bis 50, aktueller Wert von x3:\t", x3, "\n\033[0m";
+    }
+
+    x3 = x3 - 1;
+}
+
+
+/*
+Erwartete Ausgabe:
+        Zähle runter bis 50, aktueller Wert von x3:	55
+        ...
+        Zähle runter bis 50, aktueller Wert von x3:	51
+*/

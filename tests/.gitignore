@@ -1,0 +1,6 @@
+data/ast_dot_files/hello_meta.dot
+data/parser/*.json
+data/json_asts/ast2.json
+data/assembly/thain/*.s
+data/assembly/algorithms/*.s
+data/assembly/implementation_status/*.s

@@ -1,0 +1,10 @@
+b: boolean;
+i: integer = 100;
+
+if( i > (33 + 6) )
+{
+    j: integer = 100;
+    b = false;
+}
+
+b = true;

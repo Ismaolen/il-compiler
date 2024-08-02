@@ -1,0 +1,218 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "x",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 40
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "y",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 40
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "f",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 60
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_arithmetic_operations": {
+                        "name": "result1",
+                        "type": "integer",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "y"
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "variable": "x"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_arithmetic_operations": {
+                        "name": "result2",
+                        "type": "integer",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "expression": {
+                                        "left": {
+                                            "left": {
+                                                "value": {
+                                                    "variable": "f"
+                                                }
+                                            },
+                                            "ops": [
+                                                "*"
+                                            ],
+                                            "rights": [
+                                                {
+                                                    "value": {
+                                                        "variable": "x"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                "ops": [
+                                    "/"
+                                ],
+                                "rights": [
+                                    {
+                                        "value": {
+                                            "variable": "y"
+                                        }
+                                    }
+                                ]
+                            },
+                            "ops": [
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 1
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "variable_declaration_with_arithmetic_operations": {
+                        "name": "result3",
+                        "type": "integer",
+                        "expression": {
+                            "left": {
+                                "left": {
+                                    "value": {
+                                        "variable": "y"
+                                    }
+                                }
+                            },
+                            "ops": [
+                                "+"
+                            ],
+                            "rights": [
+                                {
+                                    "left": {
+                                        "value": {
+                                            "int_value": 1
+                                        }
+                                    },
+                                    "ops": [
+                                        "/"
+                                    ],
+                                    "rights": [
+                                        {
+                                            "expression": {
+                                                "left": {
+                                                    "left": {
+                                                        "expression": {
+                                                            "left": {
+                                                                "left": {
+                                                                    "value": {
+                                                                        "variable": "y"
+                                                                    }
+                                                                },
+                                                                "ops": [
+                                                                    "*"
+                                                                ],
+                                                                "rights": [
+                                                                    {
+                                                                        "value": {
+                                                                            "variable": "x"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    },
+                                                    "ops": [
+                                                        "/"
+                                                    ],
+                                                    "rights": [
+                                                        {
+                                                            "value": {
+                                                                "variable": "f"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "PrintStatements": [
+                {
+                    "values": [
+                        {
+                            "str_value": "\\nResult 1 value:\\t"
+                        },
+                        {
+                            "variable": "result1"
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "str_value": "\\nResult 2 value:\\t"
+                        },
+                        {
+                            "variable": "result2"
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "str_value": "\\nResult 3 value:\\t"
+                        },
+                        {
+                            "variable": "result3"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

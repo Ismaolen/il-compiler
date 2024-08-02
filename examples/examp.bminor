@@ -1,0 +1,121 @@
+// Variable declarations
+x: integer = 5;
+y: integer;
+z: integer;
+v: integer;
+//strfalse: integer = "hello";                  // Wrong type decl
+//str: string = "hello" + 22;                   // wrong type decl
+str: string = "hello";
+//str = 'g';                                    // wrong type assignment
+//p: integer = x / str / 5;                     // Not same types in expression
+//p: integer = x / 5 / str;                     // Not same types in expression
+//n: integer = 5 / 0;                           // Division by zero
+//n: integer = 5 / 8 / 0;                       // Division by zero
+//n: integer = 5 + 8 / 0;                       // Division by zero
+//y = 5 + 8 / 0;                                // Division by zero
+
+intarr0: array [5] integer;
+//intarr1: array [5] integer = {1,2,3,4,5,6};   // Wrong amount of values
+//intarr2: array [5] integer = {1,2,3,4};       // Wrong amount of values
+//intarr3: array [0] integer;                   // Invalid array size
+//intarr4: array [str] integer;                 // Invalid array size type
+//intarr5: array [x] integer = {1,2,3,4,5};
+//intarr6: array [2] integer = {x,y};
+//intarr7: array [5] integer = {1,2,"hi",4};    // Wrong value types
+
+y = 5;
+//jkl = 5;                                      // Assignment to a non existent variable
+y = x;
+
+//z = x / 5 / str;                              // Wrong assignment type
+
+//y = z;                                        // z has not been initialized yet
+//l: integer = j + 9;                           // Variable j does not exist
+
+//z = x - str + 9;                              // wrong type assignment
+
+z = x + 9;
+
+z = x + 9 * 99 - y;
+
+
+if( x == y )
+{
+    xx: integer = 100;
+    yy: integer = x * xx;
+    //n: integer = 5 / 0;                       // Division by zero
+}
+
+if( y == x )
+{
+    xxx: integer = 100;
+    yyy: integer = x * xxx;
+}
+
+//if( y == x )
+//{
+//}
+
+//if( str == y )
+//{
+//}
+
+//if( ppp == y )
+//{
+//}
+
+//if( y == x )
+//{
+//    n: integer = 5 / 0;
+//}
+
+if( y == x )
+{
+    intarr5: array [5] integer = {1,2,3,4,5};
+    intarr7: array [5] integer = {1,2,3,4,5};
+}
+intarr7: array [6] integer = {1,2,3,4,5,6};
+
+if( y == x )
+{
+    xxxx: integer = 100;
+    x = 10 * xxxx;
+}
+else
+{
+    xxxx: integer = 100;
+    x = 10 * xxxx;
+}
+
+if( ( y == x ) || ( x == y ) )
+{
+    x = 55;
+}
+
+//while( ( y == x ) || ( x == y ) )
+//{
+//    x = x + 6;
+//}
+
+if( (y != x) && (x == 5) || ( (x - 10) == y) )
+{
+    x = 55;
+}
+
+if( y == x )
+{
+    if( y == x )
+    {
+        if( y == x )
+        {
+            xxxx: integer = 100;
+            x = 10 * xxxx;
+        }
+
+        xxxx: integer = 100;
+        x = 10 * xxxx;
+    }
+
+    xxxx: integer = 100;
+    x = 10 * xxxx;
+}

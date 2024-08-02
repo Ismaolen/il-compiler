@@ -1,0 +1,92 @@
+x: integer = 3;
+y: integer = 10;
+z: integer = 10;
+b: boolean = true;
+b2: boolean = false;
+
+intarr: array [5] integer = {1,2,3,4,5};
+
+//if( b )
+//{
+//   intar[x] = 8; // Array does not exist
+//}
+
+//intar[x] = 8; // Array does not exist
+//intarr[b] = 8; // Wrong index type
+//intarr[6] = 8; // Invalid index
+//intarr[2] = b; // Wrong assign type
+//intarr[2] = 'w'; // Wrong assign type
+//intarr[2] = p; // Variable does not exist
+intarr[2] = 8;
+//intarr[2] = x + 9 * 99 - p; // Variable does not exist
+
+
+
+//if( y ) // Not a boolean value
+//{
+//   xxxx: integer = 100;
+//}
+
+if( b || b2 )
+{
+   xxxx: integer = 100;
+}
+
+if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == b ) )
+{
+    xxxx: integer = 100;
+}
+else
+{
+    xxxx: integer = 100;
+}
+
+//if( ( y == x ) )
+//{
+//    xxxx: integer = 100;
+//}
+
+if( y == x )
+{
+    xxxx: integer = 100;
+}
+
+if( x < 10 )
+{
+    print "hello";
+}
+
+if( x != 23 )
+{
+    print "hello";
+}
+
+
+
+/*
+x: string = "ok";
+y: integer = 10;
+
+if( ( y == x ) || ( x == y ) && ( x == x )  && ( x == "g" ) ) // wrong types
+{
+    xxxx: integer = 100;
+}
+
+//if( ( y == x ) || ( "gh" == y ) ) // wrong types
+if( ( y == x ) || ( x == y ) ) // wrong types
+{
+    xxxx: integer = 100;
+}
+
+if( 5 ) // not boolean type
+if( y ) // not boolean type
+{
+    xxxx: integer = 100;
+}
+
+if( y == "g" ) // wrong types
+{
+    xxxx: integer = 100;
+}
+
+*/

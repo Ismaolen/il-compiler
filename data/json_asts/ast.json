@@ -1,0 +1,38 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "externDeclaration": {
+                        "function_name": "clock",
+                        "type": "integer"
+                    }
+                },
+                {
+                    "externDeclaration": {
+                        "function_name": "puts",
+                        "type": "void",
+                        "variable_declaration_without_initialization_extern": [
+                            {
+                                "name": "c",
+                                "type": "char"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "externDeclaration": {
+                        "function_name": "putchar",
+                        "type": "void",
+                        "variable_declaration_without_initialization_extern": [
+                            {
+                                "name": "s",
+                                "type": "string"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+import statements
+import types
+
+
+
+Function:
+    name=ID ':' 'function' type=Type
+    '(' (Parameters+=Parameter[','])? ')'
+    '=' '{'
+        function_body*=Declarations_or_Assignment
+    '}'
+;
+
+Parameter:
+     array_parameter=array_parameter | variable_parameter=variable_parameter
+;
+
+variable_parameter:
+    !KEYWORD name=ID ':' type=Type
+;
+
+array_parameter:
+    !KEYWORD name=ID ':' art='array' '[' ']'  type=Type
+;

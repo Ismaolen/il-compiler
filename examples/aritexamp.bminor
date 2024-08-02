@@ -1,0 +1,13 @@
+y: integer = 100;
+x: integer = 5;
+z: integer = 5;
+o: integer = 5;
+p: integer = 5;
+w: integer = 5;
+u: integer;
+u = 5 * 6 -8 + y * x / w + p - o * z;
+
+
+intarr: array [x] integer = {1,2,3};
+
+intarr[2] = 5 * 6 -8 + y * x / w + p - o * z;

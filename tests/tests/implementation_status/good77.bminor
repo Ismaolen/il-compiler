@@ -1,0 +1,12 @@
+b: boolean;
+s: string = "hello";
+
+if( s == "hallo" )
+{
+    j: integer = 100;
+    b = false;
+}
+else
+{
+    b = true;
+}

@@ -1,0 +1,33 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "array_declaration_with_initialization": {
+                        "name": "intarr",
+                        "art": "array",
+                        "integer_index": 5,
+                        "type": "integer",
+                        "values": [
+                            {
+                                "int_value": 1
+                            },
+                            {
+                                "int_value": 2
+                            },
+                            {
+                                "int_value": 3
+                            },
+                            {
+                                "int_value": 4
+                            },
+                            {
+                                "int_value": 5
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

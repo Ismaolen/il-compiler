@@ -1,0 +1,10 @@
+b: boolean = true;
+c: boolean = false;
+
+if( b > c )
+{
+    j: integer = 100;
+    b = false;
+}
+
+b = true;

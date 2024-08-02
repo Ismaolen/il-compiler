@@ -1,0 +1,5 @@
+intarr: array [3] integer = {1,2,3};
+
+b: boolean = true;
+
+print intarr[b], "\n";

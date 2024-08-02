@@ -1,0 +1,6 @@
+y: integer = 100;
+x: integer = 5;
+if( ( x == y ) )
+{
+    x: integer = 100;
+}

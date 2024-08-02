@@ -1,0 +1,17 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "y",
+                        "type": "integer",
+                        "value": {
+                            "int_value": 50
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,568 @@
+
+//////////////////////////////////////////// Test 1: Grundlegende Inkrementierung /////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 1: Grundlegende Inkrementierung\n", "\n\033[0m";
+x1: integer =0;
+
+while (x1 < 50) {
+    if (x1 < 50){
+    print "\033[1m\033[32m", "\tTest erfolgreich: Gehe aus While raus erst wenn x1==50 ist aktuelle x1-wert:\t", x1, "\n\033[0m";
+    }
+    else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Gehe aus While raus erst wenn x1==50 ist aktuelle x1-wert:\t", x1, "\n\033[0m";
+    }
+    x1 = x1 + 1;
+}
+/*
+Erwartete Ausgabe:
+        Gehe aus While raus erst wenn x==50 ist aktuelle x1-wert:	0
+        ...
+        Gehe aus While raus erst wenn x==50 ist aktuelle x1-wert:	49
+*/
+// print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 2: Überprüfung von Randbedingungen //////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 2: Überprüfung von Randbedingungen\n", "\n\033[0m";
+x2: integer = 50;
+
+
+while (x2 < 50) {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Diese Zeile sollte nicht ausgegeben werden, da x2 bereits 50 ist.", "\n\033[0m";
+}
+print "\033[1m\033[32m", "\tTest erfolgreich: Keine Ausgabe. Da x2 bereits:", x2, " ist", "\n\033[0m";
+/*
+Erwartete Ausgabe:
+        Keine Ausgabe. Da x2 bereits 50 ist, sollte die Schleifenbedingung sofort als falsch ausgewertet
+        werden, und es sollte keine Iteration durchgeführt werden.
+*/
+// print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 3: Dekrementierung //////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 3: Dekrementierung\n", "\n\033[0m";
+x3: integer =55;
+
+while (x3 > 50) {
+    if (x3 > 50 && x3 < 56){
+        print "\033[1m\033[32m", "\tTest erfolgreich: Zähle runter bis 50, aktueller Wert von x3:\t", x3, "\n\033[0m";
+    }
+    else{
+        print "\033[1m\033[31m", "\tTest fehlgeschlagen: Zähle runter bis 50, aktueller Wert von x3:\t", x3, "\n\033[0m";
+    }
+    x3 = x3 - 1;
+}
+/*
+Erwartete Ausgabe:
+        Zähle runter bis 50, aktueller Wert von x3:	55
+        ...
+        Zähle runter bis 50, aktueller Wert von x3:	51
+*/
+// print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+//////////////////////////////////////////// Test 4: Komplexe Bedingungen ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 4: Komplexe Bedingungen\n", "\n\033[0m";
+x4: integer = 0;
+y4: integer = 100;
+expected_y4: integer = 100;  // Beginnt bei 100 und reduziert um 10 pro Schleife
+
+while (x4 < 50 && y4 > 0) {
+    if (y4 == expected_y4 && x4 < 50) {
+        print "\033[1m\033[32m", "\tTest erfolgreich: x4 < 50 und y4 > 0, aktuelle Werte x4:\t", x4, " y4:\t", y4, "\n\033[0m";
+    } else {
+        print "\033[1m\033[31m", "\tTest fehlgeschlagen: Unerwartete Werte x4:\t", x4, " y4:\t", y4, "\n\033[0m";
+    }
+    x4 = x4 + 5;
+    y4 = y4 - 10;
+    expected_y4 = expected_y4 - 10;  // Aktualisiere den erwarteten Wert von y4
+}
+
+// Überprüfe, ob die Schleife korrekt beendet wurde
+if (x4 >= 50 || y4 <= 0) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: Schleife korrekt beendet bei x4:\t", x4, " y4:\t", y4, "\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Schleife falsch beendet bei x4:\t", x4, " y4:\t", y4, "\n\033[0m";
+}
+/*
+Erwartete Ausgabe:
+    x4 < 50 und y4 > 0, aktuelle Werte x4:	0  y4:	100
+    ...
+    x4 < 50 und y4 > 0, aktuelle Werte x4:	45  y4:	10
+*/
+// print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+//////////////////////////////////////////// Test 5: Durchlaufen eines Arrays ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 5: Durchlaufen eines Arrays\n", "\n\033[0m";
+a_1_to_5: array [5] integer = {1, 2, 3, 4, 5};
+index5: integer = 0;
+correct_index5: integer = 0;
+while (index5 < 5) {
+    // Verifiziere, ob der aktuelle Wert des Arrays dem Index + 1 entspricht (da die Werte 1-5 sind und mit dem Index korrespondieren sollten)
+    if (a_1_to_5[index5] == index5 + 1) {
+        print "\033[1m\033[32m", "\tTest erfolgreich: Element bei Index ", index5, " ist ", a_1_to_5[index5], "\n\033[0m";
+    } else {
+        correct_index5 = index5 + 1;
+        print "\033[1m\033[31m", "\tTest fehlgeschlagen: Element bei Index ", index5, " sollte ", correct_index5, " sein, ist aber ", a_1_to_5[index5], "\n\033[0m";
+    }
+    index5 = index5 + 1;
+}
+/*
+Erwartete Ausgabe:
+        Element bei Index 0 ist 1
+        Element bei Index 1 ist 2
+        Element bei Index 2 ist 3
+        Element bei Index 3 ist 4
+        Element bei Index 4 ist 5
+*/
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 6: Summe der Elemente in einem Array ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 6: Summe der Elemente in einem Array\n", "\n\033[0m";
+a_1_to_6: array [5] integer = {10, 20, 30, 40, 50};
+index6: integer = 0;
+sum6: integer = 0;
+expected_sum6: integer = 150;  // Erwartete Summe der Elemente im Array
+
+while (index6 < 5) {
+    sum6 = sum6 + a_1_to_6[index6];
+    index6 = index6 + 1;
+}
+// Überprüfe, ob die berechnete Summe der erwarteten Summe entspricht
+if (sum6 == expected_sum6) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: Summe der Elemente: ", sum6, "\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Summe der Elemente sollte ", expected_sum6, " sein, ist aber ", sum6, "\n\033[0m";
+}
+/*
+Erwartete Ausgabe:
+        Summe der Elemente: 150
+*/
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+//////////////////////////////////////////// Test 7: Kombinierte Bedingungen ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 7: Kombinierte Bedingungen\n", "\033[0m";
+a_1_to_7: array [5] integer = {5, 15, 25, 35, 45};
+x7: integer = 5;
+index7: integer = 0;
+expected_index7: integer = 4;  // Erwarteter letzter gültiger Index, bevor die Schleife bricht
+expected_x7: integer = 45;  // Erwarteter Wert von x7 nach dem Verlassen der Schleife
+
+while (x7 < 50 && a_1_to_7[index7] < 40) {
+    print "\tx7: ", x7, ", Element: ", a_1_to_7[index7], "\n";
+    x7 = x7 + 10;
+    index7 = index7 + 1;
+}
+
+// Überprüfung nach dem Verlassen der Schleife
+if (x7 == expected_x7 && index7 == expected_index7) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: x7 und index7 erreichten die erwarteten Werte: x7=", x7, ", index7=", index7, "\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwartete Werte x7=", expected_x7, ", index7=", expected_index7, ", erreicht waren: x7=", x7, ", index7=", index7, "\n\033[0m";
+}
+/*
+Erwartete Ausgabe:
+    x7: 5, Element: 5
+    x7: 15, Element: 15
+    x7: 25, Element: 25
+    x7: 35, Element: 35
+*/
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+//////////////////////////////////////////// Test 8: Komplexe Bedingungen mit Array-Updates ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 7: Komplexe Bedingungen mit Array-Updates\n", "\n\033[0m";
+a_1_to_8: array [5] integer = {100, 200, 300, 400, 500};
+x8: integer = 0;
+expected_last_element: integer = 600; // Erwarteter Wert nach dem ersten Durchlauf
+expected_first_element_after_update: integer = 700; // Erwarteter Wert nach der letzten Aktualisierung
+
+while (x8 < 5) {
+    a_1_to_8[x8] = a_1_to_8[x8] + 100;
+    print "\tAktualisiertes Element bei Index ", x8, " ist ", a_1_to_8[x8], "\n";
+    x8 = x8 + 1;
+}
+
+x8 = x8 - 1; // Rücksprung zum letzten gültigen Index
+
+if (a_1_to_8[x8] == expected_last_element) {
+    print "\033[1m\033[32m", "\tZwischentest erfolgreich: Letztes Element erreichte erwarteten Wert: ", a_1_to_8[x8], "\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tZwischentest fehlgeschlagen: Erwarteter Wert: ", expected_last_element, ", erreichter Wert: ", a_1_to_8[x8], "\n\033[0m";
+}
+
+a_1_to_8[0] = a_1_to_8[x8] + 100; // Setze das erste Element auf das letzte Element plus 100
+print "\tAktualisiertes Element bei Index 0 ist ", a_1_to_8[0], "\n";
+
+if (a_1_to_8[0] == expected_first_element_after_update) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: Erstes Element nach Update erreichte erwarteten Wert: ", a_1_to_8[0], "\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwarteter Wert: ", expected_first_element_after_update, ", erreichter Wert: ", a_1_to_8[0], "\n\033[0m";
+}
+
+/*
+Erwartete Ausgabe:
+    Aktualisiertes Element bei Index 0 ist 200
+    Aktualisiertes Element bei Index 1 ist 300
+    Aktualisiertes Element bei Index 2 ist 400
+    Aktualisiertes Element bei Index 3 ist 500
+    Aktualisiertes Element bei Index 4 ist 600
+    Aktualisiertes Element bei Index 4 ist 700
+*/
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+//////////////////////////////////////////// Test 9: Einfaches If-Else-Statement ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 9: Einfaches If-Else-Statement\n", "\n\033[0m";
+x9: integer = 10;
+if (x9 > 5) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: x9 ist größer als 5.", "\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: x9 ist nicht größer als 5.", "\n\033[0m";
+}
+/*
+Erwartete Ausgabe:
+    x9 ist größer als 5.
+*/
+// print "\n--------------------------------------------------------\n";
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//////////////////////////////////////////// Test 10: If-Else mit Array-Werten ////////////////////////////////////////////
+/*
+Später
+print "\033[1m\033[34m", "\n\t\tTest 10: If-Else mit Array-Werten\n";
+
+a_1_to_10: array [5] integer = {1, 2, 3, 4, 5};
+
+y10: integer = 3;
+
+if (a_1_to_10[y10 - 1] == 3) {
+    print "\tDas dritte Element ist 3.\n";
+} else {
+    print "\tDas dritte Element ist nicht 3.\n";
+}
+*/
+/*
+Erwartete Ausgabe:
+    Das dritte Element ist 3.
+*/
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 11: Verschachtelte If-Else mit Array-Iteration ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+
+print "\033[1m\033[34m", "\n\t\tTest 11: Verschachtelte If-Else mit Array-Iteration\n", "\n\033[0m";
+
+a_1_to_11: array [5] integer = {10, 20, 30, 40, 50};
+x11: integer = 0;
+expected_divisibility: array [5] boolean = {false, true, false, true, false};  // Erwartete Teilbarkeit durch 20 für jedes Element
+
+while (x11 < 5) {
+    if (a_1_to_11[x11] % 20 == 0) {
+        if (expected_divisibility[x11]) {
+            print "\033[1m\033[32m", "\tTest erfolgreich: Element ", a_1_to_11[x11], " mit Index ", x11, " ist durch 20 teilbar.\n\033[0m";
+        } else {
+            print "\033[1m\033[31m", "\Test fehlgeschlagen: Element ", a_1_to_11[x11], " mit Index ", x11, " sollte nicht durch 20 teilbar sein.\n\033[0m";
+        }
+    } else {
+        if (!(expected_divisibility[x11])) {
+            print "\033[1m\033[32m", "\tTest erfolgreich: Element ", a_1_to_11[x11], " mit Index ", x11, " ist nicht durch 20 teilbar.\n\033[0m";
+        } else {
+            print "\033[1m\033[31m", "\Test fehlgeschlagen: Element ", a_1_to_11[x11], " mit Index ", x11, " sollte durch 20 teilbar sein.\n\033[0m";
+        }
+    }
+    x11 = x11 + 1;
+}
+
+
+
+/*
+Erwartete Ausgabe:
+        Element 0 ist nicht durch 20 teilbar.
+        Element 1 ist durch 20 teilbar.
+        Element 2 ist nicht durch 20 teilbar.
+        Element 3 ist durch 20 teilbar.
+        Element 4 ist nicht durch 20 teilbar.
+*/
+// print "\n--------------------------------------------------------\n";
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 12: Komplexe Bedingungen und Array-Updates /////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 12: Komplexe Bedingungen und Array-Updates\n", "\n\033[0m";
+
+a_1_to_12: array [5] integer = {15, 25, 35, 45, 55};
+expected_0: integer = 25;  // Erwarteter Wert nach den Updates für das erste Element
+expected_1: integer = 35;  // und so weiter für die anderen
+expected_2: integer = 25;
+expected_3: integer = 35;
+expected_4: integer = 45;
+
+z12: integer = 0;
+
+while (z12 < 5) {
+    if (a_1_to_12[z12] > 30) {
+        print "\tElement ", z12, " ist größer als 30 und wird um 10 verringert.\n";
+        a_1_to_12[z12] = a_1_to_12[z12] - 10;
+    } else {
+        print "\tElement ", z12, " ist nicht größer als 30 und wird um 10 erhöht.\n";
+        a_1_to_12[z12] = a_1_to_12[z12] + 10;
+    }
+    z12 = z12 + 1;
+}
+
+// Nachdem alle Updates gemacht wurden, prüfen wir die Ergebnisse
+if (a_1_to_12[0] == expected_0 && a_1_to_12[1] == expected_1 && a_1_to_12[2] == expected_2 &&
+    a_1_to_12[3] == expected_3 && a_1_to_12[4] == expected_4) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: Alle Updates korrekt durchgeführt.\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Fehler bei der Durchführung der Updates.\n\033[0m";
+}
+
+
+
+/*
+Erwartete Ausgabe:
+        Element 0 ist nicht größer als 30 und wird um 10 erhöht.
+        Element 1 ist nicht größer als 30 und wird um 10 erhöht.
+        Element 2 ist größer als 30 und wird um 10 verringert.
+        Element 3 ist größer als 30 und wird um 10 verringert.
+        Element 4 ist größer als 30 und wird um 10 verringert.
+*/
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 13: Summe der ersten n natürlichen Zahlen ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 13: Summe der ersten n natürlichen Zahlen\n", "\n\033[0m";
+
+n: integer = 10; // Beispielwert für n
+sum: integer = 0;
+counter: integer = 1;
+expected_sum: integer = n * (n + 1) / 2; // Erwarteter Wert basierend auf der Formel für die Summe der ersten n natürlichen Zahlen
+
+while (counter <= n) {
+    sum = sum + counter;
+    counter = counter + 1;
+}
+
+print "\tDie Summe der ersten ", n, " natürlichen Zahlen ist: ", sum, "\n";
+
+// Überprüfen, ob die berechnete Summe der erwarteten entspricht
+if (sum == expected_sum) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: Die berechnete Summe ist korrekt.\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwartete Summe war ", expected_sum, ", erreicht wurde ", sum, "\n\033[0m";
+}
+
+/*
+Erwartete Ausgabe:
+    Die Summe der ersten 10 natürlichen Zahlen ist: 55
+*/
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 14: Klassischer Euklidischer Algorithmus (iterativ) ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 14: Klassischer Euklidischer Algorithmus (iterativ)\n", "\n\033[0m";
+
+a_classic_iterative: integer = 18;
+b_classic_iterative: integer = 48;
+expected_gcd: integer = 6;  // Der größte gemeinsame Teiler von 18 und 48 ist 6
+
+while (a_classic_iterative != b_classic_iterative) {
+    if (a_classic_iterative > b_classic_iterative) {
+        a_classic_iterative = a_classic_iterative - b_classic_iterative;
+    } else {
+        b_classic_iterative = b_classic_iterative - a_classic_iterative;
+    }
+}
+
+print "\tGCD (klassisch, iterativ) von 18 und 48 ist: ", a_classic_iterative, "\n";
+
+// Überprüfung, ob das Ergebnis des Euklidischen Algorithmus korrekt ist
+if (a_classic_iterative == expected_gcd) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: Der GCD ist korrekt und beträgt ", a_classic_iterative, "\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwarteter GCD war ", expected_gcd, ", erreicht wurde ", a_classic_iterative, "\n\033[0m";
+}
+
+
+/*
+Erwartete Ausgabe:
+    GCD (klassisch, iterativ) von 18 und 48 ist: 6
+*/
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 15: Extended Euklidischer Algorithmus (iterativ) ///////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 15: Extended Euklidischer Algorithmus (iterativ)\n", "\n\033[0m";
+
+a_extended_iterative: integer = 18;
+b_extended_iterative: integer = 48;
+expected_gcd_extended: integer = 6;  // Der erwartete größte gemeinsame Teiler von 18 und 48
+
+temp: integer;
+while (b_extended_iterative != 0) {
+    temp = b_extended_iterative;
+    b_extended_iterative = a_extended_iterative % b_extended_iterative;
+    a_extended_iterative = temp;
+}
+
+print "\tGCD (extended, iterativ) von 18 und 48 ist: ", a_extended_iterative, "\n";
+
+// Überprüfung, ob das Ergebnis des erweiterten Euklidischen Algorithmus korrekt ist
+if (a_extended_iterative == expected_gcd_extended) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: Der GCD ist korrekt und beträgt ", a_extended_iterative, "\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Erwarteter GCD war ", expected_gcd_extended, ", erreicht wurde ", a_extended_iterative, "\n\033[0m";
+}
+
+/*
+Erwartete Ausgabe:
+    GCD (extended, iterativ) von 18 und 48 ist: 6
+
+*/
+// print "\n--------------------------------------------------------\n";
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 16: Klassischer Euklidischer Algorithmus (rekursiv) - Simulation /////////
+/*
+Später
+print "\n--------------------------------------------------------\n";
+print "\033[1m\033[34m", "\n\t\tTest 16: Klassischer Euklidischer Algorithmus (rekursiv) - Simulation\n", "\n\033[0m";
+
+a_extended_iterative: integer = 18;
+b_extended_iterative: integer = 48;
+
+// Simulation eines rekursiven Aufrufs
+
+while (a_classic_recursive != b_classic_recursive) {
+    if (a_classic_recursive > b_classic_recursive) {
+        a_classic_recursive = a_classic_recursive - b_classic_recursive;
+    } else {
+        b_classic_recursive = b_classic_recursive - a_classic_recursive;
+    }
+}
+
+print "GCD (klassisch, rekursiv) von 18 und 48 ist: ", a_classic_recursive, "\n";
+print "\n--------------------------------------------------------\n";
+*/
+
+
+/*
+Erwartete Ausgabe:
+GCD (klassisch, rekursiv) von 18 und 48 ist: 6
+*/
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 17: Extended Euklidischer Algorithmus (rekursiv) - Simulation ////////
+/*
+Später
+print "\n--------------------------------------------------------\n";
+print "\033[1m\033[34m", "\n\t\tTest 17: Extended Euklidischer Algorithmus (rekursiv) - Simulation\n", "\n\033[0m";
+
+
+a_extended_iterative: integer = 18;
+b_extended_iterative: integer = 48;
+temp: integer = b_extended_recursive;
+// Manuelle Simulation eines rekursiven Aufrufs
+
+while (b_extended_recursive != 0) {
+    temp = b_extended_recursive;
+    b_extended_recursive = a_extended_recursive % b_extended_recursive;
+    a_extended_recursive = temp;
+}
+
+print "GCD (extended, rekursiv) von 18 und 48 ist: ", a_extended_recursive, "\n";
+
+// print "\n--------------------------------------------------------\n";
+*/
+/*
+Erwartete Ausgabe:
+    GCD (extended, rekursiv) von 18 und 48 ist: 6
+*/
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 18: Einfacher Primzahltest mit while Schleife ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 18: Einfacher Primzahltest mit while Schleife\n", "\n\033[0m";
+
+n_test1: integer = 29;
+is_prime: integer = 1; // Start with the assumption that n is a prime
+i_test1: integer = 2;
+
+while (i_test1 * i_test1 <= n_test1) {
+    if (n_test1 % i_test1 == 0) {
+        is_prime = 0;
+        break; // Exit the loop if a divisor is found
+    }
+    i_test1 = i_test1 + 1;
+}
+
+if (is_prime == 1) {
+    print "\033[1m\033[32m", "\tTest erfolgreich: Die Zahl ", n_test1, " ist eine Primzahl.\n\033[0m";
+} else {
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Die Zahl ", n_test1, " ist keine Primzahl.\n\033[0m";
+}
+
+/*
+Erwartete Ausgabe:
+        Die Zahl 29 ist eine Primzahl.
+*/
+// print "\n--------------------------------------------------------\n";
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//////////////////////////////////////////// Test 10: If-Else mit Array-Werten ////////////////////////////////////////////
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 9: Einfaches If-Else-Statement\n";
+
+
+/*
+Erwartete Ausgabe:
+
+*/
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+

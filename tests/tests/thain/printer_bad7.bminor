@@ -1,0 +1,4 @@
+/* No invalid seqeuences of operators */
+
+x: integer = 6 + * 5 * - 7;
+

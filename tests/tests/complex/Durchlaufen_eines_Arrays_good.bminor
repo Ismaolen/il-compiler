@@ -1,0 +1,31 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 5: Durchlaufen eines Arrays\n", "\n\033[0m";
+a_1_to_5: array [5] integer = {1, 2, 3, 4, 5};
+index5: integer = 0;
+correct_index5: integer = 0;
+
+while (index5 < 5)
+{
+    // Verifiziere, ob der aktuelle Wert des Arrays dem Index + 1 entspricht (da die Werte 1-5 sind und mit dem Index korrespondieren sollten)
+    if (a_1_to_5[index5] == index5 + 1)
+    {
+        print "\033[1m\033[32m", "\tTest erfolgreich: Element bei Index ", index5, " ist ", a_1_to_5[index5], "\n\033[0m";
+    }
+    else
+    {
+        correct_index5 = index5 + 1;
+        print "\033[1m\033[31m", "\tTest fehlgeschlagen: Element bei Index ", index5, " sollte ", correct_index5, " sein, ist aber ", a_1_to_5[index5], "\n\033[0m";
+    }
+
+    index5 = index5 + 1;
+}
+
+
+/*
+Erwartete Ausgabe:
+        Element bei Index 0 ist 1
+        Element bei Index 1 ist 2
+        Element bei Index 2 ist 3
+        Element bei Index 3 ist 4
+        Element bei Index 4 ist 5
+*/

@@ -1,0 +1,48 @@
+print "\n---------------------------------------------------------------------------------------";
+print "\033[1m\033[34m", "\n\t\tTest 12: Komplexe Bedingungen und Array-Updates\n", "\n\033[0m";
+
+a_1_to_12: array [5] integer = {15, 25, 35, 45, 55};
+expected_0: integer = 25;  // Erwarteter Wert nach den Updates für das erste Element
+expected_1: integer = 35;  // und so weiter für die anderen
+expected_2: integer = 25;
+expected_3: integer = 35;
+expected_4: integer = 45;
+
+z12: integer = 0;
+
+while (z12 < 5)
+{
+    if (a_1_to_12[z12] > 30)
+    {
+        print "\tElement ", z12, " ist größer als 30 und wird um 10 verringert.\n";
+        a_1_to_12[z12] = a_1_to_12[z12] - 10;
+    }
+    else
+    {
+        print "\tElement ", z12, " ist nicht größer als 30 und wird um 10 erhöht.\n";
+        a_1_to_12[z12] = a_1_to_12[z12] + 10;
+    }
+
+    z12 = z12 + 1;
+}
+
+// Nachdem alle Updates gemacht wurden, prüfen wir die Ergebnisse
+if (a_1_to_12[0] == expected_0 && a_1_to_12[1] == expected_1 && a_1_to_12[2] == expected_2 && a_1_to_12[3] == expected_3 && a_1_to_12[4] == expected_4)
+{
+    print "\033[1m\033[32m", "\tTest erfolgreich: Alle Updates korrekt durchgeführt.\n\033[0m";
+}
+else
+{
+    print "\033[1m\033[31m", "\tTest fehlgeschlagen: Fehler bei der Durchführung der Updates.\n\033[0m";
+}
+
+
+
+/*
+Erwartete Ausgabe:
+        Element 0 ist nicht größer als 30 und wird um 10 erhöht.
+        Element 1 ist nicht größer als 30 und wird um 10 erhöht.
+        Element 2 ist größer als 30 und wird um 10 verringert.
+        Element 3 ist größer als 30 und wird um 10 verringert.
+        Element 4 ist größer als 30 und wird um 10 verringert.
+*/

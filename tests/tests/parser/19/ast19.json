@@ -1,0 +1,17 @@
+{
+    "Model": [
+        {
+            "Declarations": [
+                {
+                    "variable_declaration_with_single_value_initialization": {
+                        "name": "cha",
+                        "type": "char",
+                        "value": {
+                            "char_value": "'q'"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

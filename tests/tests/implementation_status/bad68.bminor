@@ -1,0 +1,8 @@
+b: boolean;
+i: integer = 100;
+
+
+while(if(b == true))
+{
+    i = i + 1;
+}

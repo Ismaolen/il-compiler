@@ -1,0 +1,5 @@
+x: integer = 5;
+
+intarr: array [x] string = {"1","2","3","4","5"};
+
+intarr[3] = "44";

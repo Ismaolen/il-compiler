@@ -33,7 +33,7 @@ run:
       - /*.py
       - src/* 
       - grammar/* 
-      - executor/* 
+      - executor/*
   artifacts:
     paths:
       - ./*
