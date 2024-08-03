@@ -50,7 +50,6 @@ main: function integer() = {
 ```
 
 To run the example, we simply need to execute the following command in a terminal, while being in the `il-compiler` directory.
-If you prefer no logging outputs in the terminal while the compiler does its work, add the `--ll 0` (log-level 0) flag at the end of the following call:
 ```Bash
 python main.py --in tests/tests/implementation_status/good105.bminor --out output.s
 ```
@@ -156,7 +155,8 @@ Assembly-Code: [here](./output.s).
 Now that it is clear we can call multiple functions in one program, what about calling the same function multiple time recursively?
 
 We have a real-life use example program, that will calculate the sum of first N natural numbers using recursion. N is 5 in this case.
-```C
+
+/*```C
 nSum: function integer(n: integer) = {
     // base condition to terminate the recursion when N = 0
     if (n == 0)
@@ -176,23 +176,136 @@ main: function integer() = {
     // calling the function
     sum: integer = nSum(n);
 
-    print "Sum : %d", sum;
+    print "Sum : %d\n", sum;
+
+    return 0;
+}
+```*/
+
+```C
+nSum: function integer(n: integer) = {
+    // base condition to terminate the recursion when N = 0
+    if (n == 0)
+    {
+        return 0;
+    }
+
+    // recursive case / recursive call
+    newN: integer = n - 1;
+    sum: integer = nSum(newN);
+    res: integer = n + sum;
+
+    return res;
+}
+
+main: function integer() = {
+    n: integer = 5;
+
+    // calling the function
+    sum: integer = nSum(n);
+
+    print "Sum : %d\n", sum;
 
     return 0;
 }
 ```
 
+
 Run:
 ```Bash
-python main.py --in tests/tests/implementation_status/good120.bminor --out output.s
+python main.py --in tests/tests/implementation_status/good119.bminor --out output.s
+//python main.py --in tests/tests/implementation_status/good120.bminor --out output.s
 ```
 
 Assembly-Code: [here](./output.s).
 
 
 ## Complex example
-tbd
+For the final example, we will see if the proposed algorithm `tak` (see [here](https://en.wikipedia.org/wiki/Tak_(function))) can be implemented and compiled.
 
+The following code is the in C implemented `tarai` function, translated to b-minor:
+
+```C
+tak: function integer(x: integer, y: integer, z: integer) = {
+
+    while (x > y)
+    {
+        oldx: integer = x;
+        oldy: integer = y;
+
+        newx: integer = x - 1;
+        newy: integer = y - 1;
+        newz: integer = z - 1;
+
+        x = tak(newx, y, z);
+        y = tak(newy, z, oldx);
+
+        if (x <= y) {
+            break;
+        }
+
+        z = tak(newz, oldx, oldy);
+    }
+
+    return y;
+}
+
+main: function integer() = {
+
+    x: integer = 18;
+    y: integer = 12;
+    z: integer = 6;
+
+    tak: integer = tak(x, y, z);
+
+    print "Tak = %d\n", tak;
+
+    return 0;
+}
+```
+
+/*```C
+tak: function integer(x: integer, y: integer, z: integer) = {
+
+    while (x > y) 
+    {
+        oldx: integer = x;
+        oldy: integer = y;
+        
+        x = tak(x - 1, y, z);
+        y = tak(y - 1, z, oldx);
+        
+        if (x <= y) {
+            break;
+        }
+        
+        z = tak(z - 1, oldx, oldy);
+    }
+    
+    return y;
+}
+
+main: function integer() = {
+
+    x: integer = 18;
+    y: integer = 12;
+    z: integer = 6;
+    
+    tak: integer = tak(x, y, z);
+
+    print "Tak = %d\n", tak;
+
+    return 0;
+}
+```*/
+
+Run:
+```Bash
+python main.py --in tests/tests/complex/simple_tak.bminor --out output.s
+//python main.py --in tests/tests/complex/tak.bminor --out output.s
+```
+
+Assembly-Code: [here](./output.s).
 
 # Authors 
 Ismail Al Shuaybi, Leonhard Lehr

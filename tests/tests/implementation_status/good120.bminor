@@ -17,7 +17,7 @@ main: function integer() = {
     // calling the function
     sum: integer = nSum(n);
 
-    print "Sum : %d", sum;
+    print "Sum : %d\n", sum;
 
     return 0;
 }

@@ -1,0 +1,36 @@
+tak: function integer(x: integer, y: integer, z: integer) = {
+
+    while (x > y)
+    {
+        oldx: integer = x;
+        oldy: integer = y;
+
+        newx: integer = x - 1;
+        newy: integer = y - 1;
+        newz: integer = z - 1;
+
+        x = tak(newx, y, z);
+        y = tak(newy, z, oldx);
+
+        if (x <= y) {
+            break;
+        }
+
+        z = tak(newz, oldx, oldy);
+    }
+
+    return y;
+}
+
+main: function integer() = {
+
+    x: integer = 18;
+    y: integer = 12;
+    z: integer = 6;
+
+    tak: integer = tak(x, y, z);
+
+    print "Tak = %d\n", tak;
+
+    return 0;
+}
