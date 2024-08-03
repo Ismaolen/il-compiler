@@ -1,0 +1,17 @@
+print_nums: function integer(x: integer, y: integer) = {
+    print "Calculation: x = %d, y = %d\n", x, y;
+}
+
+
+main: function integer() = {
+    x: integer = 2;
+    y: integer = 9;
+
+    z: integer = x * y;
+
+    print_nums(x, y);
+
+    print "Result: z = %d\n", z;
+
+    return 0;
+}

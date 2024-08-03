@@ -1,0 +1,32 @@
+print5: function integer(toPrint: char) = {
+    print "%c", toPrint;
+}
+
+print4: function integer(toPrint: char) = {
+    print "%c", toPrint;
+}
+
+print3: function integer(toPrint: char) = {
+    print "%c", toPrint;
+}
+
+print2: function integer(toPrint: char) = {
+    print "%c", toPrint;
+}
+
+print1: function integer(toPrint: char) = {
+    print "%c", toPrint;
+    continue: char = 'o';
+    print2(continue);
+    print3(continue);
+    print4(continue);
+    print5(continue);
+}
+
+main: function integer() = {
+    beginning: char = 'F';
+
+    print1(beginning);
+
+    return 0;
+}

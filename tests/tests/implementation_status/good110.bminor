@@ -1,0 +1,17 @@
+calc: function integer(x: integer, y: integer, z: integer, v: integer) = {
+    res: integer = x * y + z + v;
+
+    return res;
+}
+
+main: function integer() = {
+    x: integer = 80;
+    y: integer = 50;
+    z: integer = 166;
+    v: integer = 76;
+
+    res: integer = calc(x, y, z, v);
+    print "Result: z = %d\n", res;
+
+    return 0;
+}

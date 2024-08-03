@@ -1,0 +1,34 @@
+calc: function boolean(x: integer, y: integer, z: integer, v: integer) = {
+    res: integer = x * y + z + v;
+
+    if(res > 100)
+    {
+        res: boolean = true;
+        return res;
+    }
+    else
+    {
+        res: boolean = false;
+        return res;
+    }
+}
+
+main: function integer() = {
+    x: integer = 80;
+    y: integer = 50;
+    z: integer = 166;
+    v: integer = 76;
+
+    res: boolean = calc(x, y, z, v);
+
+    if(res)
+    {
+        print "Result is greater than 100!\n";
+    }
+    else
+    {
+        print "Result is smaller than 100!\n";
+    }
+
+    return 0;
+}
