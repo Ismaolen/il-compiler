@@ -31,7 +31,7 @@ This command installs the `textX` package and the for `textX` needed package `Ar
 
 # Demo
 
-## The main function
+## 1) The main function
 As we dive into the implementation of functions, the first big improvement is, that our .bminor 
 programs don't have to use the entire file as a global code-space. The main-function is now the basis of every program.
 
@@ -43,7 +43,7 @@ main: function integer() = {
     
     z: integer = x * y;
     
-    print "Result: z = %d\n", z;
+    print "Result: z = %d\n\n", z;
 
     return 0;
 }
@@ -58,7 +58,7 @@ The compiler will run, print the print statement in the code, and print the retu
 The created assembly code can be viewed [here](./output.s).
 
 
-## Calling another function
+## 2) Calling another function
 Next up we have an actual function call, with multiple function arguments and a return value
 
 The following code shall be our example:
@@ -76,7 +76,7 @@ main: function integer() = {
     v: integer = 76;
 
     res: integer = calc(x, y, z, v);
-    print "Result: z = %d\n", res;
+    print "Result: z = %d\n\n", res;
 
     return 0;
 }
@@ -89,53 +89,41 @@ python main.py --in tests/tests/implementation_status/good110.bminor --out outpu
 
 The created assembly code can then be viewed [here](./output.s) like in the first example.
 
-## Nested functions
+## 3) Nested functions
 We saw that one function call works pretty well, but what about function call inside a function?
 
 The next example will call 7 functions in a row:
 ```C
-print7: function integer(toPrint: char) = {
-    print "%c", toPrint;
+print5: function integer(toPrint: integer) = {
+    print "%d\n\n", toPrint;
 }
 
-print6: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue6: char = 'o';
-    print7(continue6);
-}
-
-print5: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue5: char = 'w';
-    print6(continue5);
-}
-
-print4: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue4: char = 'T';
+print4: function integer(toPrint: integer) = {
+    print "%d\n", toPrint;
+    continue4: integer = 5;
     print5(continue4);
 }
 
-print3: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue3: char = 'r';
+print3: function integer(toPrint: integer) = {
+    print "%d\n", toPrint;
+    continue3: integer = 4;
     print4(continue3);
-}*
+}
 
-print2: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue2: char = 'u';
+print2: function integer(toPrint: integer) = {
+    print "%d\n", toPrint;
+    continue2: integer = 3;
     print3(continue2);
 }
 
-print1: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue: char = 'o';
+print1: function integer(toPrint: integer) = {
+    print "%d\n", toPrint;
+    continue: integer = 2;
     print2(continue);
 }
 
 main: function integer() = {
-    beginning: char = 'F';
+    beginning: integer = 1;
 
     print1(beginning);
 
@@ -151,76 +139,8 @@ python main.py --in tests/tests/implementation_status/good116.bminor --out outpu
 Assembly-Code: [here](./output.s).
 
 
-## Recursion
+## 4) Recursion
 Now that it is clear we can call multiple functions in one program, what about calling the same function multiple time recursively?
-
-We have a real-life use example program, that will calculate the sum of first N natural numbers using recursion. N is 5 in this case.
-
-/*```C
-nSum: function integer(n: integer) = {
-    // base condition to terminate the recursion when N = 0
-    if (n == 0)
-    {
-        return 0;
-    }
-
-    // recursive case / recursive call
-    res: integer = n + nSum(n - 1);
-
-    return res;
-}
-
-main: function integer() = {
-    n: integer = 5;
-
-    // calling the function
-    sum: integer = nSum(n);
-
-    print "Sum : %d\n", sum;
-
-    return 0;
-}
-```*/
-
-```C
-nSum: function integer(n: integer) = {
-    // base condition to terminate the recursion when N = 0
-    if (n == 0)
-    {
-        return 0;
-    }
-
-    // recursive case / recursive call
-    newN: integer = n - 1;
-    sum: integer = nSum(newN);
-    res: integer = n + sum;
-
-    return res;
-}
-
-main: function integer() = {
-    n: integer = 5;
-
-    // calling the function
-    sum: integer = nSum(n);
-
-    print "Sum : %d\n", sum;
-
-    return 0;
-}
-```
-
-
-Run:
-```Bash
-python main.py --in tests/tests/implementation_status/good119.bminor --out output.s
-//python main.py --in tests/tests/implementation_status/good120.bminor --out output.s
-```
-
-Assembly-Code: [here](./output.s).
-
-
-## Complex example
 For the final example, we will see if the proposed algorithm `tak` (see [here](https://en.wikipedia.org/wiki/Tak_(function))) can be implemented and compiled.
 
 The following code is the in C implemented `tarai` function, translated to b-minor:
@@ -258,51 +178,16 @@ main: function integer() = {
 
     tak: integer = tak(x, y, z);
 
-    print "Tak = %d\n", tak;
+    print "Tak = %d\n\n", tak;
 
     return 0;
 }
 ```
 
-/*```C
-tak: function integer(x: integer, y: integer, z: integer) = {
-
-    while (x > y) 
-    {
-        oldx: integer = x;
-        oldy: integer = y;
-        
-        x = tak(x - 1, y, z);
-        y = tak(y - 1, z, oldx);
-        
-        if (x <= y) {
-            break;
-        }
-        
-        z = tak(z - 1, oldx, oldy);
-    }
-    
-    return y;
-}
-
-main: function integer() = {
-
-    x: integer = 18;
-    y: integer = 12;
-    z: integer = 6;
-    
-    tak: integer = tak(x, y, z);
-
-    print "Tak = %d\n", tak;
-
-    return 0;
-}
-```*/
 
 Run:
 ```Bash
 python main.py --in tests/tests/complex/simple_tak.bminor --out output.s
-//python main.py --in tests/tests/complex/tak.bminor --out output.s
 ```
 
 Assembly-Code: [here](./output.s).

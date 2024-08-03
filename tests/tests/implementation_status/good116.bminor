@@ -1,45 +1,33 @@
-print7: function integer(toPrint: char) = {
-    print "%c", toPrint;
+print5: function integer(toPrint: integer) = {
+    print "%d\n\n", toPrint;
 }
 
-print6: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue6: char = 'o';
-    print7(continue6);
-}
-
-print5: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue5: char = 'w';
-    print6(continue5);
-}
-
-print4: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue4: char = 'T';
+print4: function integer(toPrint: integer) = {
+    print "%d\n", toPrint;
+    continue4: integer = 5;
     print5(continue4);
 }
 
-print3: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue3: char = 'r';
+print3: function integer(toPrint: integer) = {
+    print "%d\n", toPrint;
+    continue3: integer = 4;
     print4(continue3);
 }
 
-print2: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue2: char = 'u';
+print2: function integer(toPrint: integer) = {
+    print "%d\n", toPrint;
+    continue2: integer = 3;
     print3(continue2);
 }
 
-print1: function integer(toPrint: char) = {
-    print "%c", toPrint;
-    continue: char = 'o';
+print1: function integer(toPrint: integer) = {
+    print "%d\n", toPrint;
+    continue: integer = 2;
     print2(continue);
 }
 
 main: function integer() = {
-    beginning: char = 'F';
+    beginning: integer = 1;
 
     print1(beginning);
 

@@ -30,7 +30,7 @@ main: function integer() = {
 
     tak: integer = tak(x, y, z);
 
-    print "Tak = %d\n", tak;
+    print "Tak = %d\n\n", tak;
 
     return 0;
 }
