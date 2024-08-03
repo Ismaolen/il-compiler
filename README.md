@@ -24,7 +24,7 @@ flowchart TB
 ```
 
 # Getting started 
-Before runnning the compiler, we want to create and activate a virtual environment for it:
+Before running the compiler, we want to create and activate a virtual environment for it:
 
 ```bash
 $ python3 -m venv .venv
@@ -41,7 +41,7 @@ For this compiler to work, it will need the `textX` python package. This can be 
 pip install textX
 ```
 
-This command installs the `textX` and the for `textX` needed package `Arpeggio` in our virtual environment.
+This command installs the `textX` package and the for `textX` needed package `Arpeggio` in our virtual environment.
 
 # Language Barriers
 The B-Minor language barriers for this compiler can be found [here](./reference.md).
@@ -64,12 +64,12 @@ The default log level is `1` (equal to calling `--ll 1`) , which refers to the l
 
 If the output of debugging information is wanted, use option `--ll 2` for setting the log level to `debug`:
 ```Bash
-python main.py --in filename.bminor --out filename.s -ll 2
+python main.py --in filename.bminor --out filename.s --ll 2
 ```
 
 If the output of no information is wanted, so not even errors get printed, use option `ll 0` for setting the log level to `none`:
 ```Bash
-python main.py --in filename.bminor --out filename.s -ll 0
+python main.py --in filename.bminor --out filename.s --ll 0
 ```
 
 # Lexing and Parsing

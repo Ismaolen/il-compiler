@@ -28,10 +28,10 @@ def parser_init():
         action="store",
         dest="in_file",
         nargs='?',
-        const='examples/example.bminor',
+        const='tests/tests/implementation_status/good105.bminor',
         required=False,
         type=str,
-        default ='examples/example.bminor'
+        default ='tests/tests/implementation_status/good105.bminor'
     )
 
     parser.add_argument(
@@ -59,7 +59,7 @@ def parser_init():
     )
 
     parser.add_argument(
-        "--pt",
+        "-pt",
         help="parser Test",
         action="store",
         dest="parser_test",
@@ -100,6 +100,7 @@ def main(in_file: str, out_file: str, log_level: int, parser_test: bool):
 
     sem_checked_ast_output_path = 'data/json_asts/sem_checked_ast.json'
     assembly_output_path = out_file
+    assembly_build_path = 'data/assembly/output.s'
 
     # Creating and using the parser
     parser = Parser(grammar_path)
@@ -114,7 +115,6 @@ def main(in_file: str, out_file: str, log_level: int, parser_test: bool):
     data = load_data_from_json(ast_output_path)
     print_status(data, True)
 
-    '''
     if source_code_path not in non_checkable:
         # Carrying out the semantic analysis
         semantic_analyzer = SemanticAnalyzer()
@@ -125,12 +125,13 @@ def main(in_file: str, out_file: str, log_level: int, parser_test: bool):
 
         data = load_data_from_json(sem_checked_ast_output_path)
         print_status(data, True)
-    '''
+
     # Generate the assembly code
     code_generator = CodeGenerator()
-    code_generator.load_ast(ast_output_path)
+    code_generator.load_ast(sem_checked_ast_output_path)
     assembly_code = code_generator.generate_code()
     code_generator.save_assembly_code(assembly_code, assembly_output_path)
+    code_generator.save_assembly_code(assembly_code, assembly_build_path)
 
     # Log the generated assembly code to console for review
     print_status("Generated Assembly Code:\n", True)

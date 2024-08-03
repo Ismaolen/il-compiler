@@ -1,6 +1,7 @@
 .venv
 .idea
 *.out
+*.orig
 # output.s
 #*.json
 data/json_asts/ast1.json

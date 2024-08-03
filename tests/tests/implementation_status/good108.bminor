@@ -1,0 +1,14 @@
+calc: function integer(x: integer, y: integer) = {
+    z: integer = x * y;
+    print "Calculation: %d + %d = %d\n", x, y, z;
+}
+
+
+main: function integer() = {
+    x: integer = 2;
+    y: integer = 9;
+
+    calc(x, y);
+
+    return 0;
+}

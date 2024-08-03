@@ -1,0 +1,19 @@
+print2: function integer(toPrint: char) = {
+    print "%c", toPrint;
+    continue2: char = 'u';
+    print3(continue2);
+}
+
+print1: function integer(toPrint: char) = {
+    print "%c", toPrint;
+    continue: char = 'o';
+    print2(continue);
+}
+
+main: function integer() = {
+    beginning: char = 'F';
+
+    print1(beginning);
+
+    return 0;
+}
