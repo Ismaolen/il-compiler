@@ -11,7 +11,7 @@ main: function integer() = {
     v: integer = 76;
 
     res: integer = calc(x, y, z, v);
-    print "Result: z = %d\n", res;
+    print "Result: z = %d\n\n", res;
 
     return 0;
 }

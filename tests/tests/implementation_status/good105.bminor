@@ -4,7 +4,7 @@ main: function integer() = {
     
     z: integer = x * y;
     
-    print "Result: z = %d\n", z;
+    print "Result: z = %d\n\n", z;
 
     return 0;
 }
