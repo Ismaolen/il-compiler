@@ -1,0 +1,23 @@
+nSum: function integer(n: integer) = {
+    // base condition to terminate the recursion when N = 0
+    if (n == 0)
+    {
+        return 0;
+    }
+
+    // recursive case / recursive call
+    res: integer = n + nSum(n - 1);
+
+    return res;
+}
+
+main: function integer() = {
+    n: integer = 5;
+
+    // calling the function
+    sum: integer = nSum(n);
+
+    print "Sum : %d", sum;
+
+    return 0;
+}

@@ -112,9 +112,9 @@ def run_test_parser(print_error):
             test_link = f"https://gitlab.rz.htw-berlin.de/s0580078/il-compiler/-/blob/feature/leo/tests/{input_file}?ref_type=heads"
 
             if print_error:
-                result = subprocess.run(["python", "./main.py", "--in", str(input_file) , "--out", str(output_file), "--ll", "1", "--pt", "1"])
+                result = subprocess.run(["python", "./main.py", "--in", str(input_file) , "--out", str(output_file), "--ll", "1", "-pt", "1"])
             else:
-                result = subprocess.run(["python", "./main.py", "--in", str(input_file) , "--out", str(output_file), "--pt", "1"], capture_output=True, text=True)
+                result = subprocess.run(["python", "./main.py", "--in", str(input_file) , "--out", str(output_file), "-pt", "1"], capture_output=True, text=True)
 
             with open(output_fileComp, "r") as fileIn, open(output_file, "r") as fileOut:
                 json_input = json.load(fileIn)

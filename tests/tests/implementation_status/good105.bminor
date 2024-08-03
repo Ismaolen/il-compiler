@@ -1,0 +1,10 @@
+main: function integer() = {
+    x: integer = 7;
+    y: integer = 6;
+    
+    z: integer = x * y;
+    
+    print "Result: z = %d\n", z;
+
+    return 0;
+}

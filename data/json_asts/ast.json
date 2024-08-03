@@ -1,36 +1,404 @@
 {
     "Model": [
         {
-            "Declarations": [
+            "Function": [
                 {
-                    "externDeclaration": {
-                        "function_name": "clock",
-                        "type": "integer"
-                    }
-                },
-                {
-                    "externDeclaration": {
-                        "function_name": "puts",
-                        "type": "void",
-                        "variable_declaration_without_initialization_extern": [
-                            {
-                                "name": "c",
+                    "name": "print7",
+                    "type": "integer",
+                    "Parameters": [
+                        {
+                            "variable_parameter": {
+                                "name": "toPrint",
                                 "type": "char"
                             }
-                        ]
-                    }
+                        }
+                    ],
+                    "function_body": [
+                        {
+                            "PrintStatements": [
+                                {
+                                    "values": [
+                                        {
+                                            "str_value": "%c"
+                                        },
+                                        {
+                                            "variable": "toPrint"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
                 },
                 {
-                    "externDeclaration": {
-                        "function_name": "putchar",
-                        "type": "void",
-                        "variable_declaration_without_initialization_extern": [
-                            {
-                                "name": "s",
-                                "type": "string"
+                    "name": "print6",
+                    "type": "integer",
+                    "Parameters": [
+                        {
+                            "variable_parameter": {
+                                "name": "toPrint",
+                                "type": "char"
                             }
-                        ]
-                    }
+                        }
+                    ],
+                    "function_body": [
+                        {
+                            "PrintStatements": [
+                                {
+                                    "values": [
+                                        {
+                                            "str_value": "%c"
+                                        },
+                                        {
+                                            "variable": "toPrint"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "Declarations": [
+                                {
+                                    "variable_declaration_with_single_value_initialization": {
+                                        "name": "continue6",
+                                        "type": "char",
+                                        "value": {
+                                            "char_value": "'o'"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "Statements": [
+                                {
+                                    "Function_calls": {
+                                        "function_name": "print7",
+                                        "Parameters": [
+                                            {
+                                                "variable": "continue6"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "print5",
+                    "type": "integer",
+                    "Parameters": [
+                        {
+                            "variable_parameter": {
+                                "name": "toPrint",
+                                "type": "char"
+                            }
+                        }
+                    ],
+                    "function_body": [
+                        {
+                            "PrintStatements": [
+                                {
+                                    "values": [
+                                        {
+                                            "str_value": "%c"
+                                        },
+                                        {
+                                            "variable": "toPrint"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "Declarations": [
+                                {
+                                    "variable_declaration_with_single_value_initialization": {
+                                        "name": "continue5",
+                                        "type": "char",
+                                        "value": {
+                                            "char_value": "'w'"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "Statements": [
+                                {
+                                    "Function_calls": {
+                                        "function_name": "print6",
+                                        "Parameters": [
+                                            {
+                                                "variable": "continue5"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "print4",
+                    "type": "integer",
+                    "Parameters": [
+                        {
+                            "variable_parameter": {
+                                "name": "toPrint",
+                                "type": "char"
+                            }
+                        }
+                    ],
+                    "function_body": [
+                        {
+                            "PrintStatements": [
+                                {
+                                    "values": [
+                                        {
+                                            "str_value": "%c"
+                                        },
+                                        {
+                                            "variable": "toPrint"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "Declarations": [
+                                {
+                                    "variable_declaration_with_single_value_initialization": {
+                                        "name": "continue4",
+                                        "type": "char",
+                                        "value": {
+                                            "char_value": "'T'"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "Statements": [
+                                {
+                                    "Function_calls": {
+                                        "function_name": "print5",
+                                        "Parameters": [
+                                            {
+                                                "variable": "continue4"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "print3",
+                    "type": "integer",
+                    "Parameters": [
+                        {
+                            "variable_parameter": {
+                                "name": "toPrint",
+                                "type": "char"
+                            }
+                        }
+                    ],
+                    "function_body": [
+                        {
+                            "PrintStatements": [
+                                {
+                                    "values": [
+                                        {
+                                            "str_value": "%c"
+                                        },
+                                        {
+                                            "variable": "toPrint"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "Declarations": [
+                                {
+                                    "variable_declaration_with_single_value_initialization": {
+                                        "name": "continue3",
+                                        "type": "char",
+                                        "value": {
+                                            "char_value": "'r'"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "Statements": [
+                                {
+                                    "Function_calls": {
+                                        "function_name": "print4",
+                                        "Parameters": [
+                                            {
+                                                "variable": "continue3"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "print2",
+                    "type": "integer",
+                    "Parameters": [
+                        {
+                            "variable_parameter": {
+                                "name": "toPrint",
+                                "type": "char"
+                            }
+                        }
+                    ],
+                    "function_body": [
+                        {
+                            "PrintStatements": [
+                                {
+                                    "values": [
+                                        {
+                                            "str_value": "%c"
+                                        },
+                                        {
+                                            "variable": "toPrint"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "Declarations": [
+                                {
+                                    "variable_declaration_with_single_value_initialization": {
+                                        "name": "continue2",
+                                        "type": "char",
+                                        "value": {
+                                            "char_value": "'u'"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "Statements": [
+                                {
+                                    "Function_calls": {
+                                        "function_name": "print3",
+                                        "Parameters": [
+                                            {
+                                                "variable": "continue2"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "print1",
+                    "type": "integer",
+                    "Parameters": [
+                        {
+                            "variable_parameter": {
+                                "name": "toPrint",
+                                "type": "char"
+                            }
+                        }
+                    ],
+                    "function_body": [
+                        {
+                            "PrintStatements": [
+                                {
+                                    "values": [
+                                        {
+                                            "str_value": "%c"
+                                        },
+                                        {
+                                            "variable": "toPrint"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "Declarations": [
+                                {
+                                    "variable_declaration_with_single_value_initialization": {
+                                        "name": "continue",
+                                        "type": "char",
+                                        "value": {
+                                            "char_value": "'o'"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "Statements": [
+                                {
+                                    "Function_calls": {
+                                        "function_name": "print2",
+                                        "Parameters": [
+                                            {
+                                                "variable": "continue"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "main",
+                    "type": "integer",
+                    "function_body": [
+                        {
+                            "Declarations": [
+                                {
+                                    "variable_declaration_with_single_value_initialization": {
+                                        "name": "beginning",
+                                        "type": "char",
+                                        "value": {
+                                            "char_value": "'F'"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "Statements": [
+                                {
+                                    "Function_calls": {
+                                        "function_name": "print1",
+                                        "Parameters": [
+                                            {
+                                                "variable": "beginning"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "Return": {
+                                        "value": {
+                                            "int_value": "0"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
                 }
             ]
         }

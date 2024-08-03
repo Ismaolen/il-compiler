@@ -1,0 +1,66 @@
+print5: function integer(toPrint: char) = {
+    print "%c", toPrint;
+
+    out: char = 'F';
+
+    print1(out);
+    print2(out);
+    print3(out);
+    print4(out);
+}
+
+print4: function integer(toPrint: char) = {
+    print "%c", toPrint;
+
+    out: char = 'E';
+
+    print1(out);
+    print2(out);
+    print3(out);
+    print5(out);
+}
+
+print3: function integer(toPrint: char) = {
+    print "%c", toPrint;
+
+    out: char = 'D';
+
+    print1(out);
+    print2(out);
+    print4(out);
+    print5(out);
+}
+
+print2: function integer(toPrint: char) = {
+    print "%c", toPrint;
+
+    out: char = 'C';
+
+    print1(out);
+    print3(out);
+    print4(out);
+    print5(out);
+}
+
+print1: function integer(toPrint: char) = {
+    print "%c", toPrint;
+    
+    out: char = 'B';
+
+    print2(out);
+    print3(out);
+    print4(out);
+    print5(out);
+}
+
+main: function integer() = {
+    out: char = 'A';
+
+    print1(out);
+    print2(out);
+    print3(out);
+    print4(out);
+    print5(out);
+
+    return 0;
+}
