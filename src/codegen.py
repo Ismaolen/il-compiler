@@ -16,6 +16,14 @@ from src.codegen_helper.statements.while_loop import *
 from src.codegen_helper.statements.for_loop import *
 from src.codegen_helper.statements.func_calls import *
 from src.codegen_helper.functions.procsess_function import *
+from src.codegen_helper.functions.if_statement import *
+from src.codegen_helper.functions.evalute_condition_expr import *
+from src.codegen_helper.functions.process_value import *
+from src.codegen_helper.functions.while_statement import *
+from src.codegen_helper.functions.assign import process_single_value_assignment_f
+from src.codegen_helper.functions.assign import process_arithmetic_assignment_f
+from src.codegen_helper.functions.assign import process_assignment_with_function_call_f
+
 class CodeGenerator:
 
 
@@ -39,6 +47,12 @@ class CodeGenerator:
         self.if_statement_counter = 0
         self.loop_statement_counter = 0
         self.loop_end_labels = []
+
+
+        # self.if_statement_counter_f = 0
+        #self.loop_statement_counter_f = 0
+        #self.loop_end_labels_f = []
+
 
     # def handel_function_calls(self, function_name):
     # Fügt Funktionen zum aktuellen Kontext hinzu
@@ -138,4 +152,24 @@ class CodeGenerator:
     process_function_calls = process_function_calls
     process_function = process_function
     process_print_f = process_print_f
+
+    process_simple_if_statement_f = process_simple_if_statement_f
+    process_if_else_statement_f = process_if_else_statement_f
+    process_statement_f = process_statement_f
+    process_simple_if_body_f = process_simple_if_body_f
+    process_statements_function_f = process_statements_function_f
+
+    process_statement_condition_f = process_statement_condition_f
+    process_conditions_f = process_conditions_f
+
+    evaluate_arithmetic_expr_f = evaluate_arithmetic_expr_f
+    evaluate_primary_condition_f = evaluate_primary_condition_f
+    process_values_f = process_values_f
+    process_if_else_body_f = process_if_else_body_f
+    process_while_loop_curly_braces_f = process_while_loop_curly_braces_f
+    process_single_value_assignment_f = process_single_value_assignment_f
+    assignment_f = assignment_f
+    process_arithmetic_assignment_f = process_arithmetic_assignment_f
+    process_assignment_with_function_call_f = process_assignment_with_function_call_f
+
 

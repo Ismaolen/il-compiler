@@ -60,7 +60,7 @@ def array_single_value_assignment(self, assignment):
 
     else:
         if "integer_index" in assignment:
-            self.assembly_code.append(f'\t# Index= {assignment["index"]}, Value= {assignment["value"]}\n')
+            self.assembly_code.append(f'\t# Index= {assignment["integer_index"]}, Value= {assignment["value"]}\n')
             self.assembly_code.append(f'    mov r11, [{array_name} + {assignment["integer_index"]} * 8]\n')
             # self.assembly_code.append(f'    mov [r11], rax\n')
         else:

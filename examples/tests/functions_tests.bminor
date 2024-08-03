@@ -19,6 +19,7 @@ egyptian: function integer(a: integer, b: integer) =
 }
 */
 
+/*
 print_specific_num: function integer() = {
     x: integer = 1;
     y: integer = 5;
@@ -29,25 +30,101 @@ print_specific_num: function integer() = {
     print "Variable char: fd = %c\n", fd;
     return z;
 }
+
+
+
+
+
+
 print_specific_num1: function integer(z: integer) = {
 
-    print "Variable char: z = %d\n", z;
+    print "Variable integer: z = %d\n", z;
 }
 
 print_specific_num2: function integer(x: integer, y: integer) = {
-    zz: integer = y * x;
-    return zz;
-}
+    z: integer = y * x;
+    if(z==18){
+        print "Variable integer if-Statement: z = %d\n", z;
+    }
 
+    if(z==5){
+            print "Variable integer: z = %d\n", z;
+    }
+    else
+    {
+    print "Print was bro : z = %d\n", z;
+
+    }
+
+    return z;
+}
+*/
+/*
 main: function integer() = {
     x: integer = 2;
     y: integer = 9;
     zz: integer = print_specific_num2(x, y);
-    print "zz = x + y = %d\n", zz;
+    print "zz = x * y = %d\n", zz;
     print_specific_num1(zz);
     print_specific_num();
     return 0;
 }
+*/
+
+
+
+calculate_and_print: function integer(multiplier: integer, multiplicand: integer) = {
+    product: integer = multiplicand * multiplier;
+    if (product == 18) {
+        print "The product is exactly 18: product = %d\n", product;
+    }
+
+    if (product != 18) {
+        print "The product is exactly 5: product = %d\n", product;
+    } else {
+        print "The product is not 5: product = %d\n", product;
+    }
+    return product;
+}
+
+egyptian: function integer(a: integer, b: integer) =
+{
+    x: integer = 0;
+    while(a > 0) {
+        if(a % 2 == 0) {
+            a = a / 2; // halve a
+            b = b + b; // double b
+        } else {       // a % 2 == 1
+            a = a - 1; // sub one
+            x = x + b; // add one b
+        }
+    }
+    return x;
+}
+
+
+
+
+
+
+
+main: function integer() = {
+    multiplier: integer = 2;
+    multiplicand: integer = 9;
+    result: integer = calculate_and_print(multiplier, multiplicand);
+
+
+    multiplier: integer = 6;
+    multiplicand: integer = 14;
+    result2: integer = egyptian(multiplier, multiplicand);
+     print "The product is not 5: product = %d\n", result2;
+
+
+
+
+   return 0;
+}
+
 
 
 
